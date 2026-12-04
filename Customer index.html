@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SafeZone Gaming Store</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#120b1e" />
+
+  <style>
+    :root {
+      --bg: #120b1e;
+      --card: #221638;
+      --card-2: #2b1c47;
+      --line: rgba(192, 132, 252, 0.22);
+      --purple: #9333ea;
+      --purple-bright: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.18);
+      --gold: #facc15;
+      --teal: #2dd4bf;
+      --green: #22c55e;
+      --red: #f43f5e;
+      --text: #f8fafc;
+      --muted: #b7a9cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #160c26 0%, #0e0818 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .top-header {
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(20, 11, 35, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .user-greet {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(192, 132, 252, 0.45);
+      flex-shrink: 0;
+    }
+
+    .greet-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+
+    .greet-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px 8px;
+      min-width: 48px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .q-btn span.ico {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .q-btn span.lbl {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .sub-topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(20, 11, 35, 0.95);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 35;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px 8px 4px 0;
+    }
+
+    .sub-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .ticker-wrap {
+      padding: 4px 16px 10px;
+    }
+
+    .ticker-box {
+      background: rgba(43, 28, 71, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      font-size: 12px;
+      color: #ede9fe;
+    }
+
+    .ticker-marquee {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .banner-section {
+      padding: 0 16px 14px;
+    }
+
+    .banner-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .banner-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .banner-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .slide-1 { background: linear-gradient(135deg, #4c1d95 0%, #1e1b4b 55%, #0f172a 100%); }
+    .slide-2 { background: linear-gradient(135deg, #7e22ce 0%, #3b0764 60%, #171717 100%); }
+    .slide-3 { background: linear-gradient(135deg, #0f766e 0%, #1e1b4b 65%, #120b1e 100%); }
+
+    .slide-badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .slide-heading {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+
+    .slide-sub {
+      font-size: 12px;
+      color: #e9d5ff;
+      margin-top: 4px;
+    }
+
+    .dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .dot.active {
+      width: 18px;
+      background: var(--purple-bright);
+    }
+
+    .sec-head {
+      padding: 4px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sec-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-title::before {
+      content: "";
+      width: 3.5px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--purple-bright);
+    }
+
+    .sync-status {
+      font-size: 11px;
+      color: var(--teal);
+    }
+
+    .games-grid {
+      padding: 0 16px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .game-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .game-art {
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      position: relative;
+    }
+
+    .art-mlbb { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 60%, #1e1b4b 100%); }
+    .art-pubg { background: linear-gradient(135deg, #d97706 0%, #7c2d12 65%, #1c1917 100%); }
+
+    .game-count-chip {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 8px;
+    }
+
+    .game-foot {
+      padding: 10px 12px;
+      background: var(--card);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .info-box {
+      margin: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #e9d5ff;
+    }
+
+    .info-box-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #c084fc;
+      margin-bottom: 6px;
+    }
+
+    .server-grid {
+      padding: 0 16px 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .server-tile {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .server-tile.active { border-color: var(--purple-bright); }
+
+    .server-banner {
+      height: 82px;
+      background: linear-gradient(135deg, #2563eb 0%, #38bdf8 50%, #1e1b4b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .server-label {
+      padding: 9px 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .cat-pills {
+      padding: 0 16px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-pills::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--purple-soft);
+      border-color: var(--purple-bright);
+      color: #fff;
+    }
+
+    .pkg-grid {
+      padding: 0 16px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .pkg-item {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 112px;
+    }
+
+    .pkg-item.selected {
+      border-color: var(--purple-bright);
+      background: rgba(168, 85, 247, 0.16);
+    }
+
+    .pkg-check {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pkg-item.selected .pkg-check { display: flex; }
+
+    .pkg-icon { font-size: 26px; margin: 4px 0; }
+
+    .pkg-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f3e8ff;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .pkg-mmk {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .package-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #24153d;
+      border-top: 1px solid var(--line);
+      padding: 12px 16px;
+      z-index: 25;
+    }
+
+    .package-bar-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-circle-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #332054;
+      border: 1px solid var(--line);
+      color: #fff;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .buy-main-btn {
+      flex: 1;
+      height: 48px;
+      border-radius: 999px;
+      border: none;
+      background: #473268;
+      color: #b7a9cc;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .buy-main-btn.ready {
+      background: linear-gradient(135deg, #9333ea, #7e22ce);
+      color: #fff;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #1d1230;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border-top: 1.5px solid rgba(192, 132, 252, 0.35);
+      padding: 14px 16px 26px;
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      margin: 0 auto 12px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .summary-box {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #160c26;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .qty-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 22px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px 14px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .player-card {
+      background: rgba(34, 22, 56, 0.85);
+      border: 1.5px solid rgba(192, 132, 252, 0.28);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .player-card.verified { border-color: var(--green); }
+
+    .player-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .how-find-link {
+      background: none;
+      border: none;
+      color: #c084fc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .id-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+    }
+
+    .app-input {
+      width: 100%;
+      background: #140b24;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .app-input:focus { border-color: var(--purple-bright); }
+
+    .verify-preview {
+      background: #180f29;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #86efac;
+      margin-top: 2px;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #9333ea, #7e22ce);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .auth-tab {
+      padding: 9px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--purple-soft);
+      border-color: var(--purple-bright);
+      color: #fff;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #c084fc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .checkout-wrap { padding: 14px 16px 110px; }
+
+    .pay-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .pay-tile {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .pay-tile.active {
+      border-color: var(--purple-bright);
+      background: rgba(168, 85, 247, 0.14);
+    }
+
+    .pay-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-weight: 900;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .kbz-badge { background: #0284c7; color: #fff; }
+    .wave-badge { background: #facc15; color: #0f172a; }
+
+    .qr-box {
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .qr-box.wave-qr { background: linear-gradient(180deg, #ca8a04 0%, #854d0e 100%); }
+
+    .qr-frame {
+      width: 140px;
+      height: 140px;
+      background: #fff;
+      color: #0f172a;
+      margin: 10px auto;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 8px;
+    }
+
+    .detail-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .copy-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mini-copy {
+      background: var(--purple-soft);
+      border: 1px solid var(--purple-bright);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .upload-box {
+      background: var(--card);
+      border: 1.5px dashed rgba(192, 132, 252, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .upload-btn {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .ss-preview {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .list-page { padding: 14px 16px 40px; }
+
+    .customer-locked-list {
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+    }
+
+    .order-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .status-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .st-pending { background: rgba(250, 204, 21, 0.16); color: var(--gold); }
+    .st-done { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .st-rejected { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+
+    .giveaway-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .giveaway-banner {
+      padding: 18px;
+      background: linear-gradient(135deg, #6d28d9, #1e1b4b);
+      position: relative;
+    }
+
+    .ended-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #7e22ce;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 120;
+      transition: transform 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Copied!</div>
+
+  <div class="app-shell">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <div id="view-home">
+      <header class="top-header">
+        <div class="user-greet" onclick="openSubView('profile')">
+          <div class="avatar-circle" id="avatarLetter">G</div>
+          <div>
+            <div class="greet-sub" data-i18n="hello">Hello,</div>
+            <div class="greet-name" id="headerUserName">Guest</div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" class="q-btn" onclick="openSubView('history')">
+            <span class="ico">🧾</span>
+            <span class="lbl" data-i18n="history">History</span>
+          </button>
+          <button type="button" class="q-btn" onclick="openSubView('giveaway')">
+            <span class="ico">🎁</span>
+            <span class="lbl" data-i18n="giveaway">Giveaway</span>
+          </button>
+          <button type="button" class="q-btn" onclick="toggleLang()">
+            <span class="ico">🌐</span>
+            <span class="lbl" id="langBadge">MM / EN</span>
+          </button>
+          <button type="button" class="q-btn" onclick="openSubView('notifications')">
+            <span class="notif-dot" id="notifDot"></span>
+            <span class="ico">🔔</span>
+            <span class="lbl" data-i18n="inbox">Inbox</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="ticker-wrap">
+        <div class="ticker-box">
+          <span>📢</span>
+          <div class="ticker-marquee" id="tickerText">
+            SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ MLBB Diamonds & PUBG UC များကို MMK ဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။
+          </div>
+        </div>
+      </div>
+
+      <section class="banner-section">
+        <div class="banner-track" id="bannerTrack" onscroll="onBannerScroll()">
+          <div class="banner-slide slide-1">
+            <span class="slide-badge">MLBB UPDATE & SKIN</span>
+            <div>
+              <div class="slide-heading">Weekly Pass & Starlight Event</div>
+              <div class="slide-sub">လက်ရှိ Event & Skin Task များအတွက် ဈေးသက်သာ MMK Package များ ရရှိနိုင်ပါပြီ။</div>
+            </div>
+          </div>
+          <div class="banner-slide slide-2">
+            <span class="slide-badge">PUBG MOBILE</span>
+            <div>
+              <div class="slide-heading">UC & Royale Pass Top-Up</div>
+              <div class="slide-sub">Global Server နှင့် Taiwan Server နှစ်မျိုးလုံး အမြန်ဝန်ဆောင်မှု။</div>
+            </div>
+          </div>
+          <div class="banner-slide slide-3">
+            <span class="slide-badge">GIVEAWAY & REWARDS</span>
+            <div>
+              <div class="slide-heading">SafeZone Monthly Giveaway</div>
+              <div class="slide-sub">Giveaway Seasons အစီအစဉ်များကို အပေါ်မှ Giveaway ခလုတ်တွင် ကြည့်ရှုနိုင်ပါသည်။</div>
+            </div>
+          </div>
+        </div>
+        <div class="dots-row" id="bannerDots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </section>
+
+      <div class="sec-head">
+        <div class="sec-title" data-i18n="popularGames">Popular Games</div>
+        <div class="sync-status" id="sheetSyncLabel">Syncing MMK...</div>
+      </div>
+
+      <section class="games-grid">
+        <div class="game-card" onclick="openGamePage('MLBB')">
+          <div class="game-art art-mlbb">💎<span class="game-count-chip" id="mlbbPkgCount">0</span></div>
+          <div class="game-foot">Mobile Legends</div>
+        </div>
+        <div class="game-card" onclick="openGamePage('PUBG')">
+          <div class="game-art art-pubg">🔫<span class="game-count-chip" id="pubgPkgCount">0</span></div>
+          <div class="game-foot">PUBG Mobile</div>
+        </div>
+      </section>
+
+      <div class="info-box">
+        <div class="info-box-title">Quick Guide</div>
+        <div>၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။</div>
+        <div>၂။ <strong>Buy</strong> နှိပ်၍ User ID / Zone ID / Player ID / IGN ကို စစ်ဆေးပါ။</div>
+        <div>၃။ KBZPay / WavePay ဖြင့် လွှဲပြီး Screenshot တင်ကာ Order အတည်ပြုပါ။</div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: MLBB SERVER SELECT ==================== -->
+    <div id="view-mlbb-servers" class="hidden">
+      <div class="sub-topbar">
+        <button type="button" class="back-btn" onclick="goHome()">←</button>
+        <div class="sub-title">Mobile Legends</div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">About Category</div>
+        <div>Mobile Legends Diamonds များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
+        <div>Game ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
+        <div>ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
+      </div>
+
+      <div class="server-grid" id="mlbbServerGrid"></div>
+    </div>
+
+    <!-- ==================== VIEW 3: PACKAGE GRID (MMK ONLY) ==================== -->
+    <div id="view-packages" class="hidden">
+      <div class="sub-topbar">
+        <button type="button" class="back-btn" onclick="backFromPackages()">←</button>
+        <div class="sub-title" id="pkgScreenTitle">Select Package(s)</div>
+      </div>
+
+      <div class="info-box" id="pkgCategoryBanner" style="margin-bottom: 10px;">
+        <div class="info-box-title" id="pkgBannerSub">MMK Price List</div>
+        <div id="pkgBannerDesc">MMK တစ်မျိုးတည်းဖြင့် ဝယ်ယူနိုင်သော Package များ ဖြစ်ပါသည်။</div>
+      </div>
+
+      <div class="cat-pills" id="catPillsRow"></div>
+
+      <div class="sec-head">
+        <div class="sec-title">Select Package(s) · MMK</div>
+      </div>
+
+      <div class="pkg-grid" id="mmkPackageGrid"></div>
+
+      <div class="package-bar">
+        <div class="package-bar-inner">
+          <button type="button" class="chat-circle-btn" onclick="openSupportModal()" title="မေးမြန်းရန်">💬</button>
+          <button type="button" id="buyBtn" class="buy-main-btn" onclick="openOrderSummarySheet()">Buy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 4: CHECKOUT ==================== -->
+    <div id="view-checkout" class="hidden">
+      <div class="sub-topbar">
+        <button type="button" class="back-btn" onclick="backToPackagesFromCheckout()">←</button>
+        <div class="sub-title">Checkout</div>
+      </div>
+
+      <div class="checkout-wrap">
+        <div class="sec-title" style="padding: 0 0 8px;">Order Summary</div>
+        <div class="detail-box" id="coOrderSummary"></div>
+
+        <div class="sec-title" style="padding: 0 0 8px;">Player Information</div>
+        <div class="detail-box" id="coPlayerInfo"></div>
+
+        <div class="sec-title" style="padding: 0 0 4px;">Payment Method</div>
+        <p style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">
+          ကျသင့်ငွေကို အတိအကျ လွှဲပေးပြီး ငွေလွှဲပြေစာ Screenshot ကို ထည့်သွင်းပေးပါ။
+        </p>
+
+        <div class="pay-methods-grid">
+          <div class="pay-tile active" id="payTileKBZ" onclick="selectPayMethod('KBZPay')">
+            <div><span class="pay-badge kbz-badge">KBZPay</span></div>
+            <div style="font-size: 12px; font-weight: 700;">09779877940</div>
+          </div>
+          <div class="pay-tile" id="payTileWave" onclick="selectPayMethod('WavePay')">
+            <div><span class="pay-badge wave-badge">WavePay</span></div>
+            <div style="font-size: 12px; font-weight: 700;">09779877940</div>
+          </div>
+        </div>
+
+        <div class="qr-box" id="qrBoxCard">
+          <div style="font-size: 13px; font-weight: 800;" id="qrHeading">Scan QR to Pay (KBZPay)</div>
+          <div class="qr-frame" id="qrVisual">
+            <div>SAFEZONE PAY</div>
+            <div style="font-size: 15px; margin: 4px 0;">09779877940</div>
+            <div style="font-size: 10px; color: #475569;">SafeZone Official</div>
+          </div>
+          <div style="font-size: 12px; font-weight: 700;">SafeZone Official · 09779877940</div>
+        </div>
+
+        <div class="detail-box">
+          <div style="font-size: 11px; color: var(--muted);">Account Name</div>
+          <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin-top: 2px;">SafeZone Official</div>
+
+          <div class="copy-line">
+            <div>
+              <div style="font-size: 11px; color: var(--muted);">Account Number</div>
+              <div style="font-size: 15px; font-weight: 900; color: #fff;">09779877940</div>
+            </div>
+            <button type="button" class="mini-copy" onclick="copyValue('09779877940', 'နံပါတ် Copy ကူးပြီးပါပြီ')">📋 Copy</button>
+          </div>
+
+          <div class="info-box-title" style="margin-top: 12px;">ငွေလွှဲလမ်းညွှန် (Instructions)</div>
+          <div style="font-size: 12px; color: #e2e8f0; line-height: 1.65;">
+            • <strong>09779877940 (SafeZone Official)</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>
+            • Notes တွင် <strong>Payment</strong> ဟုသာ ထည့်ပေးပါ။<br/>
+            • ငွေလွှဲပြေစာ Screenshot ကို အောက်တွင် တင်ပြီး Order တင်ပေးပါ။
+          </div>
+        </div>
+
+        <div class="upload-box">
+          <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">Upload Screenshot(s)</div>
+          <label class="upload-btn">
+            📷 Add Screenshot
+            <input type="file" id="ssFileInput" accept="image/*" style="display: none;" onchange="handleScreenshotUpload(event)" />
+          </label>
+          <div id="ssFileName" style="font-size: 11.5px; color: var(--teal); margin-top: 6px;"></div>
+          <img id="ssPreviewImg" class="ss-preview" alt="Receipt Preview" />
+        </div>
+
+        <button type="button" class="confirm-btn" onclick="openTelegramOrderStep()">Confirm Order</button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 5: ORDER HISTORY (READ-ONLY) ==================== -->
+    <div id="view-history" class="hidden">
+      <div class="sub-topbar">
+        <button type="button" class="back-btn" onclick="goHome()">←</button>
+        <div class="sub-title" id="historyPageTitle">Order History</div>
+      </div>
+      <div class="list-page" id="orderHistoryContainer" oncopy="return false;" oncut="return false;" oncontextmenu="return false;"></div>
+    </div>
+
+    <!-- ==================== VIEW 6: GIVEAWAY ==================== -->
+    <div id="view-giveaway" class="hidden">
+      <div class="sub-topbar">
+        <button type="button" class="back-btn" onclick="goHome()">←</button>
+        <div class="sub-title">Giveaway Seasons</div>
+      </div>
+      <div class="list-page">
+        <div class="giveaway-card">
+          <div class="giveaway-banner">
+            <span class="ended-chip">Active / Info</span>
+            <div style="font-size: 18px; font-weight: 900; color: var(--gold);">SafeZone Monthly Giveaway 🎁</div>
+            <div style="font-size: 12.5px; color: #f3e8ff; margin-top: 4px;">MLBB Starlight / Diamonds & PUBG UC Giveaway Updates</div>
+          </div>
+          <div style="padding: 12px 14px; font-size: 12.5px; color: var(--muted);">
+            <div>📅 Channel: @safezonegamingoc</div>
+            <div style="margin-top: 4px;">👉 Giveaway အစီအစဉ်သစ်များကို Telegram Channel တွင် ကြေညာပေးပါမည်။</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 7: NOTIFICATIONS ==================== -->
+    <div id="view-notifications" class="hidden">
+      <div class="sub-topbar">
+        <button type="button" class="back-btn" onclick="goHome()">←</button>
+        <div class="sub-title">Notifications</div>
+      </div>
+      <div class="list-page">
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13.5px;">⚡ Service & Network Notice</strong>
+            <span class="status-tag st-done">Info</span>
+          </div>
+          <p style="font-size:12.5px; color:#e2e8f0; margin-top:8px; line-height:1.55;">
+            ပုံမှန်အားဖြင့် 5–15 မိနစ်အတွင်း ထည့်သွင်းပေးပါသည်။ လိုင်းအခက်အခဲ သို့မဟုတ် Server ကြန့်ကြာချိန်များရှိပါက ဤနေရာတွင် ကြေညာချက်များ ထည့်သွင်းဖော်ပြပေးပါမည်။
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 8: ACCOUNT ==================== -->
+    <div id="view-profile" class="hidden">
+      <div class="sub-topbar">
+        <button type="button" class="back-btn" onclick="goHome()">←</button>
+        <div class="sub-title">My Account</div>
+      </div>
+      <div class="list-page">
+        <div class="detail-box" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="avatar-circle" id="profileAvatarLetter" style="width:52px; height:52px; font-size:20px;">G</div>
+            <div>
+              <div style="font-size:16px; font-weight:800;" id="profileDisplayName">Guest</div>
+              <div style="font-size:12px; color:var(--muted);" id="profileAccountTag">Not Logged In</div>
+            </div>
+          </div>
+          <button type="button" id="logoutBtn" class="mini-copy hidden" onclick="requestProtectedAction('logout')">🔐 Sign Out</button>
+        </div>
+
+        <div class="detail-box hidden" id="activeSessionBox">
+          <div class="info-box-title">Active Account Session</div>
+          <div style="font-size:13px; color:#e2e8f0; line-height:1.6;">
+            အကောင့်ဝင်ထားပြီးသား ဖြစ်သည့်အတွက် Password ခဏခဏ ရိုက်စရာမလိုပါ။<br/>
+            Phone: <strong id="activeSessionPhoneText">-</strong>
+          </div>
+        </div>
+
+        <div class="detail-box" id="authFormsCard">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tabLogin" onclick="applyAuthTabUI('login')">Sign In</button>
+            <button type="button" class="auth-tab" id="tabRegister" onclick="applyAuthTabUI('register')">Create Account</button>
+          </div>
+
+          <div id="authLoginPanel">
+            <input type="tel" id="loginPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
+            <input type="password" id="loginPassInput" class="app-input" placeholder="Password ရိုက်ထည့်ပါ" />
+            <button type="button" class="link-btn" onclick="openForgotModal()">Forgot Password? (Admin Code ဖြင့် ပြန်ပြင်မည်)</button>
+            <button type="button" class="confirm-btn" onclick="loginWithPassword()">Sign In</button>
+          </div>
+
+          <div id="authRegisterPanel" class="hidden">
+            <input type="text" id="regNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" />
+            <input type="tel" id="regPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
+            <input type="password" id="regPassInput" class="app-input" placeholder="ကိုယ်ပိုင် Password (အနည်းဆုံး 4 လုံး)" />
+            <input type="password" id="regPassConfirmInput" class="app-input" placeholder="Password ထပ်မံရိုက်ထည့်ပါ" />
+            <button type="button" class="confirm-btn" onclick="registerAccount()">Create Account</button>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <div style="padding:8px 0; cursor:pointer;" onclick="openSubView('history')">🧾 My Order History ›</div>
+          <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="openSubView('giveaway')">🎁 Giveaway Area ›</div>
+          <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="toggleLang()">🌐 Language (MM / EN) ›</div>
+          <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="openSupportModal()">💬 Contact Admin (@safezonegamingofficial) ›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TELEGRAM SEND & SAVE TO HISTORY ==================== -->
+  <div id="tgSendModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'tgSendModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">✈️ Telegram သို့ Order ပို့ရန်</div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px; line-height:1.6;">
+        အောက်ပါ ခလုတ်ကို နှိပ်ပြီး Telegram ထဲတွင် Order ပို့လိုက်ပါ။ Telegram သို့ မပို့ရသေးပါက History ထဲ မထည့်ပါ။
+      </p>
+      <button type="button" class="secondary-btn" onclick="openTelegramAppOnly()">1. Telegram ဖွင့်၍ Order ပို့မည်</button>
+      <button type="button" class="confirm-btn" onclick="confirmSentToTelegramAndSaveHistory()">2. Telegram ပို့ပြီးပါပြီ (History ထဲ ထည့်မည်)</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN PIN FOR SIGN OUT ==================== -->
+  <div id="adminLockModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'adminLockModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">🔐 Admin PIN Required</div>
+      <p id="adminLockDesc" style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
+        အကောင့်မှ ထွက်ရန် Admin PIN ရိုက်ထည့်ပါ။
+      </p>
+      <input type="password" id="adminLockPinInput" inputmode="numeric" class="app-input" placeholder="Admin PIN ရိုက်ထည့်ပါ" />
+      <button type="button" class="confirm-btn" onclick="verifyAdminLockPin()">အတည်ပြုမည်</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FORGOT PASSWORD + ADMIN RECOVERY CODE ==================== -->
+  <div id="forgotPassModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'forgotPassModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">🔑 Forgot Password (Admin Code Reset)</div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
+        အကောင့် မှန်ရဲ့သား Code မကျပါက Admin ထံမှ Recovery Code တောင်းပြီး Password အသစ် ပြန်သတ်မှတ်ပါ။
+      </p>
+      <input type="tel" id="fpPhoneInput" class="app-input" placeholder="အကောင့်ဖွင့်ထားသော ဖုန်းနံပါတ်" />
+      <input type="text" id="fpAdminCodeInput" class="app-input" placeholder="Admin ထံမှ ရရှိသော Recovery Code (ဥပမာ - SZR-1001)" />
+      <input type="password" id="fpNewPassInput" class="app-input" placeholder="Password အသစ် (အနည်းဆုံး 4 လုံး)" />
+      <button type="button" class="secondary-btn" onclick="requestRecoveryCodeFromAdmin()">📩 Admin ထံ Code တောင်းရန် (Telegram)</button>
+      <button type="button" class="confirm-btn" onclick="resetPasswordWithAdminCode()">Reset Password</button>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM SHEET: ORDER SUMMARY & ID CHECK ==================== -->
+  <div id="orderSheet" class="sheet-backdrop" onclick="onBackdropClick(event, 'orderSheet')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">Order Summary</div>
+
+      <div class="summary-box">
+        <div>
+          <div id="sheetPkgName" style="font-size:14px; font-weight:800; color:#fff;">Package</div>
+          <div id="sheetPkgUnit" style="font-size:12.5px; font-weight:700; color:var(--gold); margin-top:2px;">0 MMK</div>
+        </div>
+        <div class="qty-box">
+          <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span id="sheetQtyVal" style="font-size:14px; font-weight:800;">1</span>
+          <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="total-row">
+        <span style="color:var(--muted);">Total</span>
+        <span id="sheetTotalMmk" style="color:var(--gold); font-size:17px;">0 MMK</span>
+      </div>
+
+      <div class="player-card" id="playerInfoCard">
+        <div class="player-head">
+          <span style="font-size:13.5px; font-weight:800;">Player Information</span>
+          <button type="button" class="how-find-link" onclick="openHowToFindId()">How to find ID?</button>
+        </div>
+
+        <div id="sheetMlbbInputs">
+          <div class="id-row">
+            <input type="text" id="inpUserId" inputmode="numeric" class="app-input" placeholder="User ID" oninput="liveCheckAccount()" />
+            <input type="text" id="inpZoneId" inputmode="numeric" class="app-input" placeholder="Zone ID" oninput="liveCheckAccount()" />
+          </div>
+        </div>
+
+        <div id="sheetPubgInputs" class="hidden">
+          <input type="text" id="inpPubgId" inputmode="numeric" class="app-input" placeholder="Player ID (Character ID)" oninput="liveCheckAccount()" />
+        </div>
+
+        <input type="text" id="inpIgn" class="app-input" placeholder="In-Game Name (IGN)" oninput="liveCheckAccount()" />
+
+        <div class="verify-preview" id="accountCheckBox">
+          ID / Server / IGN ကို ဖြည့်သွင်းပြီး စစ်ဆေးပါ။
+        </div>
+      </div>
+
+      <button type="button" class="confirm-btn" onclick="proceedToCheckout()">Confirm</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HOW TO FIND ID ==================== -->
+  <div id="howIdModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'howIdModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">How to find ID?</div>
+
+      <div class="detail-box" style="margin-bottom:10px;">
+        <div class="info-box-title">💎 Mobile Legends (User ID & Zone ID)</div>
+        <div style="font-size:12.5px; line-height:1.6; color:#e2e8f0;">
+          ဂိမ်းထဲဝင်ပြီး အပေါ်ဘယ်ဘက်ထောင့်ရှိ <strong>Avatar Profile</strong> ကို နှိပ်ပါ။<br/>
+          နာမည်အောက်ရှိ ဂဏန်းများမှာ <strong>User ID (123456789)</strong> ဖြစ်ပြီး ကွင်းစကွင်းပိတ်ထဲရှိ ဂဏန်း ၄ လုံးမှာ <strong>Zone ID (1234)</strong> ဖြစ်ပါသည်။
+        </div>
+      </div>
+
+      <div class="detail-box" style="margin-bottom:14px;">
+        <div class="info-box-title">🔫 PUBG Mobile (Character / Player ID)</div>
+        <div style="font-size:12.5px; line-height:1.6; color:#e2e8f0;">
+          LOBBY ရှိ <strong>Profile</strong> ထဲဝင်ပါ။ <strong>Basic Info</strong> အောက်တွင် <strong>UID / Character ID</strong> ကို တွေ့ရှိနိုင်ပါသည်။
+        </div>
+      </div>
+
+      <button type="button" class="confirm-btn" onclick="closeModal('howIdModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SUPPORT MESSAGE ==================== -->
+  <div id="supportModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'supportModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">မသိတာ မေးမြန်းရန်</div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+        ဈေးနှုန်း၊ Server သို့မဟုတ် Order နှင့်ပတ်သက်ပြီး မေးလိုသော စာသားကို ရိုက်ပြီး Telegram Admin သို့ တိုက်ရိုက်ပို့နိုင်ပါသည်။
+      </p>
+      <textarea id="supportMsgInput" rows="3" class="app-input" placeholder="ဥပမာ - Weekly Pass ဘယ်နှစ်ကြိမ် Stack ဝယ်လို့ရလဲဗျ..."></textarea>
+      <button type="button" class="confirm-btn" onclick="sendSupportToTg()">✈️ Telegram ပို့ရန်</button>
+    </div>
+  </div>
+
+  <script>
+    const TG_USERNAME = "safezonegamingofficial";
+    const ADMIN_PIN = "2027";
+    const FIREBASE_DB_URL = "https://safezone-store-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
+
+    const ADMIN_RECOVERY_CODES = [
+      "SZR-1001", "SZR-1002", "SZR-1003", "SZR-1004", "SZR-1005",
+      "SZR-2001", "SZR-2002", "SZR-2003", "SZR-2004", "SZR-2005",
+      "SZR-3001", "SZR-3002", "SZR-3003", "SZR-3004", "SZR-3005"
+    ];
+
+    const MLBB_SERVERS = [
+      { id: "Normal Server", label: "Normal Server", badge: "🌐+🇲🇲" },
+      { id: "Malaysia Server", label: "Malaysia Server", badge: "🇲🇾" },
+      { id: "Singapore Server", label: "Singapore Server", badge: "🇸🇬" },
+      { id: "Philippines Server", label: "Philippines Server", badge: "🇵🇭" },
+      { id: "Indonesia Server", label: "Indonesia Server", badge: "🇮🇩" },
+      { id: "Russia Server", label: "Russia Server", badge: "🇷🇺" }
+    ];
+
+    let allItems = [];
+    let currentGame = "MLBB";
+    let currentServer = "Normal Server";
+    let currentCatFilter = "ALL";
+    let selectedPkg = null;
+    let orderQty = 1;
+    let paymentMethod = "KBZPay";
+    let screenshotDataUrl = "";
+    let lang = "MM";
+    let pendingLockAction = null;
+    let draftOrderForTg = null;
+    let openedTelegramAt = 0;
+
+    let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
+    let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
+    let usedRecoveryCodes = JSON.parse(localStorage.getItem("sz_used_recovery_codes_v1") || "[]");
+    let allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_by_user_v1") || "{}");
+    let bannedPhonesMap = {};
+
+    function phoneKey(phone) {
+      return (phone || "").replace(/[^\d]/g, "");
+    }
+
+    async function fbGet(path) {
+      const res = await fetch(`${FIREBASE_DB_URL}${path}.json`);
+      if (!res.ok) throw new Error("Firebase GET failed");
+      return res.json();
+    }
+
+    async function fbPut(path, data) {
+      const res = await fetch(`${FIREBASE_DB_URL}${path}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Firebase PUT failed");
+      return res.json();
+    }
+
+    async function syncFromFirebase() {
+      try {
+        const [remoteUsers, remoteBanned, remoteOrders] = await Promise.all([
+          fbGet("/users"),
+          fbGet("/bannedUsers"),
+          fbGet("/orders")
+        ]);
+
+        if (remoteUsers && typeof remoteUsers === "object") {
+          Object.values(remoteUsers).forEach(u => {
+            if (u && u.phone) {
+              usersDb[u.phone] = {
+                name: u.name || "Player",
+                phone: u.phone,
+                passHash: u.passHash || ""
+              };
+            }
+          });
+          localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
+        }
+
+        bannedPhonesMap = (remoteBanned && typeof remoteBanned === "object") ? remoteBanned : {};
+
+        if (activeSessionPhone && isPhoneBanned(activeSessionPhone)) {
+          activeSessionPhone = "";
+          localStorage.removeItem("sz_active_session_phone");
+          showToast("ဤအကောင့်ကို Admin မှ Ban ထားပါသည်");
+        }
+
+        if (remoteOrders && typeof remoteOrders === "object") {
+          const grouped = {};
+          Object.values(remoteOrders).forEach(o => {
+            if (!o || !o.ownerPhone) return;
+            if (!grouped[o.ownerPhone]) grouped[o.ownerPhone] = [];
+            grouped[o.ownerPhone].push(o);
+          });
+          Object.keys(grouped).forEach(ph => {
+            grouped[ph].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            allOrdersStore[ph] = grouped[ph];
+          });
+          localStorage.setItem("sz_orders_by_user_v1", JSON.stringify(allOrdersStore));
+        }
+
+        syncCustomerUI();
+        if (!document.getElementById("view-history").classList.contains("hidden")) {
+          renderOrderHistory();
+        }
+      } catch (e) {
+        // Offline/network fallback
+      }
+    }
+
+    function isPhoneBanned(phone) {
+      const key = phoneKey(phone);
+      return !!(key && bannedPhonesMap && bannedPhonesMap[key]);
+    }
+
+    function normalizePhone(raw) {
+      const digits = (raw || "").replace(/[^\d+]/g, "");
+      if (/^09\d{7,9}$/.test(digits)) return "+959" + digits.slice(2);
+      if (/^959\d{7,9}$/.test(digits)) return "+" + digits;
+      if (/^\+959\d{7,9}$/.test(digits)) return digits;
+      return "";
+    }
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function getLoggedInUser() {
+      if (!activeSessionPhone || !usersDb[activeSessionPhone]) return null;
+      return usersDb[activeSessionPhone];
+    }
+
+    function applyAuthTabUI(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+      document.getElementById("authLoginPanel").classList.toggle("hidden", !isLogin);
+      document.getElementById("authRegisterPanel").classList.toggle("hidden", isLogin);
+    }
+
+    function requestProtectedAction(actionType) {
+      if (!getLoggedInUser()) return;
+      pendingLockAction = actionType;
+      document.getElementById("adminLockPinInput").value = "";
+      document.getElementById("adminLockDesc").textContent = "အကောင့်မှ ထွက်ပြီး Guest ဖြစ်စေရန် Admin PIN ရိုက်ထည့်ပါ။";
+      document.getElementById("adminLockModal").classList.add("open");
+    }
+
+    function verifyAdminLockPin() {
+      const pin = document.getElementById("adminLockPinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        showToast("Admin PIN မှားယွင်းနေပါသည်!");
+        return;
+      }
+
+      const action = pendingLockAction;
+      pendingLockAction = null;
+      closeModal("adminLockModal");
+
+      if (action === "logout") {
+        activeSessionPhone = "";
+        localStorage.removeItem("sz_active_session_phone");
+        applyAuthTabUI("login");
+        syncCustomerUI();
+        showToast("Guest အဖြစ် ပြန်ပြောင်းပြီးပါပြီ");
+      }
+    }
+
+    async function registerAccount() {
+      const name = document.getElementById("regNameInput").value.trim() || "Player";
+      const phone = normalizePhone(document.getElementById("regPhoneInput").value.trim());
+      const pass = document.getElementById("regPassInput").value;
+      const pass2 = document.getElementById("regPassConfirmInput").value;
+
+      if (!phone) {
+        showToast("ဖုန်းနံပါတ်မှန် ဖြည့်ပါ (ဥပမာ - 09779877940)");
+        return;
+      }
+      if (isPhoneBanned(phone)) {
+        showToast("ဤဖုန်းနံပါတ်ကို Admin မှ Ban ထားပါသည်");
+        return;
+      }
+      if (!pass || pass.length < 4) {
+        showToast("Password အနည်းဆုံး 4 လုံး ထည့်ပါ");
+        return;
+      }
+      if (pass !== pass2) {
+        showToast("Password နှစ်ခု မတူညီပါ");
+        return;
+      }
+      if (usersDb[phone]) {
+        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ရှိပြီးသား ဖြစ်ပါသည် (Sign In ဝင်ပါ)");
+        applyAuthTabUI("login");
+        document.getElementById("loginPhoneInput").value = phone;
+        return;
+      }
+
+      const userObj = {
+        name,
+        phone,
+        passHash: simpleHash(phone + "::" + pass),
+        joinedAt: Date.now()
+      };
+
+      usersDb[phone] = userObj;
+      localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
+
+      activeSessionPhone = phone;
+      localStorage.setItem("sz_active_session_phone", phone);
+
+      try {
+        await fbPut(`/users/${phoneKey(phone)}`, userObj);
+      } catch (e) {}
+
+      document.getElementById("regPassInput").value = "";
+      document.getElementById("regPassConfirmInput").value = "";
+      syncCustomerUI();
+      showToast("အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
+    }
+
+    async function loginWithPassword() {
+      const phone = normalizePhone(document.getElementById("loginPhoneInput").value.trim());
+      const pass = document.getElementById("loginPassInput").value;
+
+      if (!phone || !pass) {
+        showToast("ဖုန်းနံပါတ် နှင့် Password ဖြည့်ပါ");
+        return;
+      }
+
+      await syncFromFirebase();
+
+      if (isPhoneBanned(phone)) {
+        showToast("ဤဖုန်းနံပါတ်ကို Admin မှ Ban ထားပါသည်");
+        return;
+      }
+
+      const user = usersDb[phone];
+      if (!user) {
+        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိသေးပါ (Create Account နှိပ်ပါ)");
+        return;
+      }
+
+      if (user.passHash !== simpleHash(phone + "::" + pass)) {
+        showToast("Password မှားယွင်းနေပါသည်!");
+        return;
+      }
+
+      activeSessionPhone = phone;
+      localStorage.setItem("sz_active_session_phone", phone);
+      document.getElementById("loginPassInput").value = "";
+      syncCustomerUI();
+      showToast("Sign In အောင်မြင်ပါသည်!");
+    }
+
+    function openForgotModal() {
+      const prePhone = document.getElementById("loginPhoneInput").value.trim();
+      if (prePhone) document.getElementById("fpPhoneInput").value = prePhone;
+      document.getElementById("forgotPassModal").classList.add("open");
+    }
+
+    function requestRecoveryCodeFromAdmin() {
+      const phoneRaw = document.getElementById("fpPhoneInput").value.trim();
+      const norm = normalizePhone(phoneRaw) || phoneRaw || "-";
+      const msg = `မင်္ဂလာပါ Admin၊ Password ပြန်ပြင်ရန် Recovery Code တောင်းခံပါသည်।\nPhone: ${norm}`;
+      window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    async function resetPasswordWithAdminCode() {
+      const phone = normalizePhone(document.getElementById("fpPhoneInput").value.trim());
+      const code = document.getElementById("fpAdminCodeInput").value.trim().toUpperCase();
+      const newPass = document.getElementById("fpNewPassInput").value;
+
+      if (!phone) {
+        showToast("အကောင့်ဖုန်းနံပါတ်မှန် ဖြည့်ပါ");
+        return;
+      }
+      if (!usersDb[phone]) {
+        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိပါ");
+        return;
+      }
+      if (!ADMIN_RECOVERY_CODES.includes(code)) {
+        showToast("Admin Recovery Code မှားယွင်းနေပါသည်");
+        return;
+      }
+      if (usedRecoveryCodes.includes(code)) {
+        showToast("ဤ Recovery Code ကို အသုံးပြုပြီးသား ဖြစ်ပါသည်");
+        return;
+      }
+      if (!newPass || newPass.length < 4) {
+        showToast("Password အသစ် အနည်းဆုံး 4 လုံး ထည့်ပါ");
+        return;
+      }
+
+      usersDb[phone].passHash = simpleHash(phone + "::" + newPass);
+      localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
+
+      try {
+        await fbPut(`/users/${phoneKey(phone)}/passHash`, usersDb[phone].passHash);
+      } catch (e) {}
+
+      usedRecoveryCodes.push(code);
+      localStorage.setItem("sz_used_recovery_codes_v1", JSON.stringify(usedRecoveryCodes));
+
+      activeSessionPhone = phone;
+      localStorage.setItem("sz_active_session_phone", phone);
+
+      document.getElementById("fpAdminCodeInput").value = "";
+      document.getElementById("fpNewPassInput").value = "";
+      closeModal("forgotPassModal");
+      syncCustomerUI();
+      showToast("Password အသစ် ပြောင်းလဲပြီး အကောင့်ဝင်ပြီးပါပြီ!");
+    }
+
+    function getMyOrders(phoneOverride) {
+      const phone = phoneOverride || activeSessionPhone;
+      if (!phone) return [];
+      return allOrdersStore[phone] || [];
+    }
+
+    function saveMyOrders(list, phoneOverride) {
+      const phone = phoneOverride || activeSessionPhone;
+      if (!phone) return;
+      allOrdersStore[phone] = list;
+      localStorage.setItem("sz_orders_by_user_v1", JSON.stringify(allOrdersStore));
+    }
+
+    function syncCustomerUI() {
+      const user = getLoggedInUser();
+      const name = user ? (user.name || "Player") : "Guest";
+      const letter = name.charAt(0).toUpperCase() || "G";
+
+      document.getElementById("headerUserName").textContent = name;
+      document.getElementById("avatarLetter").textContent = letter;
+      document.getElementById("profileDisplayName").textContent = name;
+      document.getElementById("profileAvatarLetter").textContent = letter;
+      document.getElementById("profileAccountTag").textContent = user
+        ? `✓ Signed In · ${user.phone}`
+        : "Guest (Sign In or Create Account)";
+
+      document.getElementById("logoutBtn").classList.toggle("hidden", !user);
+      document.getElementById("activeSessionBox").classList.toggle("hidden", !user);
+      document.getElementById("authFormsCard").classList.toggle("hidden", !!user);
+      if (user) {
+        document.getElementById("activeSessionPhoneText").textContent = user.phone;
+      }
+    }
+
+    const I18N = {
+      MM: {
+        hello: "မင်္ဂလာပါ၊",
+        history: "မှတ်တမ်း",
+        giveaway: "လက်ဆောင်",
+        inbox: "အသိပေး",
+        popularGames: "ရေပန်းစား ဂိမ်းများ"
+      },
+      EN: {
+        hello: "Hello,",
+        history: "History",
+        giveaway: "Giveaway",
+        inbox: "Inbox",
+        popularGames: "Popular Games"
+      }
+    };
+
+    function toggleLang() {
+      lang = lang === "MM" ? "EN" : "MM";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      showToast(lang === "MM" ? "မြန်မာဘာသာသို့ ပြောင်းလဲပြီးပါပြီ" : "Switched to English");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyValue(text, msg) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg));
+    }
+
+    function hideAllViews() {
+      ["view-home", "view-mlbb-servers", "view-packages", "view-checkout",
+       "view-history", "view-giveaway", "view-notifications", "view-profile"]
+        .forEach(id => document.getElementById(id).classList.add("hidden"));
+    }
+
+    function goHome() {
+      hideAllViews();
+      document.getElementById("view-home").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function openSubView(name) {
+      hideAllViews();
+      document.getElementById("view-" + name).classList.remove("hidden");
+      if (name === "history") {
+        await syncFromFirebase();
+        renderOrderHistory();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function onBannerScroll() {
+      const track = document.getElementById("bannerTrack");
+      const slideW = track.clientWidth || 1;
+      const idx = Math.min(2, Math.max(0, Math.round(track.scrollLeft / slideW)));
+      document.querySelectorAll("#bannerDots .dot").forEach((d, i) => {
+        d.classList.toggle("active", i === idx);
+      });
+    }
+
+    function calcProfit(cost) {
+      if (cost < 5000) return 350;
+      if (cost < 15000) return 650;
+      if (cost < 30000) return 1000;
+      if (cost < 60000) return 1500;
+      if (cost < 120000) return 2000;
+      if (cost < 200000) return 3000;
+      if (cost < 400000) return 4000;
+      return 5000;
+    }
+
+    function roundTo50(num) {
+      return Math.round(num / 50) * 50;
+    }
+
+    function formatMmk(num) {
+      return Number(num || 0).toLocaleString("en-US") + " MMK";
+    }
+
+    function parseCSVLine(line) {
+      const res = [];
+      let cur = "";
+      let q = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') q = !q;
+        else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
+        else cur += ch;
+      }
+      res.push(cur.trim());
+      return res;
+    }
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const h = parseCSVLine(lines[0]).map(x => x.toLowerCase());
+      const gIdx = h.indexOf("game");
+      const sIdx = h.indexOf("server");
+      const pIdx = h.indexOf("package");
+      const cIdx = h.indexOf("cost");
+      const prIdx = h.indexOf("profit");
+
+      const out = [];
+      for (let i = 1; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        const cols = parseCSVLine(lines[i]);
+        const game = (cols[gIdx] || "").toUpperCase().includes("PUBG") ? "PUBG" : "MLBB";
+        const server = cols[sIdx] || (game === "MLBB" ? "Normal Server" : "Global Server");
+        const pkg = cols[pIdx] || "";
+        const cost = parseFloat((cols[cIdx] || "0").replace(/,/g, "")) || 0;
+        const rawPr = prIdx >= 0 && cols[prIdx] !== "" ? parseFloat(cols[prIdx]) : NaN;
+        if (!pkg || cost <= 0) continue;
+        const profit = !isNaN(rawPr) ? rawPr : calcProfit(cost);
+        const mmk = roundTo50(cost + profit);
+        out.push({ game, server, package: pkg, mmk });
+      }
+      return out;
+    }
+
+    async function loadSheetPrices() {
+      const syncEl = document.getElementById("sheetSyncLabel");
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        const csv = await res.text();
+        allItems = parseCSV(csv);
+        syncEl.textContent = allItems.length ? "Live MMK Ready ✓" : "No Sheet Rows";
+      } catch (e) {
+        syncEl.textContent = "Offline / Retry";
+      }
+      const mlbbCount = allItems.filter(i => i.game === "MLBB").length;
+      const pubgCount = allItems.filter(i => i.game === "PUBG").length;
+      document.getElementById("mlbbPkgCount").textContent = mlbbCount || "ML";
+      document.getElementById("pubgPkgCount").textContent = pubgCount || "UC";
+    }
+
+    function openGamePage(game) {
+      currentGame = game;
+      selectedPkg = null;
+      orderQty = 1;
+      updateBuyButtonState();
+
+      if (game === "MLBB") {
+        hideAllViews();
+        document.getElementById("view-mlbb-servers").classList.remove("hidden");
+        renderMlbbServers();
+      } else {
+        currentServer = "Global Server";
+        openPackageView("PUBG", "Global Server", "PUBG Mobile · Global Server");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderMlbbServers() {
+      const grid = document.getElementById("mlbbServerGrid");
+      grid.innerHTML = MLBB_SERVERS.map(s => `
+        <div class="server-tile ${s.id === currentServer ? "active" : ""}" onclick="selectMlbbServer('${s.id}')">
+          <div class="server-banner">${s.badge}</div>
+          <div class="server-label">${s.label}</div>
+        </div>
+      `).join("");
+    }
+
+    function selectMlbbServer(srvId) {
+      currentServer = srvId;
+      openPackageView("MLBB", srvId, "Mobile Legends · " + srvId);
+    }
+
+    function backFromPackages() {
+      if (currentGame === "MLBB") {
+        hideAllViews();
+        document.getElementById("view-mlbb-servers").classList.remove("hidden");
+        renderMlbbServers();
+      } else {
+        goHome();
+      }
+    }
+
+    function openPackageView(game, server, title) {
+      currentGame = game;
+      currentServer = server;
+      currentCatFilter = "ALL";
+      selectedPkg = null;
+      updateBuyButtonState();
+
+      hideAllViews();
+      document.getElementById("view-packages").classList.remove("hidden");
+      document.getElementById("pkgScreenTitle").textContent = title;
+      document.getElementById("pkgBannerSub").textContent = `${game} (${server}) · MMK`;
+
+      renderCategoryPills();
+      renderMmkPackages();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCategoryPills() {
+      const pills = currentGame === "MLBB"
+        ? ["ALL", "Weekly", "2x Diamond", "Pass / Pack"]
+        : ["ALL", "UC", "Pass", "WOW / Risk"];
+
+      const row = document.getElementById("catPillsRow");
+      row.innerHTML = pills.map(p => `
+        <button type="button" class="cat-pill ${currentCatFilter === p ? "active" : ""}" onclick="filterCategory('${p}')">${p}</button>
+      `).join("");
+    }
+
+    function filterCategory(p) {
+      currentCatFilter = p;
+      renderCategoryPills();
+      renderMmkPackages();
+    }
+
+    function matchCat(pkgName, filter) {
+      if (filter === "ALL") return true;
+      const s = pkgName.toLowerCase();
+      if (filter === "Weekly") return s.includes("weekly");
+      if (filter === "2x Diamond") return s.includes("+") || s.includes("2x");
+      if (filter === "Pass / Pack" || filter === "Pass") return s.includes("pass") || s.includes("epic") || s.includes("prime");
+      if (filter === "UC") return s.includes("uc");
+      if (filter === "WOW / Risk") return s.includes("wow") || s.includes("risk");
+      return true;
+    }
+
+    function renderMmkPackages() {
+      const grid = document.getElementById("mmkPackageGrid");
+      let items = allItems.filter(i => i.game === currentGame);
+
+      if (currentGame === "MLBB") {
+        const exact = items.filter(i => i.server.toLowerCase().includes(currentServer.split(" ")[0].toLowerCase()));
+        if (exact.length > 0) items = exact;
+      } else {
+        const srvItems = items.filter(i => i.server.toLowerCase().includes(currentServer.split(" ")[0].toLowerCase()));
+        if (srvItems.length > 0) items = srvItems;
+      }
+
+      const filtered = items.filter(i => matchCat(i.package, currentCatFilter));
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted); font-size:13px;">Package မရှိသေးပါ။</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const isSel = selectedPkg && selectedPkg.package === item.package && selectedPkg.mmk === item.mmk;
+        const icon = currentGame === "MLBB"
+          ? (/weekly/i.test(item.package) ? "🎫" : "💎")
+          : (/pass|prime/i.test(item.package) ? "🎟️" : "🪙");
+        return `
+          <div class="pkg-item ${isSel ? "selected" : ""}" onclick="selectPackageCard(${idx})">
+            <div class="pkg-check">✓</div>
+            <div class="pkg-icon">${icon}</div>
+            <div class="pkg-title">${item.package}</div>
+            <div class="pkg-mmk">${formatMmk(item.mmk)}</div>
+          </div>
+        `;
+      }).join("");
+
+      window.__visiblePkgs = filtered;
+    }
+
+    function selectPackageCard(idx) {
+      const item = (window.__visiblePkgs || [])[idx];
+      if (!item) return;
+      selectedPkg = item;
+      orderQty = 1;
+      renderMmkPackages();
+      updateBuyButtonState();
+    }
+
+    function updateBuyButtonState() {
+      const btn = document.getElementById("buyBtn");
+      if (selectedPkg) {
+        btn.classList.add("ready");
+        btn.textContent = `Buy · ${formatMmk(selectedPkg.mmk)}`;
+      } else {
+        btn.classList.remove("ready");
+        btn.textContent = "Buy";
+      }
+    }
+
+    function openOrderSummarySheet() {
+      if (!selectedPkg) {
+        showToast("Package တစ်ခု အရင်ရွေးချယ်ပါ");
+        return;
+      }
+      document.getElementById("sheetPkgName").textContent = selectedPkg.package;
+      document.getElementById("sheetPkgUnit").textContent = formatMmk(selectedPkg.mmk);
+      document.getElementById("sheetQtyVal").textContent = orderQty;
+      document.getElementById("sheetTotalMmk").textContent = formatMmk(selectedPkg.mmk * orderQty);
+
+      const isMlbb = currentGame === "MLBB";
+      document.getElementById("sheetMlbbInputs").classList.toggle("hidden", !isMlbb);
+      document.getElementById("sheetPubgInputs").classList.toggle("hidden", isMlbb);
+
+      liveCheckAccount();
+      document.getElementById("orderSheet").classList.add("open");
+    }
+
+    function changeQty(delta) {
+      orderQty = Math.max(1, Math.min(20, orderQty + delta));
+      document.getElementById("sheetQtyVal").textContent = orderQty;
+      if (selectedPkg) {
+        document.getElementById("sheetTotalMmk").textContent = formatMmk(selectedPkg.mmk * orderQty);
+      }
+    }
+
+    function liveCheckAccount() {
+      const ign = document.getElementById("inpIgn").value.trim();
+      const box = document.getElementById("accountCheckBox");
+      const card = document.getElementById("playerInfoCard");
+
+      if (currentGame === "MLBB") {
+        const uid = document.getElementById("inpUserId").value.trim();
+        const zid = document.getElementById("inpZoneId").value.trim();
+        if (/^\d{5,12}$/.test(uid) && /^\d{3,6}$/.test(zid) && ign) {
+          card.classList.add("verified");
+          box.innerHTML = `✓ <strong>${ign}</strong> (${currentServer}) · ID: ${uid} (${zid})`;
+        } else {
+          card.classList.remove("verified");
+          box.textContent = "User ID, Zone ID နှင့် In-Game Name ကို မှန်ကန်စွာ ဖြည့်ပါ။";
+        }
+      } else {
+        const pid = document.getElementById("inpPubgId").value.trim();
+        if (/^\d{7,15}$/.test(pid)) {
+          card.classList.add("verified");
+          box.innerHTML = `✓ <strong>${ign || "PUBG Player"}</strong> (${currentServer}) · Player ID: ${pid}`;
+        } else {
+          card.classList.remove("verified");
+          box.textContent = "PUBG Player ID (ဂဏန်း ၇ လုံးမှ ၁၅ လုံး) ကို မှန်ကန်စွာ ဖြည့်ပါ။";
+        }
+      }
+    }
+
+    function proceedToCheckout() {
+      const ign = document.getElementById("inpIgn").value.trim();
+      let acctSummary = "";
+
+      if (currentGame === "MLBB") {
+        const uid = document.getElementById("inpUserId").value.trim();
+        const zid = document.getElementById("inpZoneId").value.trim();
+        if (!/^\d{5,12}$/.test(uid) || !/^\d{3,6}$/.test(zid) || !ign) {
+          showToast("User ID, Zone ID နှင့် IGN ကို မှန်ကန်စွာ ဖြည့်ပါ");
+          return;
+        }
+        acctSummary = `User ID: ${uid} · Zone ID: ${zid}`;
+      } else {
+        const pid = document.getElementById("inpPubgId").value.trim();
+        if (!/^\d{7,15}$/.test(pid)) {
+          showToast("PUBG Player ID ကို မှန်ကန်စွာ ဖြည့်ပါ");
+          return;
+        }
+        acctSummary = `Player ID: ${pid}`;
+      }
+
+      closeModal("orderSheet");
+      hideAllViews();
+      document.getElementById("view-checkout").classList.remove("hidden");
+
+      const total = selectedPkg.mmk * orderQty;
+      document.getElementById("coOrderSummary").innerHTML = `
+        <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:800;">
+          <span>x${orderQty} ${selectedPkg.package}</span>
+          <span style="color:var(--gold);">${formatMmk(total)}</span>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">${currentGame} · ${currentServer}</div>
+      `;
+
+      document.getElementById("coPlayerInfo").innerHTML = `
+        <div style="font-size:13px;"><strong>Player Name:</strong> ${ign || "-"}</div>
+        <div style="font-size:13px; margin-top:4px;"><strong>${acctSummary}</strong></div>
+        <div style="font-size:12px; color:var(--teal); margin-top:4px;">Server: ${currentServer}</div>
+      `;
+
+      selectPayMethod(paymentMethod);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToPackagesFromCheckout() {
+      hideAllViews();
+      document.getElementById("view-packages").classList.remove("hidden");
+    }
+
+    function selectPayMethod(method) {
+      paymentMethod = method;
+      document.getElementById("payTileKBZ").classList.toggle("active", method === "KBZPay");
+      document.getElementById("payTileWave").classList.toggle("active", method === "WavePay");
+      const qrBox = document.getElementById("qrBoxCard");
+      qrBox.classList.toggle("wave-qr", method === "WavePay");
+      document.getElementById("qrHeading").textContent = `Scan QR to Pay (${method})`;
+    }
+
+    function handleScreenshotUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById("ssFileName").textContent = "✓ " + file.name;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        screenshotDataUrl = ev.target.result;
+        const img = document.getElementById("ssPreviewImg");
+        img.src = screenshotDataUrl;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function openTelegramOrderStep() {
+      if (!screenshotDataUrl) {
+        showToast("ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
+        return;
+      }
+
+      await syncFromFirebase();
+      const user = getLoggedInUser();
+      if (user && isPhoneBanned(user.phone)) {
+        showToast("ဤအကောင့်ကို Admin မှ Ban ထားပါသည်");
+        return;
+      }
+
+      const total = selectedPkg.mmk * orderQty;
+      const ign = document.getElementById("inpIgn").value.trim() || "-";
+      const idText = currentGame === "MLBB"
+        ? `${document.getElementById("inpUserId").value.trim()} (${document.getElementById("inpZoneId").value.trim()})`
+        : document.getElementById("inpPubgId").value.trim();
+
+      const orderObj = {
+        id: "SZ" + Date.now().toString().slice(-6),
+        ownerPhone: user ? user.phone : "",
+        buyer: user ? `${user.name} (${user.phone})` : "Guest",
+        game: currentGame,
+        server: currentServer,
+        acct: idText,
+        ign,
+        pkg: selectedPkg.package,
+        qty: orderQty,
+        total,
+        pay: paymentMethod,
+        status: "Pending",
+        createdAt: Date.now(),
+        time: new Date().toLocaleString()
+      };
+
+      const tgText = [
+        "SafeZone Gaming Store Order",
+        `Order ID: ${orderObj.id}`,
+        `Buyer: ${orderObj.buyer}`,
+        `Game: ${orderObj.game} (${orderObj.server})`,
+        `Account: ${orderObj.acct}`,
+        `IGN: ${orderObj.ign}`,
+        `Package: x${orderObj.qty} ${orderObj.pkg}`,
+        `Total: ${formatMmk(orderObj.total)}`,
+        `Payment: ${orderObj.pay} (09779877940)`
+      ].join("\n");
+
+      draftOrderForTg = {
+        orderObj,
+        tgUrl: `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(tgText)}`
+      };
+      openedTelegramAt = 0;
+      document.getElementById("tgSendModal").classList.add("open");
+    }
+
+    function openTelegramAppOnly() {
+      if (!draftOrderForTg) return;
+      openedTelegramAt = Date.now();
+      window.open(draftOrderForTg.tgUrl, "_blank");
+    }
+
+    async function confirmSentToTelegramAndSaveHistory() {
+      if (!draftOrderForTg) {
+        showToast("Order အချက်အလက် မရှိပါ");
+        return;
+      }
+      if (!openedTelegramAt) {
+        showToast("ပထမ '1. Telegram ဖွင့်၍ Order ပို့မည်' ကို နှိပ်ပြီး Telegram ပို့ပါ");
+        return;
+      }
+
+      const ord = draftOrderForTg.orderObj;
+      draftOrderForTg = null;
+      openedTelegramAt = 0;
+      closeModal("tgSendModal");
+
+      if (ord.ownerPhone) {
+        const list = getMyOrders(ord.ownerPhone);
+        list.unshift(ord);
+        saveMyOrders(list, ord.ownerPhone);
+      }
+
+      try {
+        await fbPut(`/orders/${ord.id}`, ord);
+      } catch (e) {}
+
+      showToast("Order History ထဲ ထည့်သွင်းပြီးပါပြီ!");
+      openSubView("history");
+    }
+
+    function renderOrderHistory() {
+      const box = document.getElementById("orderHistoryContainer");
+      const user = getLoggedInUser();
+
+      if (!user) {
+        document.getElementById("historyPageTitle").textContent = "Order History · Sign In Required";
+        box.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:38px; margin-bottom:10px;">🔒</div>
+            <div style="margin-bottom:14px;">ကိုယ့် Order History ကြည့်ရန် ဖုန်းနံပါတ်နှင့် Password ဖြင့် Sign In ဝင်ပါ။</div>
+            <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">Go to Sign In / Create</button>
+          </div>
+        `;
+        return;
+      }
+
+      const myOrders = getMyOrders();
+      document.getElementById("historyPageTitle").textContent = `Order History · ${user.phone}`;
+
+      if (!myOrders.length) {
+        box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>You have no orders yet.</div></div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="customer-locked-list">` + myOrders.map(o => {
+        const stClass = o.status === "Confirmed"
+          ? "st-done"
+          : (o.status === "Rejected" ? "st-rejected" : "st-pending");
+        return `
+          <div class="order-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>#${o.id} · ${o.game}</strong>
+              <span class="status-tag ${stClass}">${o.status}</span>
+            </div>
+            <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    function openHowToFindId() {
+      document.getElementById("howIdModal").classList.add("open");
+    }
+
+    function openSupportModal() {
+      document.getElementById("supportModal").classList.add("open");
+    }
+
+    function sendSupportToTg() {
+      const msg = document.getElementById("supportMsgInput").value.trim() || "မင်္ဂလာပါ Admin၊ မေးစရာလေးရှိလို့ပါ။";
+      closeModal("supportModal");
+      window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function onBackdropClick(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    syncCustomerUI();
+    loadSheetPrices();
+    syncFromFirebase();
+  </script>
+</body>
+</html>

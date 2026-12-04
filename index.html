@@ -900,8 +900,8 @@
       padding: 14px 16px 40px;
     }
 
-    /* History ကို ဝယ်သူဘက်က ဘာမှနှိပ်မရ၊ Copy ယူမရအောင် ပိတ်ထားသည် */
-    .locked-history-list {
+    /* ဝယ်သူဘက်က History ထဲ ဘာမှနှိပ်မရ၊ Copy ယူမရအောင် ပိတ်ထားသည် */
+    .customer-locked-list {
       user-select: none;
       -webkit-user-select: none;
       pointer-events: none;
@@ -925,6 +925,23 @@
     .st-pending {
       background: rgba(250, 204, 21, 0.16);
       color: var(--gold);
+    }
+
+    .st-done {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .admin-confirm-btn {
+      margin-top: 10px;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid var(--green);
+      color: #86efac;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .giveaway-card {
@@ -1199,11 +1216,11 @@
           <img id="ssPreviewImg" class="ss-preview" alt="Receipt Preview" />
         </div>
 
-        <button type="button" class="confirm-btn" onclick="submitFinalOrder()">Confirm Order</button>
+        <button type="button" class="confirm-btn" onclick="openTelegramOrderStep()">Confirm Order</button>
       </div>
     </div>
 
-    <!-- ==================== VIEW 5: ORDER HISTORY (READ-ONLY, NO CLICK / NO COPY) ==================== -->
+    <!-- ==================== VIEW 5: ORDER HISTORY ==================== -->
     <div id="view-history" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
@@ -1243,7 +1260,7 @@
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong style="font-size:13.5px;">⚡ Service & Network Notice</strong>
-            <span class="status-tag" style="background:rgba(34,197,94,0.18); color:#86efac;">Info</span>
+            <span class="status-tag st-done">Info</span>
           </div>
           <p style="font-size:12.5px; color:#e2e8f0; margin-top:8px; line-height:1.55;">
             ပုံမှန်အားဖြင့် 5–15 မိနစ်အတွင်း ထည့်သွင်းပေးပါသည်။ လိုင်းအခက်အခဲ သို့မဟုတ် Server ကြန့်ကြာချိန်များရှိပါက ဤနေရာတွင် ကြေညာချက်များ ထည့်သွင်းဖော်ပြပေးပါမည်။
@@ -1252,7 +1269,7 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 8: ACCOUNT (PERSISTENT SESSION) ==================== -->
+    <!-- ==================== VIEW 8: ACCOUNT ==================== -->
     <div id="view-profile" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
@@ -1270,7 +1287,6 @@
           <button type="button" id="logoutBtn" class="mini-copy hidden" onclick="requestProtectedAction('logout')">🔐 Sign Out</button>
         </div>
 
-        <!-- Logged-in ဖြစ်နေရင် Password ခဏခဏ ရိုက်စရာမလိုဘဲ Active Account Card ပြမည် -->
         <div class="detail-box hidden" id="activeSessionBox">
           <div class="info-box-title">Active Account Session</div>
           <div style="font-size:13px; color:#e2e8f0; line-height:1.6;">
@@ -1279,7 +1295,6 @@
           </div>
         </div>
 
-        <!-- Logged-out ဖြစ်မှ Sign In / Create Account Panel ပြမည် -->
         <div class="detail-box" id="authFormsCard">
           <div class="auth-tabs">
             <button type="button" class="auth-tab active" id="tabLogin" onclick="applyAuthTabUI('login')">Sign In</button>
@@ -1307,18 +1322,32 @@
           <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="openSubView('giveaway')">🎁 Giveaway Area ›</div>
           <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="toggleLang()">🌐 Language (MM / EN) ›</div>
           <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="openSupportModal()">💬 Contact Admin (@safezonegamingofficial) ›</div>
+          <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer; color:#facc15;" id="adminModeToggleRow" onclick="toggleAdminMode()">🔓 Admin Mode (Order Confirm) ›</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADMIN PIN LOCK FOR SIGN OUT ==================== -->
+  <!-- ==================== MODAL: TELEGRAM SEND & SAVE TO HISTORY ==================== -->
+  <div id="tgSendModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'tgSendModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">✈️ Telegram သို့ Order ပို့ရန်</div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px; line-height:1.6;">
+        အောက်ပါ ခလုတ်ကို နှိပ်ပြီး Telegram ထဲတွင် Order ပို့လိုက်ပါ။ Telegram သို့ မပို့ရသေးပါက History ထဲ မထည့်ပါ။
+      </p>
+      <button type="button" class="secondary-btn" onclick="openTelegramAppOnly()">1. Telegram ဖွင့်၍ Order ပို့မည်</button>
+      <button type="button" class="confirm-btn" onclick="confirmSentToTelegramAndSaveHistory()">2. Telegram ပို့ပြီးပါပြီ (History ထဲ ထည့်မည်)</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN PIN ==================== -->
   <div id="adminLockModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'adminLockModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title">🔐 Admin PIN Required</div>
       <p id="adminLockDesc" style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
-        အကောင့်ထွက်ခြင်းကို Admin PIN ဖြင့် ကာကွယ်ထားပါသည်။
+        Admin PIN ရိုက်ထည့်ပါ။
       </p>
       <input type="password" id="adminLockPinInput" inputmode="numeric" class="app-input" placeholder="Admin PIN ရိုက်ထည့်ပါ" />
       <button type="button" class="confirm-btn" onclick="verifyAdminLockPin()">အတည်ပြုမည်</button>
@@ -1460,9 +1489,10 @@
     let screenshotDataUrl = "";
     let lang = "MM";
     let pendingLockAction = null;
+    let isAdminUnlocked = false;
 
-    // Telegram သို့ ပို့ပြီးမှသာ Order History ထဲ ထည့်ပေးရန် ခေတ္တစောင့်ဆိုင်းထားမည့် Order
-    let pendingTgOrder = null;
+    let draftOrderForTg = null;
+    let openedTelegramAt = 0;
 
     let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
     let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
@@ -1499,6 +1529,24 @@
       document.getElementById("authRegisterPanel").classList.toggle("hidden", isLogin);
     }
 
+    function toggleAdminMode() {
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        updateAdminModeRowLabel();
+        showToast("Admin Mode ပိတ်ပြီးပါပြီ");
+        return;
+      }
+      pendingLockAction = "admin_mode";
+      document.getElementById("adminLockPinInput").value = "";
+      document.getElementById("adminLockDesc").textContent = "Admin Confirm ခလုတ် ဖွင့်ရန် Admin PIN ရိုက်ထည့်ပါ။";
+      document.getElementById("adminLockModal").classList.add("open");
+    }
+
+    function updateAdminModeRowLabel() {
+      const row = document.getElementById("adminModeToggleRow");
+      row.textContent = isAdminUnlocked ? "🔒 Exit Admin Mode (Active)" : "🔓 Admin Mode (Order Confirm) ›";
+    }
+
     function requestProtectedAction(actionType) {
       if (!getLoggedInUser()) return;
       pendingLockAction = actionType;
@@ -1520,10 +1568,16 @@
 
       if (action === "logout") {
         activeSessionPhone = "";
+        isAdminUnlocked = false;
+        updateAdminModeRowLabel();
         localStorage.removeItem("sz_active_session_phone");
         applyAuthTabUI("login");
         syncCustomerUI();
         showToast("Guest အဖြစ် ပြန်ပြောင်းပြီးပါပြီ");
+      } else if (action === "admin_mode") {
+        isAdminUnlocked = true;
+        updateAdminModeRowLabel();
+        showToast("Admin Mode ဖွင့်ပြီးပါပြီ (History ထဲ Confirm လုပ်နိုင်ပါပြီ)");
       }
     }
 
@@ -2094,8 +2148,7 @@
       reader.readAsDataURL(file);
     }
 
-    // Telegram link ဖွင့်ပြီးမှသာ Order ကို History ထဲ ထည့်ပေးမည်
-    function submitFinalOrder() {
+    function openTelegramOrderStep() {
       if (!screenshotDataUrl) {
         showToast("ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
         return;
@@ -2136,36 +2189,44 @@
         `Payment: ${orderObj.pay} (09779877940)`
       ].join("\n");
 
-      pendingTgOrder = orderObj;
-      showToast("Telegram ပို့ရန် ဖွင့်နေပါသည်...");
-      window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(tgText)}`, "_blank");
+      draftOrderForTg = {
+        orderObj,
+        tgUrl: `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(tgText)}`
+      };
+      openedTelegramAt = 0;
+      document.getElementById("tgSendModal").classList.add("open");
     }
 
-    function commitPendingTgOrderIfAny() {
-      if (!pendingTgOrder) return;
-      const ord = pendingTgOrder;
-      pendingTgOrder = null;
+    function openTelegramAppOnly() {
+      if (!draftOrderForTg) return;
+      openedTelegramAt = Date.now();
+      window.open(draftOrderForTg.tgUrl, "_blank");
+    }
+
+    function confirmSentToTelegramAndSaveHistory() {
+      if (!draftOrderForTg) {
+        showToast("Order အချက်အလက် မရှိပါ");
+        return;
+      }
+      if (!openedTelegramAt) {
+        showToast("ပထမ '1. Telegram ဖွင့်၍ Order ပို့မည်' ကို နှိပ်ပြီး Telegram ပို့ပါ");
+        return;
+      }
+
+      const ord = draftOrderForTg.orderObj;
+      draftOrderForTg = null;
+      openedTelegramAt = 0;
+      closeModal("tgSendModal");
 
       if (ord.ownerPhone) {
         const list = getMyOrders(ord.ownerPhone);
         list.unshift(ord);
         saveMyOrders(list, ord.ownerPhone);
       }
-      renderOrderHistory();
-      showToast("Telegram သို့ ပို့ပြီး Order History ထဲ မှတ်တမ်းတင်ပြီးပါပြီ။");
+
+      showToast("Order History ထဲ ထည့်သွင်းပြီးပါပြီ!");
+      openSubView("history");
     }
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && pendingTgOrder) {
-        commitPendingTgOrderIfAny();
-      }
-    });
-
-    window.addEventListener("focus", () => {
-      if (pendingTgOrder) {
-        commitPendingTgOrderIfAny();
-      }
-    });
 
     function renderOrderHistory() {
       const box = document.getElementById("orderHistoryContainer");
@@ -2191,17 +2252,35 @@
         return;
       }
 
-      box.innerHTML = `<div class="locked-history-list">` + myOrders.map(o => `
-        <div class="order-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>#${o.id} · ${o.game}</strong>
-            <span class="status-tag st-pending">${o.status}</span>
+      const listClass = isAdminUnlocked ? "" : "customer-locked-list";
+      box.innerHTML = `<div class="${listClass}">` + myOrders.map((o, idx) => {
+        const badgeClass = o.status === "Confirmed" ? "st-done" : "st-pending";
+        const adminBtn = (isAdminUnlocked && o.status !== "Confirmed")
+          ? `<button type="button" class="admin-confirm-btn" onclick="adminMarkConfirmed(${idx})">✅ ငွေဖြည့်ပြီး (Confirmed)</button>`
+          : "";
+        return `
+          <div class="order-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>#${o.id} · ${o.game}</strong>
+              <span class="status-tag ${badgeClass}">${o.status}</span>
+            </div>
+            <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
+            ${adminBtn}
           </div>
-          <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
-        </div>
-      `).join("") + `</div>`;
+        `;
+      }).join("") + `</div>`;
+    }
+
+    function adminMarkConfirmed(idx) {
+      if (!isAdminUnlocked) return;
+      const myOrders = getMyOrders();
+      if (!myOrders[idx]) return;
+      myOrders[idx].status = "Confirmed";
+      saveMyOrders(myOrders);
+      renderOrderHistory();
+      showToast("Confirmed အဖြစ် ပြောင်းပြီးပါပြီ");
     }
 
     function openHowToFindId() {
@@ -2227,6 +2306,7 @@
     }
 
     syncCustomerUI();
+    updateAdminModeRowLabel();
     loadSheetPrices();
   </script>
 </body>

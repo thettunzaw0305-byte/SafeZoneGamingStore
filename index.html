@@ -10,7 +10,6 @@
   <style>
     :root {
       --bg: #120b1e;
-      --bg-2: #1b112c;
       --card: #221638;
       --card-2: #2b1c47;
       --line: rgba(192, 132, 252, 0.22);
@@ -48,7 +47,6 @@
       position: relative;
     }
 
-    /* Top Bar */
     .top-header {
       padding: 14px 16px 10px;
       display: flex;
@@ -141,7 +139,6 @@
       background: var(--red);
     }
 
-    /* Sub-screen Top Bar */
     .sub-topbar {
       display: flex;
       align-items: center;
@@ -169,7 +166,6 @@
       color: #fff;
     }
 
-    /* Ticker */
     .ticker-wrap {
       padding: 4px 16px 10px;
     }
@@ -193,7 +189,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Horizontal Banner Slider */
     .banner-section {
       padding: 0 16px 14px;
     }
@@ -221,8 +216,6 @@
       flex-direction: column;
       justify-content: space-between;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      position: relative;
-      overflow: hidden;
     }
 
     .slide-1 {
@@ -282,7 +275,6 @@
       background: var(--purple-bright);
     }
 
-    /* Section Title */
     .sec-head {
       padding: 4px 16px 10px;
       display: flex;
@@ -312,7 +304,6 @@
       color: var(--teal);
     }
 
-    /* Games Grid */
     .games-grid {
       padding: 0 16px 18px;
       display: grid;
@@ -326,16 +317,6 @@
       border-radius: 16px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      position: relative;
-    }
-
-    .game-card:active {
-      transform: scale(0.98);
-    }
-
-    .game-card.selected-game {
-      border-color: var(--purple-bright);
     }
 
     .game-art {
@@ -377,7 +358,6 @@
       color: #fff;
     }
 
-    /* Info Box */
     .info-box {
       margin: 12px 16px;
       background: var(--card);
@@ -396,7 +376,6 @@
       margin-bottom: 6px;
     }
 
-    /* Server Grid */
     .server-grid {
       padding: 0 16px 16px;
       display: grid;
@@ -414,7 +393,6 @@
 
     .server-tile.active {
       border-color: var(--purple-bright);
-      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.4);
     }
 
     .server-banner {
@@ -436,7 +414,6 @@
       color: #fff;
     }
 
-    /* Filter Chips */
     .cat-pills {
       padding: 0 16px 12px;
       display: flex;
@@ -467,7 +444,6 @@
       color: #fff;
     }
 
-    /* Package Grid (MMK Only) */
     .pkg-grid {
       padding: 0 16px 16px;
       display: grid;
@@ -535,7 +511,6 @@
       color: var(--gold);
     }
 
-    /* Fixed Bottom Bar on Package Screen */
     .package-bar {
       position: fixed;
       bottom: 0;
@@ -587,7 +562,6 @@
       color: #fff;
     }
 
-    /* Bottom Sheet Modal (Order Summary & ID Check) */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -743,7 +717,6 @@
       cursor: pointer;
     }
 
-    /* Checkout View */
     .checkout-wrap {
       padding: 14px 16px 110px;
     }
@@ -762,7 +735,6 @@
       padding: 12px;
       text-align: center;
       cursor: pointer;
-      position: relative;
     }
 
     .pay-tile.active {
@@ -875,7 +847,6 @@
       display: none;
     }
 
-    /* Order History & Giveaway & Notifications */
     .list-page {
       padding: 14px 16px 40px;
     }
@@ -982,10 +953,10 @@
     <div id="view-home">
       <header class="top-header">
         <div class="user-greet" onclick="openSubView('profile')">
-          <div class="avatar-circle" id="avatarLetter">T</div>
+          <div class="avatar-circle" id="avatarLetter">G</div>
           <div>
             <div class="greet-sub" data-i18n="hello">Hello,</div>
-            <div class="greet-name" id="headerUserName">Thet</div>
+            <div class="greet-name" id="headerUserName">Guest</div>
           </div>
         </div>
 
@@ -1019,7 +990,6 @@
         </div>
       </div>
 
-      <!-- Horizontal Slide Banner -->
       <section class="banner-section">
         <div class="banner-track" id="bannerTrack" onscroll="onBannerScroll()">
           <div class="banner-slide slide-1">
@@ -1155,14 +1125,14 @@
           <div class="qr-frame" id="qrVisual">
             <div>SAFEZONE PAY</div>
             <div style="font-size: 15px; margin: 4px 0;">09779877940</div>
-            <div style="font-size: 10px; color: #475569;">Thet Tun Zaw</div>
+            <div style="font-size: 10px; color: #475569;">SafeZone Official</div>
           </div>
-          <div style="font-size: 12px; font-weight: 700;">Thet Tun Zaw · 09779877940</div>
+          <div style="font-size: 12px; font-weight: 700;">SafeZone Official · 09779877940</div>
         </div>
 
         <div class="detail-box">
           <div style="font-size: 11px; color: var(--muted);">Account Name</div>
-          <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin-top: 2px;">Thet Tun Zaw</div>
+          <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin-top: 2px;">SafeZone Official</div>
 
           <div class="copy-line">
             <div>
@@ -1174,7 +1144,7 @@
 
           <div class="info-box-title" style="margin-top: 12px;">ငွေလွှဲလမ်းညွှန် (Instructions)</div>
           <div style="font-size: 12px; color: #e2e8f0; line-height: 1.65;">
-            • <strong>09779877940 (Thet Tun Zaw)</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>
+            • <strong>09779877940 (SafeZone Official)</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>
             • Notes တွင် <strong>Payment</strong> ဟုသာ ထည့်ပေးပါ။<br/>
             • ငွေလွှဲပြေစာ Screenshot ကို အောက်တွင် တင်ပြီး Order တင်ပေးပါ။
           </div>
@@ -1194,11 +1164,11 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 5: ORDER HISTORY ==================== -->
+    <!-- ==================== VIEW 5: ORDER HISTORY (PRIVATE PER CUSTOMER) ==================== -->
     <div id="view-history" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <div class="sub-title">Order History</div>
+        <div class="sub-title" id="historyPageTitle">Order History</div>
       </div>
       <div class="list-page" id="orderHistoryContainer"></div>
     </div>
@@ -1243,23 +1213,33 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 8: MY PROFILE ==================== -->
+    <!-- ==================== VIEW 8: CUSTOMER ACCOUNT & PROFILE ==================== -->
     <div id="view-profile" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <div class="sub-title">My Profile</div>
+        <div class="sub-title">My Account</div>
       </div>
       <div class="list-page">
         <div class="detail-box" style="display:flex; align-items:center; gap:12px;">
-          <div class="avatar-circle" style="width:52px; height:52px; font-size:20px;">T</div>
+          <div class="avatar-circle" id="profileAvatarLetter" style="width:52px; height:52px; font-size:20px;">G</div>
           <div>
-            <div style="font-size:16px; font-weight:800;">Thet Tun Zaw</div>
-            <div style="font-size:12px; color:var(--muted);">SafeZone Gaming Store Account</div>
+            <div style="font-size:16px; font-weight:800;" id="profileDisplayName">Guest</div>
+            <div style="font-size:12px; color:var(--muted);" id="profileAccountTag">Private Order Account</div>
           </div>
         </div>
 
         <div class="detail-box">
-          <div style="padding:8px 0; cursor:pointer;" onclick="openSubView('history')">🧾 Order History ›</div>
+          <div class="info-box-title">Customer Account (အကောင့်ဖွင့် / ပြောင်းရန်)</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+            ဝယ်သူတစ်ဦးချင်းစီ အမည် (သို့မဟုတ် Phone/ID) ထည့်ပြီး သိမ်းထားနိုင်ပါသည်။ ကိုယ့်အကောင့်ဖြင့် ဝယ်ထားသော Order များကိုသာ သီးသန့်မြင်ရပါမည်။
+          </div>
+          <input type="text" id="custNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" />
+          <input type="text" id="custPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် သို့မဟုတ် Account ID (Optional)" />
+          <button type="button" class="confirm-btn" onclick="saveCustomerAccount()">Save Account</button>
+        </div>
+
+        <div class="detail-box">
+          <div style="padding:8px 0; cursor:pointer;" onclick="openSubView('history')">🧾 My Order History ›</div>
           <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="openSubView('giveaway')">🎁 Giveaway Area ›</div>
           <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="toggleLang()">🌐 Language (MM / EN) ›</div>
           <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="openSupportModal()">💬 Contact Admin (@safezonegamingofficial) ›</div>
@@ -1319,6 +1299,21 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: ADMIN PIN CONFIRM ==================== -->
+  <div id="adminPinModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'adminPinModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">🔐 Admin Confirm PIN</div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+        ဝယ်သူများ ကိုယ့်ဘာသာ Confirmed ပြောင်းမရစေရန် Admin PIN Code ထည့်ပါ။
+      </p>
+      <input type="password" id="adminPinInput" inputmode="numeric" class="app-input" placeholder="Admin PIN ရိုက်ထည့်ပါ" />
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="confirm-btn" onclick="verifyAdminPinAndConfirm()">အတည်ပြုမည်</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: HOW TO FIND ID ==================== -->
   <div id="howIdModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'howIdModal')">
     <div class="sheet-panel">
@@ -1353,14 +1348,13 @@
         ဈေးနှုန်း၊ Server သို့မဟုတ် Order နှင့်ပတ်သက်ပြီး မေးလိုသော စာသားကို ရိုက်ပြီး Telegram Admin သို့ တိုက်ရိုက်ပို့နိုင်ပါသည်။
       </p>
       <textarea id="supportMsgInput" rows="3" class="app-input" placeholder="ဥပမာ - Weekly Pass ဘယ်နှစ်ကြိမ် Stack ဝယ်လို့ရလဲဗျ..."></textarea>
-      <div style="display:flex; gap:10px;">
-        <button type="button" class="confirm-btn" onclick="sendSupportToTg()">✈️ Telegram ပို့ရန်</button>
-      </div>
+      <button type="button" class="confirm-btn" onclick="sendSupportToTg()">✈️ Telegram ပို့ရန်</button>
     </div>
   </div>
 
   <script>
     const TG_USERNAME = "safezonegamingofficial";
+    const ADMIN_PIN = "2027"; // ကိုယ်ကြိုက်တဲ့ Admin PIN နံပါတ် ပြောင်းထားနိုင်သည်
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
 
     const MLBB_SERVERS = [
@@ -1381,7 +1375,50 @@
     let paymentMethod = "KBZPay";
     let screenshotDataUrl = "";
     let lang = "MM";
-    let orders = JSON.parse(localStorage.getItem("sz_orders_v1") || "[]");
+    let pendingConfirmIndex = null;
+
+    let customerAccount = JSON.parse(localStorage.getItem("sz_customer_acct") || '{"name":"Guest","phone":""}');
+    let allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_by_user_v1") || "{}");
+
+    function getCurrentUserKey() {
+      const n = (customerAccount.name || "Guest").trim().toLowerCase();
+      const p = (customerAccount.phone || "").trim().toLowerCase();
+      return `${n}__${p}`;
+    }
+
+    function getMyOrders() {
+      const key = getCurrentUserKey();
+      return allOrdersStore[key] || [];
+    }
+
+    function saveMyOrders(list) {
+      const key = getCurrentUserKey();
+      allOrdersStore[key] = list;
+      localStorage.setItem("sz_orders_by_user_v1", JSON.stringify(allOrdersStore));
+    }
+
+    function syncCustomerUI() {
+      const name = (customerAccount.name || "Guest").trim() || "Guest";
+      const letter = name.charAt(0).toUpperCase() || "G";
+      document.getElementById("headerUserName").textContent = name;
+      document.getElementById("avatarLetter").textContent = letter;
+      document.getElementById("profileDisplayName").textContent = name;
+      document.getElementById("profileAvatarLetter").textContent = letter;
+      document.getElementById("profileAccountTag").textContent = customerAccount.phone
+        ? `Account · ${customerAccount.phone}`
+        : "Private Order Account";
+      document.getElementById("custNameInput").value = name === "Guest" ? "" : name;
+      document.getElementById("custPhoneInput").value = customerAccount.phone || "";
+    }
+
+    function saveCustomerAccount() {
+      const nameVal = document.getElementById("custNameInput").value.trim() || "Guest";
+      const phoneVal = document.getElementById("custPhoneInput").value.trim();
+      customerAccount = { name: nameVal, phone: phoneVal };
+      localStorage.setItem("sz_customer_acct", JSON.stringify(customerAccount));
+      syncCustomerUI();
+      showToast("အကောင့်အချက်အလက် သိမ်းဆည်းပြီးပါပြီ");
+    }
 
     const I18N = {
       MM: {
@@ -1807,6 +1844,7 @@
 
       const orderObj = {
         id: "SZ" + Date.now().toString().slice(-6),
+        buyer: customerAccount.name || "Guest",
         game: currentGame,
         server: currentServer,
         acct: idText,
@@ -1819,12 +1857,14 @@
         time: new Date().toLocaleString()
       };
 
-      orders.unshift(orderObj);
-      localStorage.setItem("sz_orders_v1", JSON.stringify(orders));
+      const myList = getMyOrders();
+      myList.unshift(orderObj);
+      saveMyOrders(myList);
 
       const tgText = [
         "SafeZone Gaming Store Order",
         `Order ID: ${orderObj.id}`,
+        `Buyer: ${orderObj.buyer}`,
         `Game: ${orderObj.game} (${orderObj.server})`,
         `Account: ${orderObj.acct}`,
         `IGN: ${orderObj.ign}`,
@@ -1833,19 +1873,22 @@
         `Payment: ${orderObj.pay} (09779877940)`
       ].join("\n");
 
-      showToast("Order မှတ်တမ်းသိမ်းပြီးပါပြီ! Telegram ပို့နေသည်...");
+      showToast("ကိုယ့်အကောင့် Order History ထဲ သိမ်းပြီးပါပြီ! Telegram ပို့နေသည်...");
       window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(tgText)}`, "_blank");
       openSubView("history");
     }
 
     function renderOrderHistory() {
       const box = document.getElementById("orderHistoryContainer");
-      if (!orders.length) {
+      const myOrders = getMyOrders();
+      document.getElementById("historyPageTitle").textContent = `Order History · ${customerAccount.name || "Guest"}`;
+
+      if (!myOrders.length) {
         box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>You have no orders yet.</div></div>`;
         return;
       }
 
-      box.innerHTML = orders.map((o, idx) => `
+      box.innerHTML = myOrders.map((o, idx) => `
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong>#${o.id} · ${o.game}</strong>
@@ -1855,18 +1898,34 @@
           <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
           <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
           ${o.status !== "Confirmed"
-            ? `<button type="button" class="confirm-done-btn" onclick="markOrderConfirmed(${idx})">✓ Admin Confirm (ထည့်ပေးပြီး)</button>`
+            ? `<button type="button" class="confirm-done-btn" onclick="openAdminPinModal(${idx})">🔐 Admin Confirm</button>`
             : ""}
         </div>
       `).join("");
     }
 
-    function markOrderConfirmed(idx) {
-      if (!orders[idx]) return;
-      orders[idx].status = "Confirmed";
-      localStorage.setItem("sz_orders_v1", JSON.stringify(orders));
-      renderOrderHistory();
-      showToast("Order Confirmed အဖြစ် ပြောင်းပြီးပါပြီ");
+    function openAdminPinModal(idx) {
+      pendingConfirmIndex = idx;
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinModal").classList.add("open");
+    }
+
+    function verifyAdminPinAndConfirm() {
+      const enteredPin = document.getElementById("adminPinInput").value.trim();
+      if (enteredPin !== ADMIN_PIN) {
+        showToast("Admin PIN မှားယွင်းနေပါသည်!");
+        return;
+      }
+
+      const myOrders = getMyOrders();
+      if (pendingConfirmIndex !== null && myOrders[pendingConfirmIndex]) {
+        myOrders[pendingConfirmIndex].status = "Confirmed";
+        saveMyOrders(myOrders);
+        renderOrderHistory();
+        showToast("Order Confirmed အဖြစ် ပြောင်းပြီးပါပြီ");
+      }
+      pendingConfirmIndex = null;
+      closeModal("adminPinModal");
     }
 
     function openHowToFindId() {
@@ -1891,6 +1950,7 @@
       if (e.target.id === id) closeModal(id);
     }
 
+    syncCustomerUI();
     loadSheetPrices();
   </script>
 </body>

@@ -900,6 +900,13 @@
       padding: 14px 16px 40px;
     }
 
+    /* History ကို ဝယ်သူဘက်က ဘာမှနှိပ်မရ၊ Copy ယူမရအောင် ပိတ်ထားသည် */
+    .locked-history-list {
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+    }
+
     .order-card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -918,23 +925,6 @@
     .st-pending {
       background: rgba(250, 204, 21, 0.16);
       color: var(--gold);
-    }
-
-    .st-done {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-    }
-
-    .confirm-done-btn {
-      margin-top: 10px;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid var(--green);
-      color: #86efac;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
     }
 
     .giveaway-card {
@@ -1213,13 +1203,13 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 5: ORDER HISTORY ==================== -->
+    <!-- ==================== VIEW 5: ORDER HISTORY (READ-ONLY, NO CLICK / NO COPY) ==================== -->
     <div id="view-history" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
         <div class="sub-title" id="historyPageTitle">Order History</div>
       </div>
-      <div class="list-page" id="orderHistoryContainer"></div>
+      <div class="list-page" id="orderHistoryContainer" oncopy="return false;" oncut="return false;" oncontextmenu="return false;"></div>
     </div>
 
     <!-- ==================== VIEW 6: GIVEAWAY ==================== -->
@@ -1253,7 +1243,7 @@
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong style="font-size:13.5px;">⚡ Service & Network Notice</strong>
-            <span class="status-tag st-done">Info</span>
+            <span class="status-tag" style="background:rgba(34,197,94,0.18); color:#86efac;">Info</span>
           </div>
           <p style="font-size:12.5px; color:#e2e8f0; margin-top:8px; line-height:1.55;">
             ပုံမှန်အားဖြင့် 5–15 မိနစ်အတွင်း ထည့်သွင်းပေးပါသည်။ လိုင်းအခက်အခဲ သို့မဟုတ် Server ကြန့်ကြာချိန်များရှိပါက ဤနေရာတွင် ကြေညာချက်များ ထည့်သွင်းဖော်ပြပေးပါမည်။
@@ -1262,7 +1252,7 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 8: ACCOUNT LOGIN / REGISTER (LOCKED) ==================== -->
+    <!-- ==================== VIEW 8: ACCOUNT (PERSISTENT SESSION) ==================== -->
     <div id="view-profile" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
@@ -1280,13 +1270,22 @@
           <button type="button" id="logoutBtn" class="mini-copy hidden" onclick="requestProtectedAction('logout')">🔐 Sign Out</button>
         </div>
 
-        <div class="detail-box">
+        <!-- Logged-in ဖြစ်နေရင် Password ခဏခဏ ရိုက်စရာမလိုဘဲ Active Account Card ပြမည် -->
+        <div class="detail-box hidden" id="activeSessionBox">
+          <div class="info-box-title">Active Account Session</div>
+          <div style="font-size:13px; color:#e2e8f0; line-height:1.6;">
+            အကောင့်ဝင်ထားပြီးသား ဖြစ်သည့်အတွက် Password ခဏခဏ ရိုက်စရာမလိုပါ။<br/>
+            Phone: <strong id="activeSessionPhoneText">-</strong>
+          </div>
+        </div>
+
+        <!-- Logged-out ဖြစ်မှ Sign In / Create Account Panel ပြမည် -->
+        <div class="detail-box" id="authFormsCard">
           <div class="auth-tabs">
-            <button type="button" class="auth-tab active" id="tabLogin" onclick="requestProtectedAction('switch_login')">Sign In</button>
-            <button type="button" class="auth-tab" id="tabRegister" onclick="requestProtectedAction('switch_register')">Create Account</button>
+            <button type="button" class="auth-tab active" id="tabLogin" onclick="applyAuthTabUI('login')">Sign In</button>
+            <button type="button" class="auth-tab" id="tabRegister" onclick="applyAuthTabUI('register')">Create Account</button>
           </div>
 
-          <!-- SIGN IN PANEL -->
           <div id="authLoginPanel">
             <input type="tel" id="loginPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
             <input type="password" id="loginPassInput" class="app-input" placeholder="Password ရိုက်ထည့်ပါ" />
@@ -1294,7 +1293,6 @@
             <button type="button" class="confirm-btn" onclick="loginWithPassword()">Sign In</button>
           </div>
 
-          <!-- CREATE ACCOUNT PANEL -->
           <div id="authRegisterPanel" class="hidden">
             <input type="text" id="regNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" />
             <input type="tel" id="regPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
@@ -1314,13 +1312,13 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADMIN PIN LOCK FOR ACCOUNT ACTIONS ==================== -->
+  <!-- ==================== MODAL: ADMIN PIN LOCK FOR SIGN OUT ==================== -->
   <div id="adminLockModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'adminLockModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title">🔐 Admin PIN Required</div>
       <p id="adminLockDesc" style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
-        အကောင့်ထွက်ခြင်း / အကောင့်ပြောင်းခြင်းကို Admin PIN ဖြင့် ကာကွယ်ထားပါသည်။
+        အကောင့်ထွက်ခြင်းကို Admin PIN ဖြင့် ကာကွယ်ထားပါသည်။
       </p>
       <input type="password" id="adminLockPinInput" inputmode="numeric" class="app-input" placeholder="Admin PIN ရိုက်ထည့်ပါ" />
       <button type="button" class="confirm-btn" onclick="verifyAdminLockPin()">အတည်ပြုမည်</button>
@@ -1394,19 +1392,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADMIN PIN CONFIRM ORDER ==================== -->
-  <div id="adminPinModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'adminPinModal')">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-title">🔐 Admin Confirm PIN</div>
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-        ဝယ်သူများ ကိုယ့်ဘာသာ Confirmed ပြောင်းမရစေရန် Admin PIN Code ထည့်ပါ။
-      </p>
-      <input type="password" id="adminPinInput" inputmode="numeric" class="app-input" placeholder="Admin PIN ရိုက်ထည့်ပါ" />
-      <button type="button" class="confirm-btn" onclick="verifyAdminPinAndConfirm()">အတည်ပြုမည်</button>
-    </div>
-  </div>
-
   <!-- ==================== MODAL: HOW TO FIND ID ==================== -->
   <div id="howIdModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'howIdModal')">
     <div class="sheet-panel">
@@ -1474,8 +1459,10 @@
     let paymentMethod = "KBZPay";
     let screenshotDataUrl = "";
     let lang = "MM";
-    let pendingConfirmIndex = null;
     let pendingLockAction = null;
+
+    // Telegram သို့ ပို့ပြီးမှသာ Order History ထဲ ထည့်ပေးရန် ခေတ္တစောင့်ဆိုင်းထားမည့် Order
+    let pendingTgOrder = null;
 
     let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
     let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
@@ -1512,21 +1499,11 @@
       document.getElementById("authRegisterPanel").classList.toggle("hidden", isLogin);
     }
 
-    // Logged-in ဖြစ်နေရင် Sign Out / Create Account / Sign In ပြောင်းတာကို Admin PIN နဲ့ ကာထားသည်
     function requestProtectedAction(actionType) {
-      const user = getLoggedInUser();
-      if (!user) {
-        if (actionType === "switch_login") applyAuthTabUI("login");
-        if (actionType === "switch_register") applyAuthTabUI("register");
-        return;
-      }
-
+      if (!getLoggedInUser()) return;
       pendingLockAction = actionType;
       document.getElementById("adminLockPinInput").value = "";
-      document.getElementById("adminLockDesc").textContent =
-        actionType === "logout"
-          ? "အကောင့်မှ ထွက်ပြီး Guest ဖြစ်စေရန် Admin PIN ရိုက်ထည့်ပါ။"
-          : "အကောင့်အသစ် ဖွင့်ရန် / အခြားအကောင့် ပြောင်းရန် Admin PIN ရိုက်ထည့်ပါ။";
+      document.getElementById("adminLockDesc").textContent = "အကောင့်မှ ထွက်ပြီး Guest ဖြစ်စေရန် Admin PIN ရိုက်ထည့်ပါ။";
       document.getElementById("adminLockModal").classList.add("open");
     }
 
@@ -1547,19 +1524,10 @@
         applyAuthTabUI("login");
         syncCustomerUI();
         showToast("Guest အဖြစ် ပြန်ပြောင်းပြီးပါပြီ");
-      } else if (action === "switch_login") {
-        applyAuthTabUI("login");
-      } else if (action === "switch_register") {
-        applyAuthTabUI("register");
       }
     }
 
     function registerAccount() {
-      if (getLoggedInUser()) {
-        requestProtectedAction("switch_register");
-        return;
-      }
-
       const name = document.getElementById("regNameInput").value.trim() || "Player";
       const phone = normalizePhone(document.getElementById("regPhoneInput").value.trim());
       const pass = document.getElementById("regPassInput").value;
@@ -1682,14 +1650,16 @@
       showToast("Password အသစ် ပြောင်းလဲပြီး အကောင့်ဝင်ပြီးပါပြီ!");
     }
 
-    function getMyOrders() {
-      if (!activeSessionPhone) return [];
-      return allOrdersStore[activeSessionPhone] || [];
+    function getMyOrders(phoneOverride) {
+      const phone = phoneOverride || activeSessionPhone;
+      if (!phone) return [];
+      return allOrdersStore[phone] || [];
     }
 
-    function saveMyOrders(list) {
-      if (!activeSessionPhone) return;
-      allOrdersStore[activeSessionPhone] = list;
+    function saveMyOrders(list, phoneOverride) {
+      const phone = phoneOverride || activeSessionPhone;
+      if (!phone) return;
+      allOrdersStore[phone] = list;
       localStorage.setItem("sz_orders_by_user_v1", JSON.stringify(allOrdersStore));
     }
 
@@ -1703,11 +1673,14 @@
       document.getElementById("profileDisplayName").textContent = name;
       document.getElementById("profileAvatarLetter").textContent = letter;
       document.getElementById("profileAccountTag").textContent = user
-        ? `🔒 Locked · ${user.phone}`
+        ? `✓ Signed In · ${user.phone}`
         : "Guest (Sign In or Create Account)";
+
       document.getElementById("logoutBtn").classList.toggle("hidden", !user);
+      document.getElementById("activeSessionBox").classList.toggle("hidden", !user);
+      document.getElementById("authFormsCard").classList.toggle("hidden", !!user);
       if (user) {
-        document.getElementById("loginPhoneInput").value = user.phone;
+        document.getElementById("activeSessionPhoneText").textContent = user.phone;
       }
     }
 
@@ -2121,6 +2094,7 @@
       reader.readAsDataURL(file);
     }
 
+    // Telegram link ဖွင့်ပြီးမှသာ Order ကို History ထဲ ထည့်ပေးမည်
     function submitFinalOrder() {
       if (!screenshotDataUrl) {
         showToast("ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
@@ -2136,6 +2110,7 @@
 
       const orderObj = {
         id: "SZ" + Date.now().toString().slice(-6),
+        ownerPhone: user ? user.phone : "",
         buyer: user ? `${user.name} (${user.phone})` : "Guest",
         game: currentGame,
         server: currentServer,
@@ -2149,12 +2124,6 @@
         time: new Date().toLocaleString()
       };
 
-      if (user) {
-        const myList = getMyOrders();
-        myList.unshift(orderObj);
-        saveMyOrders(myList);
-      }
-
       const tgText = [
         "SafeZone Gaming Store Order",
         `Order ID: ${orderObj.id}`,
@@ -2167,10 +2136,36 @@
         `Payment: ${orderObj.pay} (09779877940)`
       ].join("\n");
 
-      showToast(user ? "ကိုယ့်အကောင့် Order History ထဲ သိမ်းပြီးပါပြီ! Telegram ပို့နေသည်..." : "Telegram ပို့နေသည် (Order History သိမ်းရန် Account ဝင်ပါ)...");
+      pendingTgOrder = orderObj;
+      showToast("Telegram ပို့ရန် ဖွင့်နေပါသည်...");
       window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(tgText)}`, "_blank");
-      openSubView("history");
     }
+
+    function commitPendingTgOrderIfAny() {
+      if (!pendingTgOrder) return;
+      const ord = pendingTgOrder;
+      pendingTgOrder = null;
+
+      if (ord.ownerPhone) {
+        const list = getMyOrders(ord.ownerPhone);
+        list.unshift(ord);
+        saveMyOrders(list, ord.ownerPhone);
+      }
+      renderOrderHistory();
+      showToast("Telegram သို့ ပို့ပြီး Order History ထဲ မှတ်တမ်းတင်ပြီးပါပြီ။");
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && pendingTgOrder) {
+        commitPendingTgOrderIfAny();
+      }
+    });
+
+    window.addEventListener("focus", () => {
+      if (pendingTgOrder) {
+        commitPendingTgOrderIfAny();
+      }
+    });
 
     function renderOrderHistory() {
       const box = document.getElementById("orderHistoryContainer");
@@ -2196,44 +2191,17 @@
         return;
       }
 
-      box.innerHTML = myOrders.map((o, idx) => `
+      box.innerHTML = `<div class="locked-history-list">` + myOrders.map(o => `
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong>#${o.id} · ${o.game}</strong>
-            <span class="status-tag ${o.status === "Confirmed" ? "st-done" : "st-pending"}">${o.status}</span>
+            <span class="status-tag st-pending">${o.status}</span>
           </div>
           <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
           <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
           <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
-          ${o.status !== "Confirmed"
-            ? `<button type="button" class="confirm-done-btn" onclick="openAdminPinModal(${idx})">🔐 Admin Confirm</button>`
-            : ""}
         </div>
-      `).join("");
-    }
-
-    function openAdminPinModal(idx) {
-      pendingConfirmIndex = idx;
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("adminPinModal").classList.add("open");
-    }
-
-    function verifyAdminPinAndConfirm() {
-      const enteredPin = document.getElementById("adminPinInput").value.trim();
-      if (enteredPin !== ADMIN_PIN) {
-        showToast("Admin PIN မှားယွင်းနေပါသည်!");
-        return;
-      }
-
-      const myOrders = getMyOrders();
-      if (pendingConfirmIndex !== null && myOrders[pendingConfirmIndex]) {
-        myOrders[pendingConfirmIndex].status = "Confirmed";
-        saveMyOrders(myOrders);
-        renderOrderHistory();
-        showToast("Order Confirmed အဖြစ် ပြောင်းပြီးပါပြီ");
-      }
-      pendingConfirmIndex = null;
-      closeModal("adminPinModal");
+      `).join("") + `</div>`;
     }
 
     function openHowToFindId() {

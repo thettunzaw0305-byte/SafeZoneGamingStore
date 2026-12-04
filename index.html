@@ -727,7 +727,43 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .auth-tab {
+      padding: 9px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--purple-soft);
+      border-color: var(--purple-bright);
+      color: #fff;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #c084fc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-bottom: 10px;
+      display: inline-block;
     }
 
     .checkout-wrap {
@@ -1177,7 +1213,7 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 5: ORDER HISTORY (PRIVATE PER CUSTOMER) ==================== -->
+    <!-- ==================== VIEW 5: ORDER HISTORY ==================== -->
     <div id="view-history" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
@@ -1226,41 +1262,46 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 8: CUSTOMER ACCOUNT & PROFILE (PHONE + PIN) ==================== -->
+    <!-- ==================== VIEW 8: ACCOUNT LOGIN / REGISTER (LOCKED) ==================== -->
     <div id="view-profile" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
         <div class="sub-title">My Account</div>
       </div>
       <div class="list-page">
-        <div class="detail-box" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div class="detail-box" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <div style="display:flex; align-items:center; gap:12px;">
             <div class="avatar-circle" id="profileAvatarLetter" style="width:52px; height:52px; font-size:20px;">G</div>
             <div>
               <div style="font-size:16px; font-weight:800;" id="profileDisplayName">Guest</div>
-              <div style="font-size:12px; color:var(--muted);" id="profileAccountTag">Customer Account</div>
+              <div style="font-size:12px; color:var(--muted);" id="profileAccountTag">Not Logged In</div>
             </div>
           </div>
+          <button type="button" id="logoutBtn" class="mini-copy hidden" onclick="requestProtectedAction('logout')">🔐 Sign Out</button>
         </div>
 
         <div class="detail-box">
-          <div class="info-box-title">Customer Account (Phone + Personal PIN)</div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
-            ဖုန်းနံပါတ်မှန် (`09...`) နှင့် ကိုယ်ပိုင် PIN (ဂဏန်း ၄ လုံးမှ ၆ လုံး) ထည့်ပြီး အကောင့်ဖွင့်/ပြန်ဝင်နိုင်ပါသည်။ ကိုယ့်အကောင့်ဖြင့် ဝယ်ထားသော Order များကိုသာ သီးသန့်မြင်ရပါမည်။
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tabLogin" onclick="requestProtectedAction('switch_login')">Sign In</button>
+            <button type="button" class="auth-tab" id="tabRegister" onclick="requestProtectedAction('switch_register')">Create Account</button>
           </div>
 
-          <input type="text" id="custNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" />
-          <input type="tel" id="custPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
-          <input type="password" id="custPinInput" inputmode="numeric" maxlength="6" class="app-input" placeholder="ကိုယ်ပိုင် PIN (ဂဏန်း ၄ - ၆ လုံး)" />
+          <!-- SIGN IN PANEL -->
+          <div id="authLoginPanel">
+            <input type="tel" id="loginPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
+            <input type="password" id="loginPassInput" class="app-input" placeholder="Password ရိုက်ထည့်ပါ" />
+            <button type="button" class="link-btn" onclick="openForgotModal()">Forgot Password? (Admin Code ဖြင့် ပြန်ပြင်မည်)</button>
+            <button type="button" class="confirm-btn" onclick="loginWithPassword()">Sign In</button>
+          </div>
 
-          <button type="button" class="confirm-btn" onclick="loginOrRegisterPhonePin()">🔐 Sign In / Create Account</button>
-          <button type="button" class="secondary-btn" onclick="signOutCustomer()">Sign Out to Guest</button>
-        </div>
-
-        <div class="info-box" style="margin: 0 0 14px;">
-          <div class="info-box-title">Customer Safety Note</div>
-          <div>• Order History ကို လက်ရှိ Browser / Device တွင် သီးသန့်သိမ်းဆည်းထားပါသည်။</div>
-          <div>• Browser Data ရှင်းလင်းခြင်း သို့မဟုတ် အခြားဖုန်းပြောင်းသုံးခြင်း ပြုလုပ်ပါက Local History မပါလာနိုင်ပါ။</div>
+          <!-- CREATE ACCOUNT PANEL -->
+          <div id="authRegisterPanel" class="hidden">
+            <input type="text" id="regNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" />
+            <input type="tel" id="regPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
+            <input type="password" id="regPassInput" class="app-input" placeholder="ကိုယ်ပိုင် Password (အနည်းဆုံး 4 လုံး)" />
+            <input type="password" id="regPassConfirmInput" class="app-input" placeholder="Password ထပ်မံရိုက်ထည့်ပါ" />
+            <button type="button" class="confirm-btn" onclick="registerAccount()">Create Account</button>
+          </div>
         </div>
 
         <div class="detail-box">
@@ -1270,6 +1311,35 @@
           <div style="padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); cursor:pointer;" onclick="openSupportModal()">💬 Contact Admin (@safezonegamingofficial) ›</div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN PIN LOCK FOR ACCOUNT ACTIONS ==================== -->
+  <div id="adminLockModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'adminLockModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">🔐 Admin PIN Required</div>
+      <p id="adminLockDesc" style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
+        အကောင့်ထွက်ခြင်း / အကောင့်ပြောင်းခြင်းကို Admin PIN ဖြင့် ကာကွယ်ထားပါသည်။
+      </p>
+      <input type="password" id="adminLockPinInput" inputmode="numeric" class="app-input" placeholder="Admin PIN ရိုက်ထည့်ပါ" />
+      <button type="button" class="confirm-btn" onclick="verifyAdminLockPin()">အတည်ပြုမည်</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FORGOT PASSWORD + ADMIN RECOVERY CODE ==================== -->
+  <div id="forgotPassModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'forgotPassModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">🔑 Forgot Password (Admin Code Reset)</div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
+        အကောင့် မှန်ရဲ့သား Code မကျပါက Admin ထံမှ Recovery Code တောင်းပြီး Password အသစ် ပြန်သတ်မှတ်ပါ။
+      </p>
+      <input type="tel" id="fpPhoneInput" class="app-input" placeholder="အကောင့်ဖွင့်ထားသော ဖုန်းနံပါတ်" />
+      <input type="text" id="fpAdminCodeInput" class="app-input" placeholder="Admin ထံမှ ရရှိသော Recovery Code (ဥပမာ - SZR-1001)" />
+      <input type="password" id="fpNewPassInput" class="app-input" placeholder="Password အသစ် (အနည်းဆုံး 4 လုံး)" />
+      <button type="button" class="secondary-btn" onclick="requestRecoveryCodeFromAdmin()">📩 Admin ထံ Code တောင်းရန် (Telegram)</button>
+      <button type="button" class="confirm-btn" onclick="resetPasswordWithAdminCode()">Reset Password</button>
     </div>
   </div>
 
@@ -1324,7 +1394,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADMIN PIN CONFIRM ==================== -->
+  <!-- ==================== MODAL: ADMIN PIN CONFIRM ORDER ==================== -->
   <div id="adminPinModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'adminPinModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1380,6 +1450,12 @@
     const ADMIN_PIN = "2027";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
 
+    const ADMIN_RECOVERY_CODES = [
+      "SZR-1001", "SZR-1002", "SZR-1003", "SZR-1004", "SZR-1005",
+      "SZR-2001", "SZR-2002", "SZR-2003", "SZR-2004", "SZR-2005",
+      "SZR-3001", "SZR-3002", "SZR-3003", "SZR-3004", "SZR-3005"
+    ];
+
     const MLBB_SERVERS = [
       { id: "Normal Server", label: "Normal Server", badge: "🌐+🇲🇲" },
       { id: "Malaysia Server", label: "Malaysia Server", badge: "🇲🇾" },
@@ -1399,9 +1475,11 @@
     let screenshotDataUrl = "";
     let lang = "MM";
     let pendingConfirmIndex = null;
+    let pendingLockAction = null;
 
-    let customerUsers = JSON.parse(localStorage.getItem("sz_users_pin_v1") || "{}"); // { [normPhone]: { name, phone, pin } }
-    let activeSession = JSON.parse(localStorage.getItem("sz_active_session_v1") || '{"name":"Guest","phone":"","loggedIn":false}');
+    let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
+    let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
+    let usedRecoveryCodes = JSON.parse(localStorage.getItem("sz_used_recovery_codes_v1") || "[]");
     let allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_by_user_v1") || "{}");
 
     function normalizePhone(raw) {
@@ -1412,85 +1490,225 @@
       return "";
     }
 
-    function loginOrRegisterPhonePin() {
-      const nameVal = document.getElementById("custNameInput").value.trim() || "Customer";
-      const normPhone = normalizePhone(document.getElementById("custPhoneInput").value.trim());
-      const pinVal = document.getElementById("custPinInput").value.trim();
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
 
-      if (!normPhone) {
+    function getLoggedInUser() {
+      if (!activeSessionPhone || !usersDb[activeSessionPhone]) return null;
+      return usersDb[activeSessionPhone];
+    }
+
+    function applyAuthTabUI(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+      document.getElementById("authLoginPanel").classList.toggle("hidden", !isLogin);
+      document.getElementById("authRegisterPanel").classList.toggle("hidden", isLogin);
+    }
+
+    // Logged-in ဖြစ်နေရင် Sign Out / Create Account / Sign In ပြောင်းတာကို Admin PIN နဲ့ ကာထားသည်
+    function requestProtectedAction(actionType) {
+      const user = getLoggedInUser();
+      if (!user) {
+        if (actionType === "switch_login") applyAuthTabUI("login");
+        if (actionType === "switch_register") applyAuthTabUI("register");
+        return;
+      }
+
+      pendingLockAction = actionType;
+      document.getElementById("adminLockPinInput").value = "";
+      document.getElementById("adminLockDesc").textContent =
+        actionType === "logout"
+          ? "အကောင့်မှ ထွက်ပြီး Guest ဖြစ်စေရန် Admin PIN ရိုက်ထည့်ပါ။"
+          : "အကောင့်အသစ် ဖွင့်ရန် / အခြားအကောင့် ပြောင်းရန် Admin PIN ရိုက်ထည့်ပါ။";
+      document.getElementById("adminLockModal").classList.add("open");
+    }
+
+    function verifyAdminLockPin() {
+      const pin = document.getElementById("adminLockPinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        showToast("Admin PIN မှားယွင်းနေပါသည်!");
+        return;
+      }
+
+      const action = pendingLockAction;
+      pendingLockAction = null;
+      closeModal("adminLockModal");
+
+      if (action === "logout") {
+        activeSessionPhone = "";
+        localStorage.removeItem("sz_active_session_phone");
+        applyAuthTabUI("login");
+        syncCustomerUI();
+        showToast("Guest အဖြစ် ပြန်ပြောင်းပြီးပါပြီ");
+      } else if (action === "switch_login") {
+        applyAuthTabUI("login");
+      } else if (action === "switch_register") {
+        applyAuthTabUI("register");
+      }
+    }
+
+    function registerAccount() {
+      if (getLoggedInUser()) {
+        requestProtectedAction("switch_register");
+        return;
+      }
+
+      const name = document.getElementById("regNameInput").value.trim() || "Player";
+      const phone = normalizePhone(document.getElementById("regPhoneInput").value.trim());
+      const pass = document.getElementById("regPassInput").value;
+      const pass2 = document.getElementById("regPassConfirmInput").value;
+
+      if (!phone) {
         showToast("ဖုန်းနံပါတ်မှန် ဖြည့်ပါ (ဥပမာ - 09779877940)");
         return;
       }
-      if (!/^\d{4,6}$/.test(pinVal)) {
-        showToast("PIN ကို ဂဏန်း ၄ လုံးမှ ၆ လုံးအထိ ဖြည့်ပါ");
+      if (!pass || pass.length < 4) {
+        showToast("Password အနည်းဆုံး 4 လုံး ထည့်ပါ");
+        return;
+      }
+      if (pass !== pass2) {
+        showToast("Password နှစ်ခု မတူညီပါ");
+        return;
+      }
+      if (usersDb[phone]) {
+        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ရှိပြီးသား ဖြစ်ပါသည် (Sign In ဝင်ပါ)");
+        applyAuthTabUI("login");
+        document.getElementById("loginPhoneInput").value = phone;
         return;
       }
 
-      const existing = customerUsers[normPhone];
-      if (existing) {
-        if (existing.pin !== pinVal) {
-          showToast("ဤဖုန်းနံပါတ်အတွက် PIN မှားယွင်းနေပါသည်!");
-          return;
-        }
-        existing.name = nameVal;
-        customerUsers[normPhone] = existing;
-        localStorage.setItem("sz_users_pin_v1", JSON.stringify(customerUsers));
-        activeSession = { name: existing.name, phone: normPhone, loggedIn: true };
-        localStorage.setItem("sz_active_session_v1", JSON.stringify(activeSession));
-        document.getElementById("custPinInput").value = "";
-        syncCustomerUI();
-        showToast("အကောင့်ထဲ ဝင်ရောက်ပြီးပါပြီ!");
-      } else {
-        customerUsers[normPhone] = { name: nameVal, phone: normPhone, pin: pinVal };
-        localStorage.setItem("sz_users_pin_v1", JSON.stringify(customerUsers));
-        activeSession = { name: nameVal, phone: normPhone, loggedIn: true };
-        localStorage.setItem("sz_active_session_v1", JSON.stringify(activeSession));
-        document.getElementById("custPinInput").value = "";
-        syncCustomerUI();
-        showToast("ဖုန်းနံပါတ် + PIN အကောင့်သစ် ဖွင့်ပြီးပါပြီ!");
-      }
-    }
+      usersDb[phone] = {
+        name,
+        phone,
+        passHash: simpleHash(phone + "::" + pass)
+      };
+      localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
 
-    function signOutCustomer() {
-      activeSession = { name: "Guest", phone: "", loggedIn: false };
-      localStorage.setItem("sz_active_session_v1", JSON.stringify(activeSession));
-      document.getElementById("custPinInput").value = "";
+      activeSessionPhone = phone;
+      localStorage.setItem("sz_active_session_phone", phone);
+
+      document.getElementById("regPassInput").value = "";
+      document.getElementById("regPassConfirmInput").value = "";
       syncCustomerUI();
-      showToast("Guest အဖြစ် ပြောင်းလဲပြီးပါပြီ");
+      showToast("အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
     }
 
-    function getCurrentUserKey() {
-      if (activeSession.loggedIn && activeSession.phone) {
-        return `phone__${activeSession.phone}`;
+    function loginWithPassword() {
+      const phone = normalizePhone(document.getElementById("loginPhoneInput").value.trim());
+      const pass = document.getElementById("loginPassInput").value;
+
+      if (!phone || !pass) {
+        showToast("ဖုန်းနံပါတ် နှင့် Password ဖြည့်ပါ");
+        return;
       }
-      return "guest__unverified";
+
+      const user = usersDb[phone];
+      if (!user) {
+        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိသေးပါ (Create Account နှိပ်ပါ)");
+        return;
+      }
+
+      if (user.passHash !== simpleHash(phone + "::" + pass)) {
+        showToast("Password မှားယွင်းနေပါသည်!");
+        return;
+      }
+
+      activeSessionPhone = phone;
+      localStorage.setItem("sz_active_session_phone", phone);
+      document.getElementById("loginPassInput").value = "";
+      syncCustomerUI();
+      showToast("Sign In အောင်မြင်ပါသည်!");
+    }
+
+    function openForgotModal() {
+      const prePhone = document.getElementById("loginPhoneInput").value.trim();
+      if (prePhone) document.getElementById("fpPhoneInput").value = prePhone;
+      document.getElementById("forgotPassModal").classList.add("open");
+    }
+
+    function requestRecoveryCodeFromAdmin() {
+      const phoneRaw = document.getElementById("fpPhoneInput").value.trim();
+      const norm = normalizePhone(phoneRaw) || phoneRaw || "-";
+      const msg = `မင်္ဂလာပါ Admin၊ Password ပြန်ပြင်ရန် Recovery Code တောင်းခံပါသည်।\nPhone: ${norm}`;
+      window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function resetPasswordWithAdminCode() {
+      const phone = normalizePhone(document.getElementById("fpPhoneInput").value.trim());
+      const code = document.getElementById("fpAdminCodeInput").value.trim().toUpperCase();
+      const newPass = document.getElementById("fpNewPassInput").value;
+
+      if (!phone) {
+        showToast("အကောင့်ဖုန်းနံပါတ်မှန် ဖြည့်ပါ");
+        return;
+      }
+      if (!usersDb[phone]) {
+        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိပါ");
+        return;
+      }
+      if (!ADMIN_RECOVERY_CODES.includes(code)) {
+        showToast("Admin Recovery Code မှားယွင်းနေပါသည်");
+        return;
+      }
+      if (usedRecoveryCodes.includes(code)) {
+        showToast("ဤ Recovery Code ကို အသုံးပြုပြီးသား ဖြစ်ပါသည်");
+        return;
+      }
+      if (!newPass || newPass.length < 4) {
+        showToast("Password အသစ် အနည်းဆုံး 4 လုံး ထည့်ပါ");
+        return;
+      }
+
+      usersDb[phone].passHash = simpleHash(phone + "::" + newPass);
+      localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
+
+      usedRecoveryCodes.push(code);
+      localStorage.setItem("sz_used_recovery_codes_v1", JSON.stringify(usedRecoveryCodes));
+
+      activeSessionPhone = phone;
+      localStorage.setItem("sz_active_session_phone", phone);
+
+      document.getElementById("fpAdminCodeInput").value = "";
+      document.getElementById("fpNewPassInput").value = "";
+      closeModal("forgotPassModal");
+      syncCustomerUI();
+      showToast("Password အသစ် ပြောင်းလဲပြီး အကောင့်ဝင်ပြီးပါပြီ!");
     }
 
     function getMyOrders() {
-      const key = getCurrentUserKey();
-      return allOrdersStore[key] || [];
+      if (!activeSessionPhone) return [];
+      return allOrdersStore[activeSessionPhone] || [];
     }
 
     function saveMyOrders(list) {
-      const key = getCurrentUserKey();
-      allOrdersStore[key] = list;
+      if (!activeSessionPhone) return;
+      allOrdersStore[activeSessionPhone] = list;
       localStorage.setItem("sz_orders_by_user_v1", JSON.stringify(allOrdersStore));
     }
 
     function syncCustomerUI() {
-      const isLogged = Boolean(activeSession.loggedIn && activeSession.phone);
-      const name = isLogged ? (activeSession.name || "Customer") : "Guest";
+      const user = getLoggedInUser();
+      const name = user ? (user.name || "Player") : "Guest";
       const letter = name.charAt(0).toUpperCase() || "G";
 
       document.getElementById("headerUserName").textContent = name;
       document.getElementById("avatarLetter").textContent = letter;
       document.getElementById("profileDisplayName").textContent = name;
       document.getElementById("profileAvatarLetter").textContent = letter;
-      document.getElementById("profileAccountTag").textContent = isLogged
-        ? `✓ Verified Account · ${activeSession.phone}`
-        : "Guest Mode (Sign In with Phone + PIN)";
-      document.getElementById("custNameInput").value = isLogged ? name : "";
-      document.getElementById("custPhoneInput").value = isLogged ? activeSession.phone : "";
+      document.getElementById("profileAccountTag").textContent = user
+        ? `🔒 Locked · ${user.phone}`
+        : "Guest (Sign In or Create Account)";
+      document.getElementById("logoutBtn").classList.toggle("hidden", !user);
+      if (user) {
+        document.getElementById("loginPhoneInput").value = user.phone;
+      }
     }
 
     const I18N = {
@@ -1909,6 +2127,7 @@
         return;
       }
 
+      const user = getLoggedInUser();
       const total = selectedPkg.mmk * orderQty;
       const ign = document.getElementById("inpIgn").value.trim() || "-";
       const idText = currentGame === "MLBB"
@@ -1917,7 +2136,7 @@
 
       const orderObj = {
         id: "SZ" + Date.now().toString().slice(-6),
-        buyer: activeSession.loggedIn ? `${activeSession.name} (${activeSession.phone})` : "Guest",
+        buyer: user ? `${user.name} (${user.phone})` : "Guest",
         game: currentGame,
         server: currentServer,
         acct: idText,
@@ -1930,9 +2149,11 @@
         time: new Date().toLocaleString()
       };
 
-      const myList = getMyOrders();
-      myList.unshift(orderObj);
-      saveMyOrders(myList);
+      if (user) {
+        const myList = getMyOrders();
+        myList.unshift(orderObj);
+        saveMyOrders(myList);
+      }
 
       const tgText = [
         "SafeZone Gaming Store Order",
@@ -1946,17 +2167,29 @@
         `Payment: ${orderObj.pay} (09779877940)`
       ].join("\n");
 
-      showToast("ကိုယ့်အကောင့် Order History ထဲ သိမ်းပြီးပါပြီ! Telegram ပို့နေသည်...");
+      showToast(user ? "ကိုယ့်အကောင့် Order History ထဲ သိမ်းပြီးပါပြီ! Telegram ပို့နေသည်..." : "Telegram ပို့နေသည် (Order History သိမ်းရန် Account ဝင်ပါ)...");
       window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(tgText)}`, "_blank");
       openSubView("history");
     }
 
     function renderOrderHistory() {
       const box = document.getElementById("orderHistoryContainer");
+      const user = getLoggedInUser();
+
+      if (!user) {
+        document.getElementById("historyPageTitle").textContent = "Order History · Sign In Required";
+        box.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:38px; margin-bottom:10px;">🔒</div>
+            <div style="margin-bottom:14px;">ကိုယ့် Order History ကြည့်ရန် ဖုန်းနံပါတ်နှင့် Password ဖြင့် Sign In ဝင်ပါ။</div>
+            <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">Go to Sign In / Create</button>
+          </div>
+        `;
+        return;
+      }
+
       const myOrders = getMyOrders();
-      document.getElementById("historyPageTitle").textContent = activeSession.loggedIn
-        ? `Order History · ${activeSession.phone}`
-        : "Order History · Guest";
+      document.getElementById("historyPageTitle").textContent = `Order History · ${user.phone}`;
 
       if (!myOrders.length) {
         box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>You have no orders yet.</div></div>`;

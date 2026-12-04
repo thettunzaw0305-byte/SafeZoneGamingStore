@@ -717,6 +717,19 @@
       cursor: pointer;
     }
 
+    .secondary-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
     .checkout-wrap {
       padding: 14px 16px 110px;
     }
@@ -1213,29 +1226,41 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 8: CUSTOMER ACCOUNT & PROFILE ==================== -->
+    <!-- ==================== VIEW 8: CUSTOMER ACCOUNT & PROFILE (PHONE + PIN) ==================== -->
     <div id="view-profile" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
         <div class="sub-title">My Account</div>
       </div>
       <div class="list-page">
-        <div class="detail-box" style="display:flex; align-items:center; gap:12px;">
-          <div class="avatar-circle" id="profileAvatarLetter" style="width:52px; height:52px; font-size:20px;">G</div>
-          <div>
-            <div style="font-size:16px; font-weight:800;" id="profileDisplayName">Guest</div>
-            <div style="font-size:12px; color:var(--muted);" id="profileAccountTag">Private Order Account</div>
+        <div class="detail-box" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="avatar-circle" id="profileAvatarLetter" style="width:52px; height:52px; font-size:20px;">G</div>
+            <div>
+              <div style="font-size:16px; font-weight:800;" id="profileDisplayName">Guest</div>
+              <div style="font-size:12px; color:var(--muted);" id="profileAccountTag">Customer Account</div>
+            </div>
           </div>
         </div>
 
         <div class="detail-box">
-          <div class="info-box-title">Customer Account (အကောင့်ဖွင့် / ပြောင်းရန်)</div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
-            ဝယ်သူတစ်ဦးချင်းစီ အမည် (သို့မဟုတ် Phone/ID) ထည့်ပြီး သိမ်းထားနိုင်ပါသည်။ ကိုယ့်အကောင့်ဖြင့် ဝယ်ထားသော Order များကိုသာ သီးသန့်မြင်ရပါမည်။
+          <div class="info-box-title">Customer Account (Phone + Personal PIN)</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
+            ဖုန်းနံပါတ်မှန် (`09...`) နှင့် ကိုယ်ပိုင် PIN (ဂဏန်း ၄ လုံးမှ ၆ လုံး) ထည့်ပြီး အကောင့်ဖွင့်/ပြန်ဝင်နိုင်ပါသည်။ ကိုယ့်အကောင့်ဖြင့် ဝယ်ထားသော Order များကိုသာ သီးသန့်မြင်ရပါမည်။
           </div>
+
           <input type="text" id="custNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" />
-          <input type="text" id="custPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် သို့မဟုတ် Account ID (Optional)" />
-          <button type="button" class="confirm-btn" onclick="saveCustomerAccount()">Save Account</button>
+          <input type="tel" id="custPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
+          <input type="password" id="custPinInput" inputmode="numeric" maxlength="6" class="app-input" placeholder="ကိုယ်ပိုင် PIN (ဂဏန်း ၄ - ၆ လုံး)" />
+
+          <button type="button" class="confirm-btn" onclick="loginOrRegisterPhonePin()">🔐 Sign In / Create Account</button>
+          <button type="button" class="secondary-btn" onclick="signOutCustomer()">Sign Out to Guest</button>
+        </div>
+
+        <div class="info-box" style="margin: 0 0 14px;">
+          <div class="info-box-title">Customer Safety Note</div>
+          <div>• Order History ကို လက်ရှိ Browser / Device တွင် သီးသန့်သိမ်းဆည်းထားပါသည်။</div>
+          <div>• Browser Data ရှင်းလင်းခြင်း သို့မဟုတ် အခြားဖုန်းပြောင်းသုံးခြင်း ပြုလုပ်ပါက Local History မပါလာနိုင်ပါ။</div>
         </div>
 
         <div class="detail-box">
@@ -1308,9 +1333,7 @@
         ဝယ်သူများ ကိုယ့်ဘာသာ Confirmed ပြောင်းမရစေရန် Admin PIN Code ထည့်ပါ။
       </p>
       <input type="password" id="adminPinInput" inputmode="numeric" class="app-input" placeholder="Admin PIN ရိုက်ထည့်ပါ" />
-      <div style="display:flex; gap:10px;">
-        <button type="button" class="confirm-btn" onclick="verifyAdminPinAndConfirm()">အတည်ပြုမည်</button>
-      </div>
+      <button type="button" class="confirm-btn" onclick="verifyAdminPinAndConfirm()">အတည်ပြုမည်</button>
     </div>
   </div>
 
@@ -1354,7 +1377,7 @@
 
   <script>
     const TG_USERNAME = "safezonegamingofficial";
-    const ADMIN_PIN = "2027"; // ကိုယ်ကြိုက်တဲ့ Admin PIN နံပါတ် ပြောင်းထားနိုင်သည်
+    const ADMIN_PIN = "2027";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
 
     const MLBB_SERVERS = [
@@ -1377,13 +1400,70 @@
     let lang = "MM";
     let pendingConfirmIndex = null;
 
-    let customerAccount = JSON.parse(localStorage.getItem("sz_customer_acct") || '{"name":"Guest","phone":""}');
+    let customerUsers = JSON.parse(localStorage.getItem("sz_users_pin_v1") || "{}"); // { [normPhone]: { name, phone, pin } }
+    let activeSession = JSON.parse(localStorage.getItem("sz_active_session_v1") || '{"name":"Guest","phone":"","loggedIn":false}');
     let allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_by_user_v1") || "{}");
 
+    function normalizePhone(raw) {
+      const digits = (raw || "").replace(/[^\d+]/g, "");
+      if (/^09\d{7,9}$/.test(digits)) return "+959" + digits.slice(2);
+      if (/^959\d{7,9}$/.test(digits)) return "+" + digits;
+      if (/^\+959\d{7,9}$/.test(digits)) return digits;
+      return "";
+    }
+
+    function loginOrRegisterPhonePin() {
+      const nameVal = document.getElementById("custNameInput").value.trim() || "Customer";
+      const normPhone = normalizePhone(document.getElementById("custPhoneInput").value.trim());
+      const pinVal = document.getElementById("custPinInput").value.trim();
+
+      if (!normPhone) {
+        showToast("ဖုန်းနံပါတ်မှန် ဖြည့်ပါ (ဥပမာ - 09779877940)");
+        return;
+      }
+      if (!/^\d{4,6}$/.test(pinVal)) {
+        showToast("PIN ကို ဂဏန်း ၄ လုံးမှ ၆ လုံးအထိ ဖြည့်ပါ");
+        return;
+      }
+
+      const existing = customerUsers[normPhone];
+      if (existing) {
+        if (existing.pin !== pinVal) {
+          showToast("ဤဖုန်းနံပါတ်အတွက် PIN မှားယွင်းနေပါသည်!");
+          return;
+        }
+        existing.name = nameVal;
+        customerUsers[normPhone] = existing;
+        localStorage.setItem("sz_users_pin_v1", JSON.stringify(customerUsers));
+        activeSession = { name: existing.name, phone: normPhone, loggedIn: true };
+        localStorage.setItem("sz_active_session_v1", JSON.stringify(activeSession));
+        document.getElementById("custPinInput").value = "";
+        syncCustomerUI();
+        showToast("အကောင့်ထဲ ဝင်ရောက်ပြီးပါပြီ!");
+      } else {
+        customerUsers[normPhone] = { name: nameVal, phone: normPhone, pin: pinVal };
+        localStorage.setItem("sz_users_pin_v1", JSON.stringify(customerUsers));
+        activeSession = { name: nameVal, phone: normPhone, loggedIn: true };
+        localStorage.setItem("sz_active_session_v1", JSON.stringify(activeSession));
+        document.getElementById("custPinInput").value = "";
+        syncCustomerUI();
+        showToast("ဖုန်းနံပါတ် + PIN အကောင့်သစ် ဖွင့်ပြီးပါပြီ!");
+      }
+    }
+
+    function signOutCustomer() {
+      activeSession = { name: "Guest", phone: "", loggedIn: false };
+      localStorage.setItem("sz_active_session_v1", JSON.stringify(activeSession));
+      document.getElementById("custPinInput").value = "";
+      syncCustomerUI();
+      showToast("Guest အဖြစ် ပြောင်းလဲပြီးပါပြီ");
+    }
+
     function getCurrentUserKey() {
-      const n = (customerAccount.name || "Guest").trim().toLowerCase();
-      const p = (customerAccount.phone || "").trim().toLowerCase();
-      return `${n}__${p}`;
+      if (activeSession.loggedIn && activeSession.phone) {
+        return `phone__${activeSession.phone}`;
+      }
+      return "guest__unverified";
     }
 
     function getMyOrders() {
@@ -1398,26 +1478,19 @@
     }
 
     function syncCustomerUI() {
-      const name = (customerAccount.name || "Guest").trim() || "Guest";
+      const isLogged = Boolean(activeSession.loggedIn && activeSession.phone);
+      const name = isLogged ? (activeSession.name || "Customer") : "Guest";
       const letter = name.charAt(0).toUpperCase() || "G";
+
       document.getElementById("headerUserName").textContent = name;
       document.getElementById("avatarLetter").textContent = letter;
       document.getElementById("profileDisplayName").textContent = name;
       document.getElementById("profileAvatarLetter").textContent = letter;
-      document.getElementById("profileAccountTag").textContent = customerAccount.phone
-        ? `Account · ${customerAccount.phone}`
-        : "Private Order Account";
-      document.getElementById("custNameInput").value = name === "Guest" ? "" : name;
-      document.getElementById("custPhoneInput").value = customerAccount.phone || "";
-    }
-
-    function saveCustomerAccount() {
-      const nameVal = document.getElementById("custNameInput").value.trim() || "Guest";
-      const phoneVal = document.getElementById("custPhoneInput").value.trim();
-      customerAccount = { name: nameVal, phone: phoneVal };
-      localStorage.setItem("sz_customer_acct", JSON.stringify(customerAccount));
-      syncCustomerUI();
-      showToast("အကောင့်အချက်အလက် သိမ်းဆည်းပြီးပါပြီ");
+      document.getElementById("profileAccountTag").textContent = isLogged
+        ? `✓ Verified Account · ${activeSession.phone}`
+        : "Guest Mode (Sign In with Phone + PIN)";
+      document.getElementById("custNameInput").value = isLogged ? name : "";
+      document.getElementById("custPhoneInput").value = isLogged ? activeSession.phone : "";
     }
 
     const I18N = {
@@ -1450,7 +1523,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
+      setTimeout(() => t.classList.remove("show"), 2200);
     }
 
     function copyValue(text, msg) {
@@ -1844,7 +1917,7 @@
 
       const orderObj = {
         id: "SZ" + Date.now().toString().slice(-6),
-        buyer: customerAccount.name || "Guest",
+        buyer: activeSession.loggedIn ? `${activeSession.name} (${activeSession.phone})` : "Guest",
         game: currentGame,
         server: currentServer,
         acct: idText,
@@ -1881,7 +1954,9 @@
     function renderOrderHistory() {
       const box = document.getElementById("orderHistoryContainer");
       const myOrders = getMyOrders();
-      document.getElementById("historyPageTitle").textContent = `Order History · ${customerAccount.name || "Guest"}`;
+      document.getElementById("historyPageTitle").textContent = activeSession.loggedIn
+        ? `Order History · ${activeSession.phone}`
+        : "Order History · Guest";
 
       if (!myOrders.length) {
         box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>You have no orders yet.</div></div>`;

@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+      <!DOCTYPE html>
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
@@ -1019,18 +1019,6 @@
       display: block;
     }
 
-    .ended-chip {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.78);
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
     .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
 
     .menu-row {
@@ -1639,9 +1627,8 @@
   </div>
 
   <script>
-    const FIREBASE_DB_URL = window.FIREBASE_DB_URL"https://safezone-store-default-rtdb.asia-southeast1.firebasedatabase.app/";
-    // ကိုယ့် Google Sheet Link ကို အောက်ပါ စာကြောင်းထဲတွင် ထည့်ပါ
-    const SHEET_CSV_URL = window.SHEET_CSV_URL"https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/export?format=csv&gid=0";
+    const FIREBASE_DB_URL = "https://safezone-store-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
     const TG_USERNAME = window.TG_USERNAME || "safezonegamingofficial";
     const SOCIAL_LINKS = window.SOCIAL_LINKS || {
       tg: "https://t.me/safezonegamingofficial",
@@ -2395,11 +2382,11 @@
           if (syncEl) syncEl.textContent = "Live MMK Ready ✓";
         } else {
           allItems = FALLBACK_PACKAGES;
-          if (syncEl) syncEl.textContent = "Fallback (Check Sheet Columns/Public)";
+          if (syncEl) syncEl.textContent = "Fallback (Check Sheet Columns)";
         }
       } catch (e) {
         allItems = FALLBACK_PACKAGES;
-        if (syncEl) syncEl.textContent = SHEET_CSV_URL ? "Fallback (Link Blocked/Private)" : "Fallback MMK";
+        if (syncEl) syncEl.textContent = "Fallback (Network/Sheet Error)";
       }
 
       const mlbbCount = allItems.filter(i => i.game === "MLBB").length;
@@ -2597,12 +2584,10 @@
         <div style="font-size:12px; color:var(--muted); margin-top:4px;">${currentGame} · ${currentServer}</div>
       `;
 
-      const pNameLbl = "Player Name";
-      const srvLbl = "Server";
       document.getElementById("coPlayerInfo").innerHTML = `
-        <div style="font-size:13px;"><strong>${pNameLbl}:</strong> ${ign || "-"}</div>
+        <div style="font-size:13px;"><strong>Player Name:</strong> ${ign || "-"}</div>
         <div style="font-size:13px; margin-top:4px;"><strong>${acctSummary}</strong></div>
-        <div style="font-size:12px; color:var(--teal); margin-top:4px;">${srvLbl}: ${currentServer}</div>
+        <div style="font-size:12px; color:var(--teal); margin-top:4px;">Server: ${currentServer}</div>
       `;
 
       selectPayMethod(paymentMethod);
@@ -2680,6 +2665,7 @@
         qty: orderQty,
         total,
         pay: paymentMethod,
+        screenshot: screenshotDataUrl,
         status: "Pending",
         createdAt: nowTs,
         updatedAt: nowTs,

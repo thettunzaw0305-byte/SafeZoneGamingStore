@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
@@ -1019,6 +1019,18 @@
       display: block;
     }
 
+    .ended-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
     .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
 
     .menu-row {
@@ -1178,7 +1190,7 @@
 
       <div class="sec-head">
         <div class="sec-title" data-i18n="popularGames">ရေပန်းစား ဂိမ်းများ</div>
-        <div class="sync-status" id="sheetSyncLabel" data-i18n="syncingMmk">Syncing MMK...</div>
+        <div class="sync-status" id="sheetSyncLabel" data-i18n="syncingMmk">MMK ချိတ်ဆက်နေသည်...</div>
       </div>
 
       <section class="games-grid">
@@ -1628,7 +1640,8 @@
 
   <script>
     const FIREBASE_DB_URL = window.FIREBASE_DB_URL || "";
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/export?format=csv&gid=0";
+    // ကိုယ့် Google Sheet Link ကို အောက်ပါ စာကြောင်းထဲတွင် ထည့်ပါ
+    const SHEET_CSV_URL = window.SHEET_CSV_URL || "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/export?format=csv&gid=0";
     const TG_USERNAME = window.TG_USERNAME || "safezonegamingofficial";
     const SOCIAL_LINKS = window.SOCIAL_LINKS || {
       tg: "https://t.me/safezonegamingofficial",
@@ -1905,7 +1918,7 @@
 
     function getText(key) {
       const dict = I18N_TEXTS[lang] || I18N_TEXTS.MM;
-      return dict[key] || (I18N_TEXTS.MM[key] || "");
+      return dict[key] !== undefined ? dict[key] : (I18N_TEXTS.MM[key] || "");
     }
 
     function getCopyMsg() {
@@ -2305,29 +2318,56 @@
       return Math.round(cost * 0.05);
     }
 
+    function normalizeSheetCsvUrl(rawUrl) {
+      const url = String(rawUrl || "").trim();
+      if (!url) return "";
+      const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (match && !url.includes("/pub?") && !url.includes("format=csv")) {
+        const gidMatch = url.match(/gid=(\d+)/);
+        const gid = gidMatch ? gidMatch[1] : "0";
+        return `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv&gid=${gid}`;
+      }
+      return url;
+    }
+
     function parseCSV(text) {
+      if (!text || text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) {
+        return [];
+      }
       const lines = text.trim().split(/\r?\n/);
       if (lines.length < 2) return [];
-      const h = parseCSVLine(lines[0]).map(x => x.toLowerCase());
-      const gIdx = h.indexOf("game");
-      const sIdx = h.indexOf("server");
-      const pIdx = h.indexOf("package");
-      const cIdx = h.indexOf("cost");
-      const prIdx = h.indexOf("profit");
+
+      const h = parseCSVLine(lines[0]).map(x => x.toLowerCase().trim());
+      const gIdx = h.findIndex(x => x.includes("game"));
+      const sIdx = h.findIndex(x => x.includes("server"));
+      const pIdx = h.findIndex(x => x.includes("package") || x.includes("item") || x.includes("name"));
+      const cIdx = h.findIndex(x => x === "cost" || x.includes("cost"));
+      const prIdx = h.findIndex(x => x === "profit" || x.includes("profit"));
+      const directMmkIdx = h.findIndex(x => x === "mmk" || x === "price" || x.includes("sell"));
 
       const seenKeys = new Set();
       const out = [];
       for (let i = 1; i < lines.length; i++) {
         if (!lines[i].trim()) continue;
         const cols = parseCSVLine(lines[i]);
-        const game = (cols[gIdx] || "").toUpperCase().includes("PUBG") ? "PUBG" : "MLBB";
-        const server = cols[sIdx] || (game === "MLBB" ? "Normal Server" : "Global Server");
-        const pkg = cols[pIdx] || "";
-        const cost = parseFloat((cols[cIdx] || "0").replace(/,/g, "")) || 0;
-        const rawPr = prIdx >= 0 && cols[prIdx] !== "" ? parseFloat(cols[prIdx]) : NaN;
-        if (!pkg || cost <= 0) continue;
-        const profit = !isNaN(rawPr) ? rawPr : calcProfit(cost);
-        const mmk = roundTo50(cost + profit);
+        const rawGame = gIdx >= 0 ? (cols[gIdx] || "") : "";
+        const game = rawGame.toUpperCase().includes("PUBG") ? "PUBG" : "MLBB";
+        const server = (sIdx >= 0 && cols[sIdx]) ? cols[sIdx] : (game === "MLBB" ? "Normal Server" : "Global Server");
+        const pkg = pIdx >= 0 ? (cols[pIdx] || "") : "";
+
+        let mmk = 0;
+        if (cIdx >= 0) {
+          const cost = parseFloat((cols[cIdx] || "0").replace(/,/g, "")) || 0;
+          const rawPr = prIdx >= 0 && cols[prIdx] !== "" ? parseFloat((cols[prIdx] || "").replace(/,/g, "")) : NaN;
+          if (cost > 0) {
+            const profit = !isNaN(rawPr) ? rawPr : calcProfit(cost);
+            mmk = roundTo50(cost + profit);
+          }
+        } else if (directMmkIdx >= 0) {
+          mmk = parseFloat((cols[directMmkIdx] || "0").replace(/,/g, "")) || 0;
+        }
+
+        if (!pkg || mmk <= 0) continue;
 
         const dedupKey = `${game}::${server.toLowerCase()}::${pkg.trim().toLowerCase()}::${mmk}`;
         if (seenKeys.has(dedupKey)) continue;
@@ -2341,15 +2381,25 @@
     async function loadSheetPrices() {
       const syncEl = document.getElementById("sheetSyncLabel");
       try {
-        if (!SHEET_CSV_URL) throw new Error("No Sheet CSV URL");
-        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        const csvUrl = normalizeSheetCsvUrl(SHEET_CSV_URL);
+        if (!csvUrl) throw new Error("Empty URL");
+
+        const res = await fetch(csvUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+
         const csv = await res.text();
         const parsed = parseCSV(csv);
-        allItems = parsed.length ? parsed : FALLBACK_PACKAGES;
-        if (syncEl) syncEl.textContent = parsed.length ? "Live MMK Ready ✓" : "Fallback MMK";
+
+        if (parsed.length > 0) {
+          allItems = parsed;
+          if (syncEl) syncEl.textContent = "Live MMK Ready ✓";
+        } else {
+          allItems = FALLBACK_PACKAGES;
+          if (syncEl) syncEl.textContent = "Fallback (Check Sheet Columns/Public)";
+        }
       } catch (e) {
         allItems = FALLBACK_PACKAGES;
-        if (syncEl) syncEl.textContent = "Fallback MMK";
+        if (syncEl) syncEl.textContent = SHEET_CSV_URL ? "Fallback (Link Blocked/Private)" : "Fallback MMK";
       }
 
       const mlbbCount = allItems.filter(i => i.game === "MLBB").length;
@@ -2547,8 +2597,8 @@
         <div style="font-size:12px; color:var(--muted); margin-top:4px;">${currentGame} · ${currentServer}</div>
       `;
 
-      const pNameLbl = lang === "EN" ? "Player Name" : "Player Name";
-      const srvLbl = lang === "EN" ? "Server" : "Server";
+      const pNameLbl = "Player Name";
+      const srvLbl = "Server";
       document.getElementById("coPlayerInfo").innerHTML = `
         <div style="font-size:13px;"><strong>${pNameLbl}:</strong> ${ign || "-"}</div>
         <div style="font-size:13px; margin-top:4px;"><strong>${acctSummary}</strong></div>

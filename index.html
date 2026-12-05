@@ -2653,11 +2653,19 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
     const key = String(currentServer || "").trim().toUpperCase();
     const target = mlbbServerMap[key] || key.toLowerCase();
     items = items.filter(i => String(i.server || "").toLowerCase().includes(target));
-  } else {
-    const srvKey = String(currentServer || "").split(" ")[0].toLowerCase();
-    const srvItems = items.filter(i => String(i.server || "").toLowerCase().includes(srvKey));
-    if (srvItems.length > 0) items = srvItems;
+    } else {
+    const srvNorm = String(currentServer || "").trim().toLowerCase();
+    const srvItems = items.filter(i => {
+      const iSrv = String(i.server || "").trim().toLowerCase();
+      if (!srvNorm) return true;
+      if (srvNorm.includes("wow")) return iSrv.includes("wow");
+      if (srvNorm.includes("pass")) return iSrv.includes("pass");
+      if (srvNorm.includes("global")) return iSrv.includes("global");
+      return iSrv.includes(srvNorm);
+    });
+    items = srvItems;
           }
+      
       
       
 

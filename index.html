@@ -494,7 +494,73 @@
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
+    /* ↓↓↓ .game-card / .game-art CSS တွေ ပြီးတဲ့ } အောက်မှာ ဒါကို ထည့်ပါ ↓↓↓ */
+    .sz-server-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
 
+    .sz-server-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .sz-server-media {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #111622;
+      aspect-ratio: 16 / 10;
+    }
+
+    .sz-server-card.is-selected .sz-server-media {
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
+    .sz-server-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.76) contrast(1.05);
+    }
+
+    .sz-server-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(9, 13, 22, 0.72) 0%, transparent 55%),
+        radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.58) 100%);
+      pointer-events: none;
+    }
+
+    .sz-server-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .sz-server-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      text-align: center;
+      }
+    
+    
     .game-foot {
       padding: 10px;
       text-align: center;
@@ -1208,7 +1274,63 @@
         </div>
             </section>
       
+<!-- ↓↓↓ </section> (games-grid ပိတ်တဲ့ tag) အောက်မှာ ဒါကို ထည့်ပါ ↓↓↓ -->
+<div class="sz-server-grid" id="mlbbServerGrid">
+  <div class="sz-server-card" data-server="Global Server" onclick="selectMlbbServerCard(this)">
+    <div class="sz-server-media">
+      <img src="./MLBB.jpg" alt="Global Server" class="sz-server-img" />
+      <div class="sz-server-vignette"></div>
+      <span class="sz-server-badge">GLOBAL</span>
+    </div>
+    <div class="sz-server-label">Global Server</div>
+  </div>
 
+  <div class="sz-server-card" data-server="Malaysia Server" onclick="selectMlbbServerCard(this)">
+    <div class="sz-server-media">
+      <img src="./MLBB.jpg" alt="Malaysia Server" class="sz-server-img" />
+      <div class="sz-server-vignette"></div>
+      <span class="sz-server-badge">MY</span>
+    </div>
+    <div class="sz-server-label">Malaysia Server</div>
+  </div>
+
+  <div class="sz-server-card" data-server="Singapore Server" onclick="selectMlbbServerCard(this)">
+    <div class="sz-server-media">
+      <img src="./MLBB.jpg" alt="Singapore Server" class="sz-server-img" />
+      <div class="sz-server-vignette"></div>
+      <span class="sz-server-badge">SG</span>
+    </div>
+    <div class="sz-server-label">Singapore Server</div>
+  </div>
+
+  <div class="sz-server-card" data-server="Philippines Server" onclick="selectMlbbServerCard(this)">
+    <div class="sz-server-media">
+      <img src="./MLBB.jpg" alt="Philippines Server" class="sz-server-img" />
+      <div class="sz-server-vignette"></div>
+      <span class="sz-server-badge">PH</span>
+    </div>
+    <div class="sz-server-label">Philippines Server</div>
+  </div>
+
+  <div class="sz-server-card" data-server="Indonesia Server" onclick="selectMlbbServerCard(this)">
+    <div class="sz-server-media">
+      <img src="./MLBB.jpg" alt="Indonesia Server" class="sz-server-img" />
+      <div class="sz-server-vignette"></div>
+      <span class="sz-server-badge">ID</span>
+    </div>
+    <div class="sz-server-label">Indonesia Server</div>
+  </div>
+
+  <div class="sz-server-card" data-server="Russia Server" onclick="selectMlbbServerCard(this)">
+    <div class="sz-server-media">
+      <img src="./MLBB.jpg" alt="Russia Server" class="sz-server-img" />
+      <div class="sz-server-vignette"></div>
+      <span class="sz-server-badge">RU</span>
+    </div>
+    <div class="sz-server-label">Russia Server</div>
+  </div>
+</div>
+      
       <div class="info-box">
         <div class="info-box-title" data-i18n="quickGuideTitle">အသုံးပြုနည်း လမ်းညွှန်</div>
         <div data-i18n="guide1">၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။</div>
@@ -2423,8 +2545,7 @@
       if (btn) btn.disabled = true;
       if (syncEl) {
         syncEl.textContent = lang === "EN" ? "Refreshing MMK..." : "MMK ပြန်စစ်နေသည်...";
-      }
-
+      }   
       try {
         await loadSheetPrices();
         showToast(lang === "EN" ? "MMK prices updated" : "MMK ဈေးနှုန်း ပြန်စစ်ပြီးပါပြီ");
@@ -2432,6 +2553,26 @@
         if (btn) btn.disabled = false;
       }
     }
+// ↓↓↓ manualRefreshPrices() ပြီးတဲ့ } အောက်မှာ ဒါကို ထည့်ပါ ↓↓↓
+const MLBB_SERVERS = [
+  { name: "Global Server", badge: "GLOBAL", img: "./MLBB.jpg" },
+  { name: "Malaysia Server", badge: "MY", img: "./MLBB.jpg" },
+  { name: "Singapore Server", badge: "SG", img: "./MLBB.jpg" },
+  { name: "Philippines Server", badge: "PH", img: "./MLBB.jpg" },
+  { name: "Indonesia Server", badge: "ID", img: "./MLBB.jpg" },
+  { name: "Russia Server", badge: "RU", img: "./MLBB.jpg" }
+];
+
+function selectMlbbServerCard(cardEl) {
+  document.querySelectorAll("#mlbbServerGrid .sz-server-card").forEach((el) => {
+    el.classList.remove("is-selected");
+  });
+  if (cardEl) {
+    cardEl.classList.add("is-selected");
+  }
+}
+
+    
     async function loadSheetPrices() {
       const syncEl = document.getElementById("sheetSyncLabel");
 

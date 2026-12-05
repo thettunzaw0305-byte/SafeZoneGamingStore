@@ -1709,6 +1709,185 @@
     let newsReadingPause = false;
     let newsAutoTimer = null;
 
+    function normalizePhone(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("959") && digits.length >= 10) return "+" + digits;
+      if (digits.startsWith("09") && digits.length >= 9) return "+959" + digits.slice(2);
+      if (digits.startsWith("9") && digits.length >= 9) return "+95" + digits;
+      return "+" + digits;
+    }
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function applyAuthTabUI(tab) {
+      const isLogin = tab !== "register";
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+      document.getElementById("authLoginPanel").classList.toggle("hidden", !isLogin);
+      document.getElementById("authRegisterPanel").classList.toggle("hidden", isLogin);
+    }
+
+    function registerAccount() {
+      const name = document.getElementById("regNameInput").value.trim();
+      const phone = normalizePhone(document.getElementById("regPhoneInput").value.trim());
+      const pass = document.getElementById("regPassInput").value;
+      const passConfirm = document.getElementById("regPassConfirmInput").value;
+
+      if (!name) {
+        showToast("ဝယ်သူအမည် ထည့်ပါ");
+        return;
+      }
+      if (!phone || phone.length < 8) {
+        showToast("ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ");
+        return;
+      }
+      if (!pass || pass.length < 4) {
+        showToast("Password အနည်းဆုံး 4 လုံး ထည့်ပါ");
+        return;
+      }
+      if (pass !== passConfirm) {
+        showToast("Password နှစ်ခု မတူညီပါ");
+        return;
+      }
+
+      usersDb[phone] = {
+        name,
+        phone,
+        passHash: simpleHash(phone + "::" + pass),
+        createdAt: Date.now()
+      };
+      localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
+
+      // Account ဖွင့်ပြီးသည်နှင့် Session သိမ်းပြီး Password ထပ်မတောင်းစေရန် ဖွက်မည်
+      activeSessionPhone = phone;
+      localStorage.setItem("sz_active_session_phone", phone);
+
+      document.getElementById("regPassInput").value = "";
+      document.getElementById("regPassConfirmInput").value = "";
+      syncCustomerUI();
+      showToast("အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
+    }
+
+    function loginWithPassword() {
+      const phone = normalizePhone(document.getElementById("loginPhoneInput").value.trim());
+      const pass = document.getElementById("loginPassInput").value;
+
+      if (!phone || !pass) {
+        showToast("ဖုန်းနံပါတ် နှင့် Password ဖြည့်ပါ");
+        return;
+      }
+
+      const user = usersDb[phone];
+      if (!user) {
+        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိသေးပါ (Create Account နှိပ်ပါ)");
+        return;
+      }
+
+      if (user.passHash !== simpleHash(phone + "::" + pass)) {
+        showToast("Password မှားယွင်းနေပါသည်!");
+        return;
+      }
+
+      activeSessionPhone = phone;
+      localStorage.setItem("sz_active_session_phone", phone);
+      document.getElementById("loginPassInput").value = "";
+      syncCustomerUI();
+      showToast("Sign In အောင်မြင်ပါသည်!");
+    }
+
+    function openForgotModal() {
+      const prePhone = document.getElementById("loginPhoneInput").value.trim();
+      if (prePhone) document.getElementById("fpPhoneInput").value = prePhone;
+      document.getElementById("forgotPassModal").classList.add("open");
+    }
+
+    function requestRecoveryCodeFromAdmin() {
+      const phoneRaw = document.getElementById("fpPhoneInput").value.trim();
+      const norm = normalizePhone(phoneRaw) || phoneRaw || "-";
+      const msg = `မင်္ဂလာပါ Admin၊ Password ပြန်ပြင်ရန် Recovery Code တောင်းခံပါသည်။\nPhone: ${norm}`;
+      window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function resetPasswordWithAdminCode() {
+      const phone = normalizePhone(document.getElementById("fpPhoneInput").value.trim());
+      const code = document.getElementById("fpAdminCodeInput").value.trim().toUpperCase();
+      const newPass = document.getElementById("fpNewPassInput").value;
+
+      if (!phone || !usersDb[phone]) {
+        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိပါ");
+        return;
+      }
+      if (!ADMIN_RECOVERY_CODES.includes(code)) {
+        showToast("Admin Recovery Code မှားယွင်းနေပါသည်");
+        return;
+      }
+      if (usedRecoveryCodes.includes(code)) {
+        showToast("ဤ Recovery Code ကို အသုံးပြုပြီးသား ဖြစ်ပါသည်");
+        return;
+      }
+      if (!newPass || newPass.length < 4) {
+        showToast("Password အသစ် အနည်းဆုံး 4 လုံး ထည့်ပါ");
+        return;
+      }
+
+      usersDb[phone].passHash = simpleHash(phone + "::" + newPass);
+      localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
+      usedRecoveryCodes.push(code);
+      localStorage.setItem("sz_used_recovery_codes_v1", JSON.stringify(usedRecoveryCodes));
+
+      activeSessionPhone = phone;
+      localStorage.setItem("sz_active_session_phone", phone);
+      document.getElementById("fpAdminCodeInput").value = "";
+      document.getElementById("fpNewPassInput").value = "";
+      closeModal("forgotPassModal");
+      syncCustomerUI();
+      showToast("Password အသစ် ပြောင်းလဲပြီး အကောင့်ဝင်ပြီးပါပြီ!");
+    }
+
+    function logoutDirectly() {
+      activeSessionPhone = "";
+      localStorage.removeItem("sz_active_session_phone");
+      syncCustomerUI();
+      showToast(lang === "MM" ? "အကောင့်ထွက်ပြီးပါပြီ" : "Signed out");
+    }
+
+    function syncCustomerUI() {
+      const user = getLoggedInUser();
+      const isLoggedIn = !!user;
+      const name = user ? user.name : "Guest";
+      const letter = (name || "G").charAt(0).toUpperCase();
+
+      if (document.getElementById("headerUserName")) document.getElementById("headerUserName").textContent = name;
+      if (document.getElementById("avatarLetter")) document.getElementById("avatarLetter").textContent = letter;
+      if (document.getElementById("profileDisplayName")) document.getElementById("profileDisplayName").textContent = name;
+      if (document.getElementById("profileAvatarLetter")) document.getElementById("profileAvatarLetter").textContent = letter;
+      if (document.getElementById("profileAccountTag")) {
+        document.getElementById("profileAccountTag").textContent = isLoggedIn ? user.phone : "Not Logged In";
+      }
+
+      // Account ဖွင့်ပြီးသား / ဝင်ပြီးသားဆိုလျှင် Sign In / Password form ကို ဖွက်ထားမည်
+      if (document.getElementById("authFormsCard")) {
+        document.getElementById("authFormsCard").classList.toggle("hidden", isLoggedIn);
+      }
+      if (document.getElementById("activeSessionBox")) {
+        document.getElementById("activeSessionBox").classList.toggle("hidden", !isLoggedIn);
+      }
+      if (document.getElementById("activeSessionPhoneText")) {
+        document.getElementById("activeSessionPhoneText").textContent = isLoggedIn ? user.phone : "-";
+      }
+      if (document.getElementById("logoutMenuRow")) {
+        document.getElementById("logoutMenuRow").classList.toggle("hidden", !isLoggedIn);
+      }
+    }
+
     function hideAllViews() {
       document.querySelectorAll("[id^='view-']").forEach((el) => {
         el.classList.add("hidden");
@@ -2266,28 +2445,6 @@
       const box = document.getElementById("inboxContainer");
       if (!box) return;
       box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🔔</div><div>အသိပေးစာ အသစ်မရှိသေးပါ။</div></div>`;
-    }
-
-    function syncCustomerUI() {
-      const user = getLoggedInUser();
-      const name = user ? user.name : "Guest";
-      const letter = (name || "G").charAt(0).toUpperCase();
-      if (document.getElementById("headerUserName")) document.getElementById("headerUserName").textContent = name;
-      if (document.getElementById("avatarLetter")) document.getElementById("avatarLetter").textContent = letter;
-      if (document.getElementById("profileDisplayName")) document.getElementById("profileDisplayName").textContent = name;
-      if (document.getElementById("profileAvatarLetter")) document.getElementById("profileAvatarLetter").textContent = letter;
-      if (document.getElementById("profileAccountTag")) {
-        document.getElementById("profileAccountTag").textContent = user ? user.phone : "Not Logged In";
-      }
-      if (document.getElementById("activeSessionBox")) {
-        document.getElementById("activeSessionBox").classList.toggle("hidden", !user);
-      }
-      if (document.getElementById("activeSessionPhoneText")) {
-        document.getElementById("activeSessionPhoneText").textContent = user ? user.phone : "-";
-      }
-      if (document.getElementById("logoutMenuRow")) {
-        document.getElementById("logoutMenuRow").classList.toggle("hidden", !user);
-      }
     }
 
     function toggleLang() {

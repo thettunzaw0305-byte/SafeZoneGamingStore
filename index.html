@@ -76,6 +76,28 @@ l<!DOCTYPE html>
       --purple-bright: #fbbf24;
       --purple-soft: rgba(251, 191, 36, 0.16);
     }
+        .game-bg-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    body.game-theme-mlbb .game-bg-watermark,
+    body.game-theme-pubg .game-bg-watermark {
+      opacity: 0.28;
+    }
+
+    body.game-theme-mlbb .page,
+    body.game-theme-pubg .page {
+      background: transparent !important;
+    }
+    
 
     * {
       box-sizing: border-box;

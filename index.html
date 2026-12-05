@@ -2345,28 +2345,35 @@
     }
 
     function openPackageView(game, server, title) {
-      currentGame = game;
-      currentServer = server;
-      currentCatFilter = "ALL";
-      selectedPkg = null;
-      updateBuyButtonState();
-      applyGameTheme(game);
+  try {
+    currentGame = game || "MLBB";
+    currentServer = server || "Global Server";
+    currentCatFilter = "ALL";
+    selectedPkg = null;
+    if (typeof updateBuyButtonState === "function") updateBuyButtonState();
+    if (typeof applyGameTheme === "function") applyGameTheme(currentGame);
+    if (typeof showView === "function") showView("view-packages");
 
-      showView("view-packages");
-      document.getElementById("pkgScreenTitle").textContent = title;
-      document.getElementById("pkgBannerSub").textContent = `${game} (${server}) · MMK`;
+    const titleEl = document.getElementById("pkgScreenTitle");
+    if (titleEl) titleEl.textContent = title || "";
 
-const badge = document.getElementById("pkgGameLogoBadge");
-if (badge) {
-  badge.className = "game-logo-badge " + (game === "MLBB" ? "game-logo-mlbb" : "game-logo-pubg");
-  badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />';
-}
-                                                                            
-      
-      renderCategoryPills();
-      renderMmkPackages();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    const subEl = document.getElementById("pkgBannerSub");
+    if (subEl) subEl.textContent = `${currentGame} (${currentServer}) · MMK`;
+
+    const badge = document.getElementById("pkgGameLogoBadge");
+    if (badge) {
+      badge.className = "game-logo-badge " + (currentGame === "MLBB" ? "game-logo-mlbb" : "game-logo-pubg");
+      badge.innerHTML = `<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />`;
     }
+
+    if (typeof renderCategoryPills === "function") renderCategoryPills();
+    if (typeof renderMmkPackages === "function") renderMmkPackages();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    console.error("openPackageView error:", err);
+  }
+}
+
 
     function applyGameTheme(game) {
       document.body.classList.remove("game-theme-mlbb", "game-theme-pubg");
@@ -2625,15 +2632,20 @@ if (badge) {
     function renderMmkPackages() {
       const grid = document.getElementById("mmkPackageGrid");
       if (!grid) return;
-      let items = allItems.filter(i => i.game === currentGame);
+      
+const safeItems = Array.isArray(allItems) ? allItems : [];
+const srvText = String(currentServer || "");
+const srvKey = srvText.split(" ")[0].toLowerCase();
+let items = safeItems.filter((i) => i && String(i.game || "") === currentGame);
 
-      if (currentGame === "MLBB") {
-        const exact = items.filter(i => i.server.toLowerCase().includes(currentServer.split(" ")[0].toLowerCase()));
-        if (exact.length > 0) items = exact;
-      } else {
-        const srvItems = items.filter(i => i.server.toLowerCase().includes(currentServer.split(" ")[0].toLowerCase()));
-        if (srvItems.length > 0) items = srvItems;
-      }
+if (currentGame === "MLBB") {
+  const exact = items.filter((i) => String(i.server || "").toLowerCase().includes(srvKey));
+  if (exact.length > 0) items = exact;
+} else {
+  const srvItems = items.filter((i) => String(i.server || "").toLowerCase().includes(srvKey));
+  if (srvItems.length > 0) items = srvItems;
+}
+
 
       const uniqueMap = new Map();
       items.forEach(it => {

@@ -1907,7 +1907,32 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
     function pauseNewsForRead(isPaused) {
       newsReadingPause = !!isPaused;
     }
+    function openPubgServersView() {
+      document.querySelectorAll("[id^='view-']").forEach((el) => {
+        el.classList.add("hidden");
+      });
+      const pubgView = document.getElementById("view-pubg-servers");
+      if (pubgView) {
+        pubgView.classList.remove("hidden");
+      }
+      if (typeof applyGameTheme === "function") {
+        applyGameTheme("PUBG");
+      }
+    }
 
+    function selectPubgServer(serverName) {
+      document.querySelectorAll("[id^='view-']").forEach((el) => {
+        el.classList.add("hidden");
+      });
+      const pkgView = document.getElementById("view-packages");
+      if (pkgView) {
+        pkgView.classList.remove("hidden");
+      }
+      if (typeof openGamePage === "function") {
+        openGamePage("PUBG", serverName);
+      }
+    }
+    
     function startNewsAutoSlide() {
       if (newsAutoTimer) clearInterval(newsAutoTimer);
       newsAutoTimer = setInterval(() => {

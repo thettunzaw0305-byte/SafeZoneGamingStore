@@ -1791,14 +1791,34 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
       }
     }
 
-    function applyGameTheme(gameOrNone) {
+        function applyGameTheme(gameOrNone) {
       document.body.classList.remove("game-theme-mlbb", "game-theme-pubg");
+      const badge = document.getElementById("pkgGameLogoBadge");
+
       if (gameOrNone === "MLBB") {
         document.body.classList.add("game-theme-mlbb");
+        if (badge && MLBB_ART_IMG) {
+          badge.style.background = "transparent";
+          badge.style.padding = "0";
+          badge.style.overflow = "hidden";
+          badge.innerHTML = `<img src="${MLBB_ART_IMG}" alt="MLBB" style="width:100%;height:100%;object-fit:cover;border-radius:9px;display:block;" />`;
+        }
       } else if (gameOrNone === "PUBG") {
         document.body.classList.add("game-theme-pubg");
+        if (badge && PUBG_ART_IMG) {
+          badge.style.background = "transparent";
+          badge.style.padding = "0";
+          badge.style.overflow = "hidden";
+          badge.innerHTML = `<img src="${PUBG_ART_IMG}" alt="PUBG" style="width:100%;height:100%;object-fit:cover;border-radius:9px;display:block;" />`;
+        }
+      } else if (badge) {
+        badge.style.background = "";
+        badge.style.padding = "";
+        badge.style.overflow = "";
+        badge.innerHTML = "ML";
       }
-    }
+        }
+    
 
     function phoneKey(phone) {
       return (phone || "").replace(/[^\d]/g, "");

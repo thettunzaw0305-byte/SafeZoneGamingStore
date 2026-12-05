@@ -1183,10 +1183,14 @@
         </div>
       </section>
 
-      <div class="sec-head">
+            <div class="sec-head">
         <div class="sec-title" data-i18n="popularGames">ရေပန်းစား ဂိမ်းများ</div>
-        <div class="sync-status" id="sheetSyncLabel" data-i18n="syncingMmk">MMK ချိတ်ဆက်နေသည်...</div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <div class="sync-status" id="sheetSyncLabel" data-i18n="syncingMmk">MMK ဈေးနှုန်း အသင့်ရှိပါပြီ ✓</div>
+          <button type="button" id="refreshPricesBtn" class="mini-copy" onclick="manualRefreshPrices()" title="Refresh MMK">↻</button>
+        </div>
       </div>
+
 
       <section class="games-grid">
         <div class="game-card" onclick="openGamePage('MLBB')">
@@ -2407,7 +2411,21 @@
       if (mChip) mChip.textContent = mlbbCount || "ML";
       if (pChip) pChip.textContent = pubgCount || "UC";
     }
+    async function manualRefreshPrices() {
+      const btn = document.getElementById("refreshPricesBtn");
+      const syncEl = document.getElementById("sheetSyncLabel");
+      if (btn) btn.disabled = true;
+      if (syncEl) {
+        syncEl.textContent = lang === "EN" ? "Refreshing MMK..." : "MMK ပြန်စစ်နေသည်...";
+      }
 
+      try {
+        await loadSheetPrices();
+        showToast(lang === "EN" ? "MMK prices updated" : "MMK ဈေးနှုန်း ပြန်စစ်ပြီးပါပြီ");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
     async function loadSheetPrices() {
       const syncEl = document.getElementById("sheetSyncLabel");
 

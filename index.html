@@ -81,7 +81,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -93,18 +93,19 @@
     .user-greet {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
+      min-width: 0;
     }
 
     .avatar-circle {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: linear-gradient(135deg, #f97316, #ea580c);
       color: #fff;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -113,30 +114,35 @@
     }
 
     .greet-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       line-height: 1.1;
     }
 
     .greet-name {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--text);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 92px;
     }
 
     .quick-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .q-btn {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 6px 7px;
-      min-width: 46px;
+      padding: 6px 6px;
+      min-width: 45px;
       color: var(--text);
       display: flex;
       flex-direction: column;
@@ -147,26 +153,52 @@
       position: relative;
     }
 
+    .q-btn.has-noti {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
+    }
+
     .q-btn span.ico {
       font-size: 15px;
       line-height: 1;
     }
 
     .q-btn span.lbl {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--muted);
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .notif-dot {
+    .noti-badge {
       position: absolute;
-      top: 5px;
-      right: 7px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      top: -5px;
+      right: -3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
       background: var(--red);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .menu-noti-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(244, 63, 94, 0.16);
+      color: var(--red);
+      border: 1px solid rgba(244, 63, 94, 0.35);
     }
 
     .sub-topbar {
@@ -971,7 +1003,6 @@
       color: var(--muted);
     }
 
-    /* MENU LOGO LIST & THEME SWITCH */
     .menu-row {
       padding: 11px 4px;
       display: flex;
@@ -1064,11 +1095,13 @@
         </div>
 
         <div class="quick-actions">
-          <button type="button" class="q-btn" onclick="openSubView('history')">
+          <button type="button" class="q-btn" id="historyTopBtn" onclick="openSubView('history')">
+            <span class="noti-badge hidden" id="historyNotiBadge">0</span>
             <span class="ico">🧾</span>
             <span class="lbl" data-i18n="history">မှတ်တမ်း</span>
           </button>
-          <button type="button" class="q-btn" onclick="openSubView('giveaway')">
+          <button type="button" class="q-btn" id="giveawayTopBtn" onclick="openSubView('giveaway')">
+            <span class="noti-badge hidden" id="giveawayNotiBadge">0</span>
             <span class="ico">🎁</span>
             <span class="lbl" data-i18n="giveaway">လက်ဆောင်</span>
           </button>
@@ -1076,8 +1109,8 @@
             <span class="ico">🌐</span>
             <span class="lbl" id="langBadge">MM / EN</span>
           </button>
-          <button type="button" class="q-btn" onclick="openSubView('notifications')">
-            <span class="notif-dot" id="notifDot"></span>
+          <button type="button" class="q-btn" id="inboxTopBtn" onclick="openSubView('notifications')">
+            <span class="noti-badge hidden" id="inboxNotiBadge">0</span>
             <span class="ico">🔔</span>
             <span class="lbl" data-i18n="inbox">အသိပေး</span>
           </button>
@@ -1294,17 +1327,7 @@
         <button type="button" class="back-btn" onclick="goHome()">←</button>
         <div class="sub-title" data-i18n="inboxTitle">Notifications</div>
       </div>
-      <div class="list-page no-copy-zone" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;">
-        <div class="order-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13.5px;" id="noticeTitleDisplay">⚡ Service & Network Notice</strong>
-            <span class="status-tag st-done">Info</span>
-          </div>
-          <p id="noticeBodyDisplay" style="font-size:12.5px; color:var(--text); margin-top:8px; line-height:1.55;">
-            ပုံမှန်အားဖြင့် 5–15 မိနစ်အတွင်း ထည့်သွင်းပေးပါသည်။ လိုင်းအခက်အခဲ သို့မဟုတ် Server ကြန့်ကြာချိန်များရှိပါက ဤနေရာတွင် ကြေညာချက်များ ထည့်သွင်းဖော်ပြပေးပါမည်။
-          </p>
-        </div>
-      </div>
+      <div class="list-page no-copy-zone" id="inboxContainer" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;"></div>
     </div>
 
     <!-- ==================== VIEW 8: ACCOUNT & MENU ==================== -->
@@ -1354,14 +1377,15 @@
           </div>
         </div>
 
-        <!-- MENU LIST WITH LOGOS -->
+        <!-- MENU LIST WITH LOGOS & NOTI INDICATORS -->
         <div class="detail-box">
           <div class="menu-row" onclick="openSubView('history')">
             <div class="menu-left">
               <span class="menu-logo-badge logo-history">🧾</span>
               <span data-i18n="menuHistory">My Order History</span>
             </div>
-            <span class="menu-arrow">›</span>
+            <span class="menu-noti-pill hidden" id="menuHistoryNoti">0 New</span>
+            <span class="menu-arrow" id="menuHistoryArrow">›</span>
           </div>
 
           <div class="menu-row" onclick="openSubView('giveaway')">
@@ -1369,7 +1393,17 @@
               <span class="menu-logo-badge logo-giveaway">🎁</span>
               <span data-i18n="menuGiveaway">Giveaway Area</span>
             </div>
-            <span class="menu-arrow">›</span>
+            <span class="menu-noti-pill hidden" id="menuGiveawayNoti">0 New</span>
+            <span class="menu-arrow" id="menuGiveawayArrow">›</span>
+          </div>
+
+          <div class="menu-row" onclick="openSubView('notifications')">
+            <div class="menu-left">
+              <span class="menu-logo-badge logo-theme">🔔</span>
+              <span data-i18n="inboxTitle">Notifications</span>
+            </div>
+            <span class="menu-noti-pill hidden" id="menuInboxNoti">0 New</span>
+            <span class="menu-arrow" id="menuInboxArrow">›</span>
           </div>
 
           <div class="menu-row" onclick="toggleLang()">
@@ -1396,7 +1430,7 @@
             <span class="menu-arrow">›</span>
           </div>
 
-          <div class="menu-row hidden" id="logoutMenuRow" onclick="requestProtectedAction('logout')">
+          <div class="menu-row hidden" id="logoutMenuRow" onclick="logoutDirectly()">
             <div class="menu-left">
               <span class="menu-logo-badge logo-logout">🚪</span>
               <span data-i18n="menuLogout">Sign Out</span>
@@ -1418,19 +1452,6 @@
       </p>
       <button type="button" class="secondary-btn" onclick="openTelegramAppOnly()">1. Telegram ဖွင့်၍ Order ပို့မည်</button>
       <button type="button" class="confirm-btn" onclick="confirmSentToTelegramAndSaveHistory()">2. Telegram ပို့ပြီးပါပြီ (History ထဲ ထည့်မည်)</button>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: ADMIN PIN FOR SIGN OUT ==================== -->
-  <div id="adminLockModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'adminLockModal')">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-title">🔐 Admin PIN Required</div>
-      <p id="adminLockDesc" style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
-        အကောင့်မှ ထွက်ရန် Admin PIN ရိုက်ထည့်ပါ။
-      </p>
-      <input type="password" id="adminLockPinInput" inputmode="numeric" class="app-input" placeholder="Admin PIN ရိုက်ထည့်ပါ" />
-      <button type="button" class="confirm-btn" onclick="verifyAdminLockPin()">အတည်ပြုမည်</button>
     </div>
   </div>
 
@@ -1541,7 +1562,6 @@
 
   <script>
     const TG_USERNAME = "safezonegamingofficial";
-    const ADMIN_PIN = "2027";
     const FIREBASE_DB_URL = "https://safezone-store-default-rtdb.asia-southeast1.firebasedatabase.app";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
 
@@ -1570,7 +1590,6 @@
     let screenshotDataUrl = "";
     let lang = localStorage.getItem("sz_lang_v1") || "MM";
     let themeMode = localStorage.getItem("sz_theme_v1") || "dark";
-    let pendingLockAction = null;
     let draftOrderForTg = null;
     let openedTelegramAt = 0;
 
@@ -1580,6 +1599,13 @@
     let allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_by_user_v1") || "{}");
     let bannedPhonesMap = {};
     let adminGiveaways = [];
+    let currentAnnouncement = null;
+    let adminInboxList = [];
+
+    // SEEN STATE FOR NOTIFICATIONS
+    let seenInboxSig = localStorage.getItem("sz_seen_inbox_sig") || "";
+    let seenGiveawaySig = localStorage.getItem("sz_seen_giveaway_sig") || "";
+    let seenHistorySig = localStorage.getItem("sz_seen_history_sig") || "";
 
     function phoneKey(phone) {
       return (phone || "").replace(/[^\d]/g, "");
@@ -1601,11 +1627,126 @@
       return res.json();
     }
 
+    function getInboxSignature() {
+      const annPart = currentAnnouncement
+        ? `${currentAnnouncement.updatedAt || ""}|${currentAnnouncement.noticeTitle || ""}|${currentAnnouncement.noticeBody || ""}`
+        : "";
+      const listPart = adminInboxList.map(x => `${x.id || ""}|${x.updatedAt || x.createdAt || ""}|${x.title || ""}`).join(";");
+      return `${annPart}##${listPart}`;
+    }
+
+    function getGiveawaySignature() {
+      return adminGiveaways.map(g => `${g.id || g.title || ""}|${g.updatedAt || g.createdAt || ""}|${g.status || ""}`).join(";");
+    }
+
+    function getHistorySignature() {
+      const orders = getMyOrders();
+      return orders.map(o => `${o.id}|${o.status}|${o.updatedAt || o.createdAt || ""}`).join(";");
+    }
+
+    function setBadgeUI(badgeEl, btnEl, menuPillEl, menuArrowEl, count) {
+      const hasNew = count > 0;
+      if (badgeEl) {
+        badgeEl.textContent = count > 9 ? "9+" : String(count);
+        badgeEl.classList.toggle("hidden", !hasNew);
+      }
+      if (btnEl) {
+        btnEl.classList.toggle("has-noti", hasNew);
+      }
+      if (menuPillEl) {
+        menuPillEl.textContent = `${count} New`;
+        menuPillEl.classList.toggle("hidden", !hasNew);
+      }
+      if (menuArrowEl) {
+        menuArrowEl.classList.toggle("hidden", hasNew);
+      }
+    }
+
+    function updateNotiIndicators() {
+      const inboxSig = getInboxSignature();
+      const hasInboxData = !!(currentAnnouncement && (currentAnnouncement.updatedAt || currentAnnouncement.noticeBody)) || adminInboxList.length > 0;
+      const inboxCount = (hasInboxData && inboxSig !== seenInboxSig)
+        ? Math.max(1, adminInboxList.length)
+        : 0;
+
+      const gwSig = getGiveawaySignature();
+      const giveawayCount = (adminGiveaways.length > 0 && gwSig !== seenGiveawaySig)
+        ? adminGiveaways.length
+        : 0;
+
+      const myOrders = getMyOrders();
+      const updatedOrders = myOrders.filter(o => o.status && o.status !== "Pending");
+      const histSig = getHistorySignature();
+      const historyCount = (updatedOrders.length > 0 && histSig !== seenHistorySig)
+        ? updatedOrders.length
+        : 0;
+
+      setBadgeUI(
+        document.getElementById("inboxNotiBadge"),
+        document.getElementById("inboxTopBtn"),
+        document.getElementById("menuInboxNoti"),
+        document.getElementById("menuInboxArrow"),
+        inboxCount
+      );
+
+      setBadgeUI(
+        document.getElementById("giveawayNotiBadge"),
+        document.getElementById("giveawayTopBtn"),
+        document.getElementById("menuGiveawayNoti"),
+        document.getElementById("menuGiveawayArrow"),
+        giveawayCount
+      );
+
+      setBadgeUI(
+        document.getElementById("historyNotiBadge"),
+        document.getElementById("historyTopBtn"),
+        document.getElementById("menuHistoryNoti"),
+        document.getElementById("menuHistoryArrow"),
+        historyCount
+      );
+    }
+
+    function renderInboxArea() {
+      const box = document.getElementById("inboxContainer");
+      if (!box) return;
+
+      const cards = [];
+
+      if (adminInboxList.length > 0) {
+        adminInboxList.forEach(item => {
+          cards.push(`
+            <div class="order-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:13.5px;">${item.title || "📢 Admin Notice"}</strong>
+                <span class="status-tag st-done">${item.tag || "New"}</span>
+              </div>
+              <p style="font-size:12.5px; color:var(--text); margin-top:8px; line-height:1.55;">${item.body || ""}</p>
+            </div>
+          `);
+        });
+      }
+
+      const nTitle = (currentAnnouncement && currentAnnouncement.noticeTitle) || "⚡ Service & Network Notice";
+      const nBody = (currentAnnouncement && currentAnnouncement.noticeBody)
+        || "ပုံမှန်အားဖြင့် 5–15 မိနစ်အတွင်း ထည့်သွင်းပေးပါသည်။ လိုင်းအခက်အခဲ သို့မဟုတ် Server ကြန့်ကြာချိန်များရှိပါက ဤနေရာတွင် ကြေညာချက်များ ထည့်သွင်းဖော်ပြပေးပါမည်။";
+
+      cards.push(`
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13.5px;">${nTitle}</strong>
+            <span class="status-tag st-done">Info</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--text); margin-top:8px; line-height:1.55;">${nBody}</p>
+        </div>
+      `);
+
+      box.innerHTML = cards.join("");
+    }
+
     function applyAnnouncementUI(ann) {
       if (!ann || typeof ann !== "object") return;
+      currentAnnouncement = ann;
       const tickerEl = document.getElementById("tickerText");
-      const nTitleEl = document.getElementById("noticeTitleDisplay");
-      const nBodyEl = document.getElementById("noticeBodyDisplay");
 
       if (ann.ticker && tickerEl && tickerEl.textContent !== ann.ticker) {
         tickerEl.textContent = ann.ticker;
@@ -1613,12 +1754,7 @@
         void tickerEl.offsetWidth;
         tickerEl.style.animation = "";
       }
-      if (ann.noticeTitle && nTitleEl) {
-        nTitleEl.textContent = ann.noticeTitle;
-      }
-      if (ann.noticeBody && nBodyEl) {
-        nBodyEl.textContent = ann.noticeBody;
-      }
+      renderInboxArea();
     }
 
     function renderGiveawayArea() {
@@ -1655,20 +1791,33 @@
 
     async function syncFromFirebase() {
       try {
-        const [remoteUsers, remoteBanned, remoteOrders, remoteAnn, remoteGiveaways] = await Promise.all([
+        const [remoteUsers, remoteBanned, remoteOrders, remoteAnn, remoteGiveaways, remoteInbox] = await Promise.all([
           fbGet("/users"),
           fbGet("/bannedUsers"),
           fbGet("/orders"),
           fbGet("/announcements"),
-          fbGet("/giveaways")
+          fbGet("/giveaways"),
+          fbGet("/inboxNotices")
         ]);
 
         if (remoteAnn) {
           applyAnnouncementUI(remoteAnn);
+        } else {
+          renderInboxArea();
+        }
+
+        if (remoteInbox && typeof remoteInbox === "object") {
+          adminInboxList = Object.entries(remoteInbox).map(([id, v]) => ({ id, ...(v || {}) }));
+          renderInboxArea();
+        } else {
+          adminInboxList = [];
+          renderInboxArea();
         }
 
         if (remoteGiveaways && typeof remoteGiveaways === "object") {
-          adminGiveaways = Object.values(remoteGiveaways).filter(x => x && x.published !== false);
+          adminGiveaways = Object.entries(remoteGiveaways)
+            .map(([id, v]) => ({ id, ...(v || {}) }))
+            .filter(x => x && x.published !== false);
         } else {
           adminGiveaways = [];
         }
@@ -1710,11 +1859,14 @@
         }
 
         syncCustomerUI();
+        updateNotiIndicators();
         if (!document.getElementById("view-history").classList.contains("hidden")) {
           renderOrderHistory();
         }
       } catch (e) {
+        renderInboxArea();
         renderGiveawayArea();
+        updateNotiIndicators();
       }
     }
 
@@ -1753,32 +1905,14 @@
       document.getElementById("authRegisterPanel").classList.toggle("hidden", isLogin);
     }
 
-    function requestProtectedAction(actionType) {
+    function logoutDirectly() {
       if (!getLoggedInUser()) return;
-      pendingLockAction = actionType;
-      document.getElementById("adminLockPinInput").value = "";
-      document.getElementById("adminLockDesc").textContent = "အကောင့်မှ ထွက်ပြီး Guest ဖြစ်စေရန် Admin PIN ရိုက်ထည့်ပါ။";
-      document.getElementById("adminLockModal").classList.add("open");
-    }
-
-    function verifyAdminLockPin() {
-      const pin = document.getElementById("adminLockPinInput").value.trim();
-      if (pin !== ADMIN_PIN) {
-        showToast("Admin PIN မှားယွင်းနေပါသည်!");
-        return;
-      }
-
-      const action = pendingLockAction;
-      pendingLockAction = null;
-      closeModal("adminLockModal");
-
-      if (action === "logout") {
-        activeSessionPhone = "";
-        localStorage.removeItem("sz_active_session_phone");
-        applyAuthTabUI("login");
-        syncCustomerUI();
-        showToast("Guest အဖြစ် ပြန်ပြောင်းပြီးပါပြီ");
-      }
+      activeSessionPhone = "";
+      localStorage.removeItem("sz_active_session_phone");
+      applyAuthTabUI("login");
+      syncCustomerUI();
+      updateNotiIndicators();
+      showToast(lang === "MM" ? "အကောင့်မှ ထွက်ပြီးပါပြီ" : "Signed out");
     }
 
     async function registerAccount() {
@@ -1830,6 +1964,7 @@
       document.getElementById("regPassInput").value = "";
       document.getElementById("regPassConfirmInput").value = "";
       syncCustomerUI();
+      updateNotiIndicators();
       showToast("အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
     }
 
@@ -1864,6 +1999,7 @@
       localStorage.setItem("sz_active_session_phone", phone);
       document.getElementById("loginPassInput").value = "";
       syncCustomerUI();
+      updateNotiIndicators();
       showToast("Sign In အောင်မြင်ပါသည်!");
     }
 
@@ -1923,6 +2059,7 @@
       document.getElementById("fpNewPassInput").value = "";
       closeModal("forgotPassModal");
       syncCustomerUI();
+      updateNotiIndicators();
       showToast("Password အသစ် ပြောင်းလဲပြီး အကောင့်ဝင်ပြီးပါပြီ!");
     }
 
@@ -2076,18 +2213,30 @@
     function goHome() {
       hideAllViews();
       document.getElementById("view-home").classList.remove("hidden");
+      updateNotiIndicators();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     async function openSubView(name) {
       hideAllViews();
       document.getElementById("view-" + name).classList.remove("hidden");
+      await syncFromFirebase();
+
       if (name === "history") {
-        await syncFromFirebase();
+        seenHistorySig = getHistorySignature();
+        localStorage.setItem("sz_seen_history_sig", seenHistorySig);
         renderOrderHistory();
-      } else if (name === "notifications" || name === "giveaway") {
-        await syncFromFirebase();
+      } else if (name === "notifications") {
+        seenInboxSig = getInboxSignature();
+        localStorage.setItem("sz_seen_inbox_sig", seenInboxSig);
+        renderInboxArea();
+      } else if (name === "giveaway") {
+        seenGiveawaySig = getGiveawaySignature();
+        localStorage.setItem("sz_seen_giveaway_sig", seenGiveawaySig);
+        renderGiveawayArea();
       }
+
+      updateNotiIndicators();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2464,8 +2613,9 @@
         ? `${document.getElementById("inpUserId").value.trim()} (${document.getElementById("inpZoneId").value.trim()})`
         : document.getElementById("inpPubgId").value.trim();
 
+      const nowTs = Date.now();
       const orderObj = {
-        id: "SZ" + Date.now().toString().slice(-6),
+        id: "SZ" + nowTs.toString().slice(-6),
         ownerPhone: user ? user.phone : "",
         buyer: user ? `${user.name} (${user.phone})` : "Guest",
         game: currentGame,
@@ -2477,7 +2627,8 @@
         total,
         pay: paymentMethod,
         status: "Pending",
-        createdAt: Date.now(),
+        createdAt: nowTs,
+        updatedAt: nowTs,
         time: new Date().toLocaleString()
       };
 
@@ -2603,7 +2754,9 @@
     applyThemeMode(themeMode);
     applyLanguage(lang);
     syncCustomerUI();
+    renderInboxArea();
     renderGiveawayArea();
+    updateNotiIndicators();
     loadSheetPrices();
     syncFromFirebase();
     setInterval(syncFromFirebase, 25000);

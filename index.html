@@ -1,4 +1,4 @@
-      <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
@@ -1108,7 +1108,7 @@
           <div class="avatar-circle" id="avatarLetter">G</div>
           <div>
             <div class="greet-sub" data-i18n="hello">မင်္ဂလာပါ၊</div>
-            <div class="greet-name" id="headerUserName" data-i18n="guestName">Guest</div>
+            <div class="greet-name" id="headerUserName">Guest</div>
           </div>
         </div>
 
@@ -1390,7 +1390,7 @@
           <div style="display:flex; align-items:center; gap:12px;">
             <div class="avatar-circle" id="profileAvatarLetter" style="width:52px; height:52px; font-size:20px;">G</div>
             <div>
-              <div style="font-size:16px; font-weight:800;" id="profileDisplayName" data-i18n="guestName">Guest</div>
+              <div style="font-size:16px; font-weight:800;" id="profileDisplayName">Guest</div>
               <div style="font-size:12px; color:var(--muted);" id="profileAccountTag" data-i18n="notLoggedIn">Not Logged In</div>
             </div>
           </div>
@@ -1974,6 +1974,7 @@
         renderOrderHistory();
       }
       liveCheckAccount();
+      syncCustomerUI();
     }
 
     function normalizePhone(raw) {
@@ -2903,8 +2904,8 @@
     document.addEventListener("DOMContentLoaded", function () {
       showView("view-home");
       document.body.classList.toggle("light-mode", themeMode === "light");
-      syncCustomerUI();
       applyLanguageUI();
+      syncCustomerUI();
       startNewsAutoSlide();
       loadSheetPrices();
     });

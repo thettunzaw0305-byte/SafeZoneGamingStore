@@ -237,7 +237,7 @@
     }
 
     .ticker-wrap {
-      padding: 4px 16px 10px;
+      padding: 4px 16px 8px;
     }
 
     .ticker-box {
@@ -273,83 +273,124 @@
       100% { transform: translateX(-100%); }
     }
 
-    .banner-section {
-      padding: 0 16px 14px;
+    /* AUTO-SLIDING GAME UPDATE NEWS BELOW TICKER */
+    .update-news-wrap {
+      padding: 0 16px 12px;
     }
 
-    .banner-track {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      padding-bottom: 4px;
+    .update-news-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
     }
 
-    .banner-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .banner-slide {
-      flex: 0 0 100%;
-      scroll-snap-align: center;
-      border-radius: 18px;
-      padding: 18px;
-      min-height: 148px;
+    .update-news-visual {
+      height: 112px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
+      position: relative;
+      transition: background 0.35s ease;
     }
 
-    .slide-1 { background: linear-gradient(135deg, #4c1d95 0%, #1e1b4b 55%, #0f172a 100%); }
-    .slide-2 { background: linear-gradient(135deg, #7e22ce 0%, #3b0764 60%, #171717 100%); }
-    .slide-3 { background: linear-gradient(135deg, #0f766e 0%, #1e1b4b 65%, #120b1e 100%); }
+    .news-vis-1 { background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 60%, #1e1b4b 100%); }
+    .news-vis-2 { background: linear-gradient(135deg, #b45309 0%, #9a3412 60%, #1c1917 100%); }
+    .news-vis-3 { background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 65%, #120b1e 100%); }
 
-    .slide-badge {
-      display: inline-block;
-      background: rgba(250, 204, 21, 0.18);
+    .news-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .news-chip {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #facc15;
-      border: 1px solid rgba(250, 204, 21, 0.4);
       font-size: 10.5px;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
-      width: fit-content;
     }
 
-    .slide-heading {
-      font-size: 17px;
+    .news-counter {
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .news-art-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .news-art-icon {
+      font-size: 32px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .news-heading {
+      font-size: 15px;
       font-weight: 900;
       color: #fff;
-      margin-top: 8px;
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
-    .slide-sub {
-      font-size: 12px;
+    .news-sub {
+      font-size: 11.5px;
       color: #e9d5ff;
-      margin-top: 4px;
+      margin-top: 2px;
+      line-height: 1.35;
     }
 
-    .dots-row {
+    .update-news-footer {
+      padding: 8px 12px;
+      background: var(--card-2);
+      border-top: 1px solid var(--line);
       display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .dot {
+    .news-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .news-dot {
       width: 6px;
       height: 6px;
       border-radius: 999px;
-      background: rgba(168, 85, 247, 0.28);
+      background: var(--muted);
+      opacity: 0.4;
+      cursor: pointer;
+      border: none;
+      padding: 0;
     }
 
-    .dot.active {
-      width: 18px;
+    .news-dot.active {
+      width: 16px;
+      opacity: 1;
       background: var(--purple-bright);
+    }
+
+    .news-ctrl-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     .sec-head {
@@ -1129,34 +1170,29 @@
         </div>
       </div>
 
-      <section class="banner-section">
-        <div class="banner-track" id="bannerTrack" onscroll="onBannerScroll()">
-          <div class="banner-slide slide-1">
-            <span class="slide-badge">MLBB UPDATE & SKIN</span>
-            <div>
-              <div class="slide-heading" data-i18n="slide1Title">Weekly Pass & Starlight Event</div>
-              <div class="slide-sub" data-i18n="slide1Sub">လက်ရှိ Event & Skin Task များအတွက် ဈေးသက်သာ MMK Package များ ရရှိနိုင်ပါပြီ။</div>
+      <!-- AUTO-SLIDING GAME UPDATE NEWS BELOW TICKER -->
+      <section class="update-news-wrap no-copy-zone" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;">
+        <div class="update-news-card">
+          <div class="update-news-visual news-vis-1" id="updateNewsVisual" onclick="onUpdateNewsTap()">
+            <div class="news-top-row">
+              <span class="news-chip" id="newsBadge">GAME UPDATE NEWS</span>
+              <span class="news-counter" id="newsCounter">1 / 3</span>
+            </div>
+            <div class="news-art-row">
+              <div class="news-art-icon" id="newsIcon">💎</div>
+              <div>
+                <div class="news-heading" id="newsTitle">MLBB Weekly Pass & Skin Patch</div>
+                <div class="news-sub" id="newsDesc">လက်ရှိ Event & Patch Update များအတွက် MMK Package များ အသင့်ရှိပါသည်။</div>
+              </div>
             </div>
           </div>
-          <div class="banner-slide slide-2">
-            <span class="slide-badge">PUBG MOBILE</span>
-            <div>
-              <div class="slide-heading" data-i18n="slide2Title">UC & Royale Pass Top-Up</div>
-              <div class="slide-sub" data-i18n="slide2Sub">Global Server နှင့် Taiwan Server နှစ်မျိုးလုံး အမြန်ဝန်ဆောင်မှု။</div>
+          <div class="update-news-footer">
+            <div class="news-dots" id="updateNewsDots"></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="news-ctrl-btn" id="newsAutoBtn" onclick="toggleNewsAutoPlay()">⏸ Auto</button>
+              <button type="button" class="news-ctrl-btn" onclick="nextUpdateNews(true)">Next ›</button>
             </div>
           </div>
-          <div class="banner-slide slide-3">
-            <span class="slide-badge">GIVEAWAY & REWARDS</span>
-            <div>
-              <div class="slide-heading" data-i18n="slide3Title">SafeZone Monthly Giveaway</div>
-              <div class="slide-sub" data-i18n="slide3Sub">Admin မှ တင်ပေးသော Giveaway အစီအစဉ်များကို ကြည့်ရှုနိုင်ပါသည်။</div>
-            </div>
-          </div>
-        </div>
-        <div class="dots-row" id="bannerDots">
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
         </div>
       </section>
 
@@ -1177,7 +1213,7 @@
       </section>
 
       <div class="info-box">
-        <div class="info-box-title" data-i18n="quickGuideTitle">Quick Guide</div>
+        <div class="info-box-title" data-i18n="quickGuideTitle">အသုံးပြုနည်း လမ်းညွှန်</div>
         <div data-i18n="guide1">၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။</div>
         <div data-i18n="guide2">၂။ Buy နှိပ်၍ User ID / Zone ID / Player ID / IGN ကို စစ်ဆေးပါ။</div>
         <div data-i18n="guide3">၃။ KBZPay / WavePay ဖြင့် လွှဲပြီး Screenshot တင်ကာ Order အတည်ပြုပါ။</div>
@@ -1580,6 +1616,33 @@
       { id: "Russia Server", label: "Russia Server", badge: "🇷🇺" }
     ];
 
+    const DEFAULT_GAME_NEWS = [
+      {
+        badge: "MLBB UPDATE NEWS",
+        icon: "💎",
+        visClass: "news-vis-1",
+        targetGame: "MLBB",
+        mm: { title: "MLBB Weekly Pass & Skin Patch", desc: "လက်ရှိ Event & Patch Update များအတွက် MMK Package များ အသင့်ရှိပါသည်။" },
+        en: { title: "MLBB Weekly Pass & Skin Patch", desc: "MMK packages ready for active events and patch updates." }
+      },
+      {
+        badge: "PUBG MOBILE NEWS",
+        icon: "🔫",
+        visClass: "news-vis-2",
+        targetGame: "PUBG",
+        mm: { title: "PUBG UC & Royale Pass Update", desc: "Global Server နှင့် Taiwan Server Top-Up များ အမြန်ဝန်ဆောင်မှု ပေးနေပါသည်။" },
+        en: { title: "PUBG UC & Royale Pass Update", desc: "Fast top-up available for Global and Taiwan servers." }
+      },
+      {
+        badge: "STORE NOTICE",
+        icon: "⚡",
+        visClass: "news-vis-3",
+        targetGame: "",
+        mm: { title: "KBZPay & WavePay Instant Check", desc: "ငွေလွှဲပြီး Screenshot တင်၍ Order ID ဖြင့် အမြန်စစ်ဆေးနိုင်ပါသည်။" },
+        en: { title: "KBZPay & WavePay Instant Check", desc: "Transfer via KBZPay/WavePay, attach receipt, and track orders." }
+      }
+    ];
+
     let allItems = [];
     let currentGame = "MLBB";
     let currentServer = "Normal Server";
@@ -1593,6 +1656,11 @@
     let draftOrderForTg = null;
     let openedTelegramAt = 0;
 
+    let gameNewsList = [...DEFAULT_GAME_NEWS];
+    let currentNewsIdx = 0;
+    let newsAutoTimer = null;
+    let newsAutoPlaying = true;
+
     let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
     let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
     let usedRecoveryCodes = JSON.parse(localStorage.getItem("sz_used_recovery_codes_v1") || "[]");
@@ -1602,17 +1670,19 @@
     let currentAnnouncement = null;
     let adminInboxList = [];
 
-    // SEEN STATE FOR NOTIFICATIONS
     let seenInboxSig = localStorage.getItem("sz_seen_inbox_sig") || "";
     let seenGiveawaySig = localStorage.getItem("sz_seen_giveaway_sig") || "";
     let seenHistorySig = localStorage.getItem("sz_seen_history_sig") || "";
+
+    let lastNotiToastSig = "";
+    const activeStreams = [];
 
     function phoneKey(phone) {
       return (phone || "").replace(/[^\d]/g, "");
     }
 
     async function fbGet(path) {
-      const res = await fetch(`${FIREBASE_DB_URL}${path}.json`);
+      const res = await fetch(`${FIREBASE_DB_URL}${path}.json?t=${Date.now()}`);
       if (!res.ok) throw new Error("Firebase GET failed");
       return res.json();
     }
@@ -1625,6 +1695,99 @@
       });
       if (!res.ok) throw new Error("Firebase PUT failed");
       return res.json();
+    }
+
+    function renderGameNewsSlide(idx) {
+      if (!gameNewsList.length) return;
+      currentNewsIdx = ((idx % gameNewsList.length) + gameNewsList.length) % gameNewsList.length;
+      const item = gameNewsList[currentNewsIdx];
+      const visEl = document.getElementById("updateNewsVisual");
+      const badgeEl = document.getElementById("newsBadge");
+      const counterEl = document.getElementById("newsCounter");
+      const iconEl = document.getElementById("newsIcon");
+      const titleEl = document.getElementById("newsTitle");
+      const descEl = document.getElementById("newsDesc");
+
+      if (visEl) {
+        visEl.classList.remove("news-vis-1", "news-vis-2", "news-vis-3");
+        visEl.classList.add(item.visClass || "news-vis-1");
+      }
+      if (badgeEl) badgeEl.textContent = item.badge || "GAME UPDATE NEWS";
+      if (counterEl) counterEl.textContent = `${currentNewsIdx + 1} / ${gameNewsList.length}`;
+      if (iconEl) iconEl.textContent = item.icon || "🎮";
+
+      const txt = lang === "EN" ? (item.en || item.mm) : (item.mm || item.en);
+      if (titleEl) titleEl.textContent = (txt && txt.title) || "";
+      if (descEl) descEl.textContent = (txt && txt.desc) || "";
+
+      const dotsEl = document.getElementById("updateNewsDots");
+      if (dotsEl) {
+        dotsEl.innerHTML = gameNewsList.map((_, i) => `
+          <button type="button" class="news-dot ${i === currentNewsIdx ? "active" : ""}" onclick="goToNewsSlide(${i})" aria-label="Slide ${i + 1}"></button>
+        `).join("");
+      }
+    }
+
+    function goToNewsSlide(idx) {
+      renderGameNewsSlide(idx);
+      restartNewsAutoTimer();
+    }
+
+    function nextUpdateNews(manual) {
+      renderGameNewsSlide(currentNewsIdx + 1);
+      if (manual) restartNewsAutoTimer();
+    }
+
+    function toggleNewsAutoPlay() {
+      newsAutoPlaying = !newsAutoPlaying;
+      const btn = document.getElementById("newsAutoBtn");
+      if (btn) btn.textContent = newsAutoPlaying ? "⏸ Auto" : "▶ Play";
+      if (newsAutoPlaying) {
+        restartNewsAutoTimer();
+      } else if (newsAutoTimer) {
+        clearInterval(newsAutoTimer);
+        newsAutoTimer = null;
+      }
+    }
+
+    function restartNewsAutoTimer() {
+      if (newsAutoTimer) clearInterval(newsAutoTimer);
+      if (!newsAutoPlaying) return;
+      newsAutoTimer = setInterval(() => {
+        if (!document.getElementById("view-home").classList.contains("hidden")) {
+          renderGameNewsSlide(currentNewsIdx + 1);
+        }
+      }, 3500);
+    }
+
+    function onUpdateNewsTap() {
+      const item = gameNewsList[currentNewsIdx];
+      if (item && item.targetGame) {
+        openGamePage(item.targetGame);
+      }
+    }
+
+    function rebuildGameNewsFromRemote(remoteNews) {
+      const merged = [...DEFAULT_GAME_NEWS];
+      if (remoteNews && typeof remoteNews === "object") {
+        const extra = Object.values(remoteNews)
+          .filter(x => x && (x.title || x.desc))
+          .map((x, i) => ({
+            badge: x.badge || "GAME UPDATE",
+            icon: x.icon || "🆕",
+            visClass: `news-vis-${(i % 3) + 1}`,
+            targetGame: x.targetGame || "",
+            mm: { title: x.title || "", desc: x.desc || "" },
+            en: { title: x.titleEn || x.title || "", desc: x.descEn || x.desc || "" }
+          }));
+        if (extra.length > 0) {
+          gameNewsList = [...extra, ...merged];
+          renderGameNewsSlide(0);
+          return;
+        }
+      }
+      gameNewsList = merged;
+      renderGameNewsSlide(currentNewsIdx);
     }
 
     function getInboxSignature() {
@@ -1704,6 +1867,12 @@
         document.getElementById("menuHistoryArrow"),
         historyCount
       );
+
+      const liveSig = `${inboxCount}|${giveawayCount}|${historyCount}`;
+      if ((inboxCount > 0 || giveawayCount > 0 || historyCount > 0) && liveSig !== lastNotiToastSig) {
+        lastNotiToastSig = liveSig;
+        showToast(lang === "MM" ? "🔔 ကြေညာချက် / အသစ် ဝင်လာပါပြီ" : "🔔 New update received");
+      }
     }
 
     function renderInboxArea() {
@@ -1791,13 +1960,14 @@
 
     async function syncFromFirebase() {
       try {
-        const [remoteUsers, remoteBanned, remoteOrders, remoteAnn, remoteGiveaways, remoteInbox] = await Promise.all([
+        const [remoteUsers, remoteBanned, remoteOrders, remoteAnn, remoteGiveaways, remoteInbox, remoteNews] = await Promise.all([
           fbGet("/users"),
           fbGet("/bannedUsers"),
           fbGet("/orders"),
           fbGet("/announcements"),
           fbGet("/giveaways"),
-          fbGet("/inboxNotices")
+          fbGet("/inboxNotices"),
+          fbGet("/gameNews")
         ]);
 
         if (remoteAnn) {
@@ -1822,6 +1992,8 @@
           adminGiveaways = [];
         }
         renderGiveawayArea();
+
+        rebuildGameNewsFromRemote(remoteNews);
 
         if (remoteUsers && typeof remoteUsers === "object") {
           Object.values(remoteUsers).forEach(u => {
@@ -1868,6 +2040,18 @@
         renderGiveawayArea();
         updateNotiIndicators();
       }
+    }
+
+    function startRealtimeListeners() {
+      const paths = ["/announcements", "/inboxNotices", "/giveaways", "/orders", "/bannedUsers", "/gameNews"];
+      paths.forEach(p => {
+        try {
+          const es = new EventSource(`${FIREBASE_DB_URL}${p}.json`);
+          es.addEventListener("put", () => syncFromFirebase());
+          es.addEventListener("patch", () => syncFromFirebase());
+          activeStreams.push(es);
+        } catch (e) {}
+      });
     }
 
     function isPhoneBanned(phone) {
@@ -2120,12 +2304,6 @@
         giveaway: "လက်ဆောင်",
         inbox: "အသိပေး",
         popularGames: "ရေပန်းစား ဂိမ်းများ",
-        slide1Title: "Weekly Pass & Starlight Event",
-        slide1Sub: "လက်ရှိ Event & Skin Task များအတွက် ဈေးသက်သာ MMK Package များ ရရှိနိုင်ပါပြီ။",
-        slide2Title: "UC & Royale Pass Top-Up",
-        slide2Sub: "Global Server နှင့် Taiwan Server နှစ်မျိုးလုံး အမြန်ဝန်ဆောင်မှု။",
-        slide3Title: "SafeZone Monthly Giveaway",
-        slide3Sub: "Admin မှ တင်ပေးသော Giveaway အစီအစဉ်များကို ကြည့်ရှုနိုင်ပါသည်။",
         quickGuideTitle: "အသုံးပြုနည်း လမ်းညွှန်",
         guide1: "၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။",
         guide2: "၂။ Buy နှိပ်၍ User ID / Zone ID / Player ID / IGN ကို စစ်ဆေးပါ။",
@@ -2148,12 +2326,6 @@
         giveaway: "Giveaway",
         inbox: "Inbox",
         popularGames: "Popular Games",
-        slide1Title: "Weekly Pass & Starlight Event",
-        slide1Sub: "Affordable MMK packages available for current events and skin tasks.",
-        slide2Title: "UC & Royale Pass Top-Up",
-        slide2Sub: "Fast top-up service for Global and Taiwan servers.",
-        slide3Title: "SafeZone Monthly Giveaway",
-        slide3Sub: "Check giveaway events published by Admin.",
         quickGuideTitle: "Quick Guide",
         guide1: "1. Pick a game, select your server, and choose an MMK package.",
         guide2: "2. Tap Buy and verify User ID / Zone ID / Player ID / IGN.",
@@ -2184,6 +2356,7 @@
       });
       const menuLangVal = document.getElementById("menuLangValue");
       if (menuLangVal) menuLangVal.textContent = lang;
+      renderGameNewsSlide(currentNewsIdx);
       renderGiveawayArea();
     }
 
@@ -2238,15 +2411,6 @@
 
       updateNotiIndicators();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function onBannerScroll() {
-      const track = document.getElementById("bannerTrack");
-      const slideW = track.clientWidth || 1;
-      const idx = Math.min(2, Math.max(0, Math.round(track.scrollLeft / slideW)));
-      document.querySelectorAll("#bannerDots .dot").forEach((d, i) => {
-        d.classList.toggle("active", i === idx);
-      });
     }
 
     function calcProfit(cost) {
@@ -2754,12 +2918,15 @@
     applyThemeMode(themeMode);
     applyLanguage(lang);
     syncCustomerUI();
+    renderGameNewsSlide(0);
+    restartNewsAutoTimer();
     renderInboxArea();
     renderGiveawayArea();
     updateNotiIndicators();
     loadSheetPrices();
     syncFromFirebase();
-    setInterval(syncFromFirebase, 25000);
+    startRealtimeListeners();
+    setInterval(syncFromFirebase, 2500);
   </script>
 </body>
 </html>

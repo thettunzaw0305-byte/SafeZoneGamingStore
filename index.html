@@ -52,6 +52,31 @@
       --ticker-text: #24153d;
     }
 
+    /* DYNAMIC GAME BACKGROUND THEMES WHEN ENTERING A GAME */
+    body.game-theme-mlbb {
+      --bg: #091329;
+      --bg-grad-1: #0c1d3d;
+      --bg-grad-2: #070d1d;
+      --card: #12264f;
+      --card-2: #193366;
+      --line: rgba(56, 189, 248, 0.3);
+      --purple: #2563eb;
+      --purple-bright: #38bdf8;
+      --purple-soft: rgba(56, 189, 248, 0.16);
+    }
+
+    body.game-theme-pubg {
+      --bg: #1d1208;
+      --bg-grad-1: #2b1909;
+      --bg-grad-2: #120b05;
+      --card: #331e0c;
+      --card-2: #422710;
+      --line: rgba(251, 191, 36, 0.32);
+      --purple: #d97706;
+      --purple-bright: #fbbf24;
+      --purple-soft: rgba(251, 191, 36, 0.16);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -66,7 +91,7 @@
       min-height: 100vh;
       padding-bottom: 92px;
       overflow-x: hidden;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.25s ease, color 0.2s ease;
     }
 
     .app-shell {
@@ -113,12 +138,7 @@
       flex-shrink: 0;
     }
 
-    .greet-sub {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.1;
-    }
-
+    .greet-sub { font-size: 11px; color: var(--muted); line-height: 1.1; }
     .greet-name {
       font-size: 14px;
       font-weight: 800;
@@ -130,12 +150,7 @@
       max-width: 92px;
     }
 
-    .quick-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .quick-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .q-btn {
       background: var(--card);
@@ -158,17 +173,8 @@
       box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
     }
 
-    .q-btn span.ico {
-      font-size: 15px;
-      line-height: 1;
-    }
-
-    .q-btn span.lbl {
-      font-size: 9.5px;
-      color: var(--muted);
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .q-btn span.ico { font-size: 15px; line-height: 1; }
+    .q-btn span.lbl { font-size: 9.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
 
     .noti-badge {
       position: absolute;
@@ -204,8 +210,8 @@
     .sub-topbar {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
+      gap: 10px;
+      padding: 12px 16px;
       background: var(--topbar-bg);
       border-bottom: 1px solid var(--line);
       position: sticky;
@@ -222,11 +228,23 @@
       padding: 4px 8px 4px 0;
     }
 
-    .sub-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
+    .game-logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
     }
+
+    .game-logo-mlbb { background: linear-gradient(135deg, #2563eb, #0284c7); }
+    .game-logo-pubg { background: linear-gradient(135deg, #d97706, #b45309); }
+
+    .sub-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
 
     .no-copy-zone {
       user-select: none;
@@ -236,9 +254,7 @@
       -webkit-touch-callout: none;
     }
 
-    .ticker-wrap {
-      padding: 4px 16px 8px;
-    }
+    .ticker-wrap { padding: 4px 16px 8px; }
 
     .ticker-box {
       background: var(--card-2);
@@ -253,12 +269,7 @@
       color: var(--ticker-text);
     }
 
-    .ticker-viewport {
-      flex: 1;
-      overflow: hidden;
-      position: relative;
-      white-space: nowrap;
-    }
+    .ticker-viewport { flex: 1; overflow: hidden; position: relative; white-space: nowrap; }
 
     .ticker-marquee {
       display: inline-block;
@@ -273,26 +284,29 @@
       100% { transform: translateX(-100%); }
     }
 
-    .update-news-wrap {
-      padding: 0 16px 12px;
-    }
+    /* SWIPEABLE + AUTO GAME UPDATE SLIDER */
+    .update-news-wrap { padding: 0 16px 12px; }
 
     .update-news-card {
       background: var(--card);
       border: 1.5px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
+      touch-action: pan-y;
     }
 
     .update-news-visual {
-      height: 114px;
-      padding: 14px;
+      min-height: 132px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 8px;
       color: #fff;
       position: relative;
-      transition: background 0.45s ease;
+      background-size: cover;
+      background-position: center;
+      transition: background 0.35s ease;
     }
 
     .news-vis-1 { background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 60%, #1e1b4b 100%); }
@@ -307,7 +321,7 @@
     }
 
     .news-chip {
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #facc15;
       font-size: 10.5px;
@@ -316,38 +330,49 @@
       border-radius: 999px;
     }
 
-    .news-live-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.9);
-      letter-spacing: 0.4px;
+    .slide-nav-btns { display: flex; align-items: center; gap: 5px; }
+
+    .slide-arrow-btn {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .news-art-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .news-art-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+
+    .news-img-thumb {
+      width: 72px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.45);
     }
 
     .news-art-icon {
-      font-size: 32px;
-      line-height: 1;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
       flex-shrink: 0;
     }
 
-    .news-heading {
-      font-size: 15px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.25;
-    }
-
-    .news-sub {
-      font-size: 11.5px;
-      color: #e9d5ff;
-      margin-top: 2px;
-      line-height: 1.35;
-    }
+    .news-heading { font-size: 14.5px; font-weight: 900; color: #fff; line-height: 1.25; }
+    .news-sub { font-size: 11.5px; color: #f1f5f9; margin-top: 2px; line-height: 1.35; }
 
     .infinite-stream-track {
       height: 4px;
@@ -397,10 +422,7 @@
       background: var(--purple-bright);
     }
 
-    .sync-status {
-      font-size: 11px;
-      color: var(--teal);
-    }
+    .sync-status { font-size: 11px; color: var(--teal); }
 
     .games-grid {
       padding: 0 16px 18px;
@@ -418,12 +440,20 @@
     }
 
     .game-art {
-      height: 108px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 40px;
       position: relative;
+      overflow: hidden;
+    }
+
+    .game-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .art-mlbb { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 60%, #1e1b4b 100%); }
@@ -433,7 +463,7 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.82);
       color: #fff;
       font-size: 11px;
       font-weight: 800;
@@ -589,11 +619,7 @@
       word-break: break-word;
     }
 
-    .pkg-mmk {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--gold);
-    }
+    .pkg-mmk { font-size: 12px; font-weight: 900; color: var(--gold); }
 
     .package-bar {
       position: fixed;
@@ -679,12 +705,7 @@
       margin: 0 auto 12px;
     }
 
-    .sheet-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
+    .sheet-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 12px; }
 
     .summary-box {
       background: var(--card-2);
@@ -754,11 +775,7 @@
       text-decoration: underline;
     }
 
-    .id-row {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 10px;
-    }
+    .id-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
 
     .app-input {
       width: 100%;
@@ -809,12 +826,7 @@
       margin-bottom: 8px;
     }
 
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .auth-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
 
     .auth-tab {
       padding: 9px;
@@ -847,12 +859,7 @@
 
     .checkout-wrap { padding: 14px 16px 110px; }
 
-    .pay-methods-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 10px 0 14px;
-    }
+    .pay-methods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0 14px; }
 
     .pay-tile {
       background: var(--card);
@@ -997,20 +1004,30 @@
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 14px;
+      cursor: pointer;
     }
 
     .giveaway-banner {
-      padding: 18px;
+      padding: 16px;
       background: linear-gradient(135deg, #6d28d9, #1e1b4b);
       position: relative;
       color: #fff;
+    }
+
+    .giveaway-img {
+      width: 100%;
+      max-height: 165px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: block;
     }
 
     .ended-chip {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       color: #e2e8f0;
       font-size: 11px;
       font-weight: 700;
@@ -1018,11 +1035,7 @@
       border-radius: 999px;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--muted);
-    }
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
 
     .menu-row {
       padding: 11px 4px;
@@ -1033,9 +1046,7 @@
       cursor: pointer;
     }
 
-    .menu-row + .menu-row {
-      border-top: 1px solid var(--line);
-    }
+    .menu-row + .menu-row { border-top: 1px solid var(--line); }
 
     .menu-left {
       display: flex;
@@ -1062,13 +1073,12 @@
     .logo-lang { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
     .logo-theme { background: rgba(250, 204, 21, 0.18); color: #facc15; }
     .logo-tg { background: rgba(14, 165, 233, 0.18); color: #38bdf8; }
+    .logo-fb { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+    .logo-tt { background: rgba(45, 212, 191, 0.18); color: #2dd4bf; }
+    .logo-share { background: rgba(34, 197, 238, 0.18); color: #22d3ee; }
     .logo-logout { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
 
-    .menu-arrow {
-      color: var(--muted);
-      font-size: 16px;
-      font-weight: 700;
-    }
+    .menu-arrow { color: var(--muted); font-size: 16px; font-weight: 700; }
 
     .theme-pill {
       padding: 4px 10px;
@@ -1150,15 +1160,24 @@
         </div>
       </div>
 
-      <!-- AUTO-SLIDING GAME UPDATE NEWS BELOW TICKER -->
+      <!-- SWIPEABLE + AUTO GAME UPDATE SLIDER (NO "AUTO" TEXT) -->
       <section class="update-news-wrap no-copy-zone" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;">
-        <div class="update-news-card">
-          <div class="update-news-visual news-vis-1" id="updateNewsVisual" onclick="onUpdateNewsTap()" onpointerdown="pauseNewsForRead(true)" onpointerup="pauseNewsForRead(false)" onpointercancel="pauseNewsForRead(false)">
+        <div class="update-news-card" id="updateNewsCard"
+          ontouchstart="onNewsTouchStart(event)"
+          ontouchend="onNewsTouchEnd(event)"
+          onpointerdown="pauseNewsForRead(true)"
+          onpointerup="pauseNewsForRead(false)"
+          onpointercancel="pauseNewsForRead(false)">
+          <div class="update-news-visual news-vis-1" id="updateNewsVisual">
             <div class="news-top-row">
               <span class="news-chip" id="newsBadge">GAME UPDATE NEWS</span>
-              <span class="news-live-tag">AUTO · ∞</span>
+              <div class="slide-nav-btns">
+                <button type="button" class="slide-arrow-btn" onclick="prevNewsSlide(event)" aria-label="Previous">‹</button>
+                <button type="button" class="slide-arrow-btn" onclick="nextNewsSlide(event)" aria-label="Next">›</button>
+              </div>
             </div>
-            <div class="news-art-row">
+            <div class="news-art-row" onclick="onUpdateNewsTap()">
+              <img id="newsImgThumb" class="news-img-thumb hidden" alt="Update Image" />
               <div class="news-art-icon" id="newsIcon">💎</div>
               <div>
                 <div class="news-heading" id="newsTitle">MLBB Weekly Pass & Skin Patch</div>
@@ -1179,11 +1198,11 @@
 
       <section class="games-grid">
         <div class="game-card" onclick="openGamePage('MLBB')">
-          <div class="game-art art-mlbb">💎<span class="game-count-chip" id="mlbbPkgCount">0</span></div>
+          <div class="game-art art-mlbb" id="mlbbHomeArt">💎<span class="game-count-chip" id="mlbbPkgCount">0</span></div>
           <div class="game-foot">Mobile Legends</div>
         </div>
         <div class="game-card" onclick="openGamePage('PUBG')">
-          <div class="game-art art-pubg">🔫<span class="game-count-chip" id="pubgPkgCount">0</span></div>
+          <div class="game-art art-pubg" id="pubgHomeArt">🔫<span class="game-count-chip" id="pubgPkgCount">0</span></div>
           <div class="game-foot">PUBG Mobile</div>
         </div>
       </section>
@@ -1200,6 +1219,7 @@
     <div id="view-mlbb-servers" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
+        <span class="game-logo-badge game-logo-mlbb">ML</span>
         <div class="sub-title">Mobile Legends</div>
       </div>
 
@@ -1217,6 +1237,7 @@
     <div id="view-packages" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="backFromPackages()">←</button>
+        <span class="game-logo-badge game-logo-mlbb" id="pkgGameLogoBadge">ML</span>
         <div class="sub-title" id="pkgScreenTitle">Select Package(s)</div>
       </div>
 
@@ -1311,7 +1332,7 @@
           <img id="ssPreviewImg" class="ss-preview" alt="Receipt Preview" />
         </div>
 
-        <button type="button" class="confirm-btn" onclick="openTelegramOrderStep()">Confirm Order</button>
+        <button type="button" class="confirm-btn" onclick="submitOrderDirectToAdmin()">Confirm Order</button>
       </div>
     </div>
 
@@ -1324,7 +1345,7 @@
       <div class="list-page" id="orderHistoryContainer" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;"></div>
     </div>
 
-    <!-- ==================== VIEW 6: GIVEAWAY (ADMIN-PUBLISHED ONLY) ==================== -->
+    <!-- ==================== VIEW 6: GIVEAWAY ==================== -->
     <div id="view-giveaway" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
@@ -1333,7 +1354,7 @@
       <div class="list-page no-copy-zone" id="giveawayContainer" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;"></div>
     </div>
 
-    <!-- ==================== VIEW 7: NOTIFICATIONS (COPY-PROTECTED) ==================== -->
+    <!-- ==================== VIEW 7: NOTIFICATIONS ==================== -->
     <div id="view-notifications" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
@@ -1395,7 +1416,7 @@
               <span class="menu-logo-badge logo-history">🧾</span>
               <span data-i18n="menuHistory">My Order History</span>
             </div>
-            <span class="menu-noti-pill hidden" id="menuHistoryNoti">0 New</span>
+            <span class="menu-noti-pill hidden" id="menuHistoryNoti">0</span>
             <span class="menu-arrow" id="menuHistoryArrow">›</span>
           </div>
 
@@ -1404,7 +1425,7 @@
               <span class="menu-logo-badge logo-giveaway">🎁</span>
               <span data-i18n="menuGiveaway">Giveaway Area</span>
             </div>
-            <span class="menu-noti-pill hidden" id="menuGiveawayNoti">0 New</span>
+            <span class="menu-noti-pill hidden" id="menuGiveawayNoti">0</span>
             <span class="menu-arrow" id="menuGiveawayArrow">›</span>
           </div>
 
@@ -1413,7 +1434,7 @@
               <span class="menu-logo-badge logo-theme">🔔</span>
               <span data-i18n="inboxTitle">Notifications</span>
             </div>
-            <span class="menu-noti-pill hidden" id="menuInboxNoti">0 New</span>
+            <span class="menu-noti-pill hidden" id="menuInboxNoti">0</span>
             <span class="menu-arrow" id="menuInboxArrow">›</span>
           </div>
 
@@ -1435,8 +1456,40 @@
 
           <div class="menu-row" onclick="openSupportModal()">
             <div class="menu-left">
+              <span class="menu-logo-badge logo-tg">👤</span>
+              <span data-i18n="adminContact">Admin Contact (@safezonegamingofficial)</span>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+          <div class="menu-row" onclick="shareApplication()">
+            <div class="menu-left">
+              <span class="menu-logo-badge logo-share">📤</span>
+              <span data-i18n="shareApp">Application Share</span>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+          <div class="menu-row" onclick="openSocialLink('tg')">
+            <div class="menu-left">
               <span class="menu-logo-badge logo-tg">✈️</span>
-              <span>Telegram (@safezonegamingofficial)</span>
+              <span>Telegram Channel</span>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+          <div class="menu-row" onclick="openSocialLink('fb')">
+            <div class="menu-left">
+              <span class="menu-logo-badge logo-fb">📘</span>
+              <span>Facebook Page</span>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+          <div class="menu-row" onclick="openSocialLink('tt')">
+            <div class="menu-left">
+              <span class="menu-logo-badge logo-tt">🎵</span>
+              <span>TikTok</span>
             </div>
             <span class="menu-arrow">›</span>
           </div>
@@ -1453,16 +1506,21 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: TELEGRAM SEND & SAVE TO HISTORY ==================== -->
-  <div id="tgSendModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'tgSendModal')">
+  <!-- ==================== MODAL: GIVEAWAY RULES ==================== -->
+  <div id="giveawayRulesModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'giveawayRulesModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="sheet-title">✈️ Telegram သို့ Order ပို့ရန်</div>
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px; line-height:1.6;">
-        အောက်ပါ ခလုတ်ကို နှိပ်ပြီး Telegram ထဲတွင် Order ပို့လိုက်ပါ။ Telegram သို့ မပို့ရသေးပါက History ထဲ မထည့်ပါ။
-      </p>
-      <button type="button" class="secondary-btn" onclick="openTelegramAppOnly()">1. Telegram ဖွင့်၍ Order ပို့မည်</button>
-      <button type="button" class="confirm-btn" onclick="confirmSentToTelegramAndSaveHistory()">2. Telegram ပို့ပြီးပါပြီ (History ထဲ ထည့်မည်)</button>
+      <div class="sheet-title" id="gwModalTitle">Giveaway Rules</div>
+      <img id="gwModalImg" class="giveaway-img hidden" alt="Giveaway Banner" />
+      <div class="detail-box" style="margin-bottom: 12px;">
+        <div class="info-box-title">Schedule & Status</div>
+        <div id="gwModalSchedule" style="font-size:12.5px; color:var(--teal); font-weight:700;"></div>
+      </div>
+      <div class="detail-box" style="margin-bottom: 14px;">
+        <div class="info-box-title">Giveaway Rules</div>
+        <div id="gwModalRules" style="font-size:13px; color:var(--text); line-height:1.7; white-space:pre-line;"></div>
+      </div>
+      <button type="button" class="confirm-btn" onclick="closeModal('giveawayRulesModal')">Close</button>
     </div>
   </div>
 
@@ -1562,17 +1620,27 @@
   <div id="supportModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'supportModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="sheet-title">မသိတာ မေးမြန်းရန်</div>
+      <div class="sheet-title">Admin Contact</div>
       <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-        ဈေးနှုန်း၊ Server သို့မဟုတ် Order နှင့်ပတ်သက်ပြီး မေးလိုသော စာသားကို ရိုက်ပြီး Telegram Admin သို့ တိုက်ရိုက်ပို့နိုင်ပါသည်။
+        ဈေးနှုန်း၊ Server သို့မဟုတ် Order နှင့်ပတ်သက်ပြီး Admin ထံ ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။
       </p>
       <textarea id="supportMsgInput" rows="3" class="app-input" placeholder="ဥပမာ - Weekly Pass ဘယ်နှစ်ကြိမ် Stack ဝယ်လို့ရလဲဗျ..."></textarea>
-      <button type="button" class="confirm-btn" onclick="sendSupportToTg()">✈️ Telegram ပို့ရန်</button>
+      <button type="button" class="confirm-btn" onclick="sendSupportToTg()">✈️ Telegram Admin သို့ ပို့ရန်</button>
     </div>
   </div>
 
   <script>
+    // Put real game image URLs/paths here if you have local/hosted MLBB & PUBG cover images:
+    const MLBB_ART_IMG = "";
+    const PUBG_ART_IMG = "";
+
     const TG_USERNAME = "safezonegamingofficial";
+    const SOCIAL_LINKS = {
+      tg: "https://t.me/safezonegamingofficial",
+      fb: "https://www.facebook.com/safezonegamingstore",
+      tt: "https://www.tiktok.com/@safezonegamingstore"
+    };
+
     const FIREBASE_DB_URL = "https://safezone-store-default-rtdb.asia-southeast1.firebasedatabase.app";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
 
@@ -1593,16 +1661,18 @@
 
     const DEFAULT_GAME_NEWS = [
       {
-        badge: "MLBB UPDATE NEWS",
+        badge: "MLBB UPDATE",
         icon: "💎",
+        imageUrl: MLBB_ART_IMG,
         visClass: "news-vis-1",
         targetGame: "MLBB",
         mm: { title: "MLBB Weekly Pass & Skin Patch", desc: "လက်ရှိ Event & Patch Update များအတွက် MMK Package များ အသင့်ရှိပါသည်။" },
         en: { title: "MLBB Weekly Pass & Skin Patch", desc: "MMK packages ready for active events and patch updates." }
       },
       {
-        badge: "PUBG MOBILE NEWS",
+        badge: "PUBG MOBILE",
         icon: "🔫",
+        imageUrl: PUBG_ART_IMG,
         visClass: "news-vis-2",
         targetGame: "PUBG",
         mm: { title: "PUBG UC & Royale Pass Update", desc: "Global Server နှင့် Taiwan Server Top-Up များ အမြန်ဝန်ဆောင်မှု ပေးနေပါသည်။" },
@@ -1611,6 +1681,7 @@
       {
         badge: "STORE NOTICE",
         icon: "⚡",
+        imageUrl: "",
         visClass: "news-vis-3",
         targetGame: "",
         mm: { title: "KBZPay & WavePay Instant Check", desc: "ငွေလွှဲပြီး Screenshot တင်၍ Order ID ဖြင့် အမြန်စစ်ဆေးနိုင်ပါသည်။" },
@@ -1628,13 +1699,12 @@
     let screenshotDataUrl = "";
     let lang = localStorage.getItem("sz_lang_v1") || "MM";
     let themeMode = localStorage.getItem("sz_theme_v1") || "dark";
-    let draftOrderForTg = null;
-    let openedTelegramAt = 0;
 
     let gameNewsList = [...DEFAULT_GAME_NEWS];
     let currentNewsIdx = 0;
     let newsAutoTimer = null;
     let newsReadingPause = false;
+    let newsTouchStartX = 0;
 
     let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
     let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
@@ -1654,14 +1724,32 @@
     let sseSource = null;
     let sseReconnectTimer = null;
 
+    function applyGameImagesToHome() {
+      const mlbbArt = document.getElementById("mlbbHomeArt");
+      const pubgArt = document.getElementById("pubgHomeArt");
+      if (mlbbArt && MLBB_ART_IMG) {
+        mlbbArt.innerHTML = `<img src="${MLBB_ART_IMG}" alt="Mobile Legends" /><span class="game-count-chip" id="mlbbPkgCount">0</span>`;
+      }
+      if (pubgArt && PUBG_ART_IMG) {
+        pubgArt.innerHTML = `<img src="${PUBG_ART_IMG}" alt="PUBG Mobile" /><span class="game-count-chip" id="pubgPkgCount">0</span>`;
+      }
+    }
+
+    function applyGameTheme(gameOrNone) {
+      document.body.classList.remove("game-theme-mlbb", "game-theme-pubg");
+      if (gameOrNone === "MLBB") {
+        document.body.classList.add("game-theme-mlbb");
+      } else if (gameOrNone === "PUBG") {
+        document.body.classList.add("game-theme-pubg");
+      }
+    }
+
     function phoneKey(phone) {
       return (phone || "").replace(/[^\d]/g, "");
     }
 
     async function fbGet(path) {
-      const res = await fetch(`${FIREBASE_DB_URL}${path}.json?nocache=${Date.now()}`, {
-        cache: "no-store"
-      });
+      const res = await fetch(`${FIREBASE_DB_URL}${path}.json?nocache=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error("Firebase GET failed");
       return res.json();
     }
@@ -1683,6 +1771,7 @@
       const visEl = document.getElementById("updateNewsVisual");
       const badgeEl = document.getElementById("newsBadge");
       const iconEl = document.getElementById("newsIcon");
+      const imgEl = document.getElementById("newsImgThumb");
       const titleEl = document.getElementById("newsTitle");
       const descEl = document.getElementById("newsDesc");
 
@@ -1690,12 +1779,52 @@
         visEl.classList.remove("news-vis-1", "news-vis-2", "news-vis-3");
         visEl.classList.add(item.visClass || "news-vis-1");
       }
-      if (badgeEl) badgeEl.textContent = item.badge || "GAME UPDATE NEWS";
-      if (iconEl) iconEl.textContent = item.icon || "🎮";
+      if (badgeEl) badgeEl.textContent = item.badge || "GAME UPDATE";
+
+      if (item.imageUrl) {
+        if (imgEl) {
+          imgEl.src = item.imageUrl;
+          imgEl.classList.remove("hidden");
+        }
+        if (iconEl) iconEl.classList.add("hidden");
+      } else {
+        if (imgEl) imgEl.classList.add("hidden");
+        if (iconEl) {
+          iconEl.classList.remove("hidden");
+          iconEl.textContent = item.icon || "🎮";
+        }
+      }
 
       const txt = lang === "EN" ? (item.en || item.mm) : (item.mm || item.en);
       if (titleEl) titleEl.textContent = (txt && txt.title) || "";
       if (descEl) descEl.textContent = (txt && txt.desc) || "";
+    }
+
+    function nextNewsSlide(e) {
+      if (e) e.stopPropagation();
+      renderGameNewsSlide(currentNewsIdx + 1);
+    }
+
+    function prevNewsSlide(e) {
+      if (e) e.stopPropagation();
+      renderGameNewsSlide(currentNewsIdx - 1);
+    }
+
+    function onNewsTouchStart(e) {
+      if (e.touches && e.touches.length) {
+        newsTouchStartX = e.touches[0].clientX;
+        newsReadingPause = true;
+      }
+    }
+
+    function onNewsTouchEnd(e) {
+      newsReadingPause = false;
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - newsTouchStartX;
+      if (Math.abs(dx) > 36) {
+        if (dx < 0) renderGameNewsSlide(currentNewsIdx + 1);
+        else renderGameNewsSlide(currentNewsIdx - 1);
+      }
     }
 
     function pauseNewsForRead(isPaused) {
@@ -1723,14 +1852,15 @@
       const merged = [...DEFAULT_GAME_NEWS];
       if (remoteNews && typeof remoteNews === "object") {
         const extra = Object.values(remoteNews)
-          .filter(x => x && (x.title || x.desc))
+          .filter(x => x && (x.title || x.desc || x.imageUrl))
           .map((x, i) => ({
             badge: x.badge || "GAME UPDATE",
-            icon: x.icon || "🆕",
+            icon: x.icon || "🖼️",
+            imageUrl: x.imageUrl || "",
             visClass: `news-vis-${(i % 3) + 1}`,
             targetGame: x.targetGame || "",
-            mm: { title: x.title || "", desc: x.desc || "" },
-            en: { title: x.titleEn || x.title || "", desc: x.descEn || x.desc || "" }
+            mm: { title: x.title || "Game Update", desc: x.desc || "" },
+            en: { title: x.titleEn || x.title || "Game Update", desc: x.descEn || x.desc || "" }
           }));
         if (extra.length > 0) {
           gameNewsList = [...extra, ...merged];
@@ -1740,6 +1870,27 @@
       }
       gameNewsList = merged;
       renderGameNewsSlide(currentNewsIdx);
+    }
+
+    function isGiveawayScheduleStarted(g) {
+      if (!g || !g.startDate) return true;
+      const startTs = new Date(g.startDate).getTime();
+      if (isNaN(startTs)) return true;
+      return Date.now() >= startTs;
+    }
+
+    function isGiveawayEnded(g) {
+      if (!g) return false;
+      if ((g.status || "").toLowerCase() === "ended") return true;
+      if (g.endDate) {
+        const endTs = new Date(g.endDate).getTime();
+        if (!isNaN(endTs) && Date.now() > endTs) return true;
+      }
+      return false;
+    }
+
+    function getActiveScheduledGiveaways() {
+      return (adminGiveaways || []).filter(g => g && g.published !== false && isGiveawayScheduleStarted(g));
     }
 
     function getInboxSignature() {
@@ -1753,8 +1904,8 @@
     }
 
     function getGiveawaySignature() {
-      return adminGiveaways
-        .map(g => `${g.id || g.title || ""}|${g.updatedAt || g.createdAt || ""}|${g.status || ""}|${g.title || ""}|${g.subtitle || ""}`)
+      return getActiveScheduledGiveaways()
+        .map(g => `${g.id || g.title || ""}|${g.updatedAt || g.createdAt || ""}|${isGiveawayEnded(g) ? "ended" : "active"}`)
         .join(";");
     }
 
@@ -1766,16 +1917,17 @@
     }
 
     function setBadgeUI(badgeEl, btnEl, menuPillEl, menuArrowEl, count) {
-      const hasNew = count > 0;
+      const exactCount = Math.max(0, Number(count || 0));
+      const hasNew = exactCount > 0;
       if (badgeEl) {
-        badgeEl.textContent = count > 9 ? "9+" : String(count);
+        badgeEl.textContent = String(exactCount);
         badgeEl.classList.toggle("hidden", !hasNew);
       }
       if (btnEl) {
         btnEl.classList.toggle("has-noti", hasNew);
       }
       if (menuPillEl) {
-        menuPillEl.textContent = `${count} New`;
+        menuPillEl.textContent = String(exactCount);
         menuPillEl.classList.toggle("hidden", !hasNew);
       }
       if (menuArrowEl) {
@@ -1790,9 +1942,10 @@
         ? Math.max(1, adminInboxList.length)
         : 0;
 
+      const scheduledGw = getActiveScheduledGiveaways();
       const gwSig = getGiveawaySignature();
-      const giveawayCount = (adminGiveaways.length > 0 && gwSig !== seenGiveawaySig)
-        ? adminGiveaways.length
+      const giveawayCount = (scheduledGw.length > 0 && gwSig !== seenGiveawaySig)
+        ? scheduledGw.length
         : 0;
 
       const myOrders = getMyOrders();
@@ -1887,7 +2040,10 @@
     function renderGiveawayArea() {
       const box = document.getElementById("giveawayContainer");
       if (!box) return;
-      if (!Array.isArray(adminGiveaways) || adminGiveaways.length === 0) {
+      const visibleList = getActiveScheduledGiveaways();
+      window.__visibleGiveaways = visibleList;
+
+      if (!visibleList.length) {
         box.innerHTML = `
           <div class="empty-state">
             <div style="font-size:38px; margin-bottom:10px;">🎁</div>
@@ -1895,25 +2051,54 @@
               ${lang === "MM" ? "Giveaway အစီအစဉ် မရှိသေးပါ" : "No Active Giveaway Yet"}
             </div>
             <div style="font-size:12.5px;">
-              ${lang === "MM" ? "Admin ဘက်မှ တင်ပေးသည့်အခါ ဤနေရာတွင် ပေါ်လာပါမည်။" : "Updates will appear here once published by Admin."}
+              ${lang === "MM" ? "သတ်မှတ်ရက် ရောက်သည့်အခါ ဤနေရာတွင် ပေါ်လာပါမည်။" : "Updates will appear here once scheduled."}
             </div>
           </div>
         `;
         return;
       }
 
-      box.innerHTML = adminGiveaways.map(g => `
-        <div class="giveaway-card">
-          <div class="giveaway-banner">
-            <span class="ended-chip">${g.status || "Active"}</span>
-            <div style="font-size: 18px; font-weight: 900; color: #facc15;">${g.title || "Giveaway"}</div>
-            <div style="font-size: 12.5px; color: #f3e8ff; margin-top: 4px;">${g.subtitle || ""}</div>
+      box.innerHTML = visibleList.map((g, idx) => {
+        const ended = isGiveawayEnded(g);
+        const chipText = ended ? (lang === "MM" ? "End Giveaway" : "End Giveaway") : (g.status || "Active");
+        const imgHtml = g.imageUrl ? `<img src="${g.imageUrl}" class="giveaway-img" alt="Giveaway" />` : "";
+        return `
+          <div class="giveaway-card" onclick="openGiveawayRulesModal(${idx})">
+            <div class="giveaway-banner">
+              <span class="ended-chip">${chipText}</span>
+              ${imgHtml}
+              <div style="font-size: 17px; font-weight: 900; color: #facc15;">${g.title || "Giveaway"}</div>
+              <div style="font-size: 12.5px; color: #f3e8ff; margin-top: 4px;">${g.subtitle || ""}</div>
+            </div>
+            <div style="padding: 12px 14px; font-size: 12px; color: var(--muted); display:flex; justify-content:space-between; align-items:center;">
+              <span>${g.detail || (lang === "MM" ? "စည်းမျဉ်းကြည့်ရန် ပုံကိုနှိပ်ပါ" : "Tap card to view rules")}</span>
+              <span style="color:var(--purple-bright); font-weight:800;">${lang === "MM" ? "Rules ›" : "Rules ›"}</span>
+            </div>
           </div>
-          <div style="padding: 12px 14px; font-size: 12.5px; color: var(--muted);">
-            <div>${g.detail || ""}</div>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+    }
+
+    function openGiveawayRulesModal(idx) {
+      const g = (window.__visibleGiveaways || [])[idx];
+      if (!g) return;
+      document.getElementById("gwModalTitle").textContent = g.title || "Giveaway Rules";
+      const imgEl = document.getElementById("gwModalImg");
+      if (g.imageUrl) {
+        imgEl.src = g.imageUrl;
+        imgEl.classList.remove("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+      }
+      const ended = isGiveawayEnded(g);
+      const schedTxt = [
+        g.startDate ? `Start: ${new Date(g.startDate).toLocaleString()}` : "",
+        g.endDate ? `End: ${new Date(g.endDate).toLocaleString()}` : "",
+        `Status: ${ended ? "End Giveaway" : (g.status || "Active")}`
+      ].filter(Boolean).join(" · ");
+      document.getElementById("gwModalSchedule").textContent = schedTxt;
+      document.getElementById("gwModalRules").textContent = g.rules || g.detail || (lang === "MM" ? "စည်းမျဉ်း မသတ်မှတ်ရသေးပါ။" : "No rules specified.");
+      document.getElementById("giveawayRulesModal").classList.add("open");
     }
 
     async function syncFromFirebase() {
@@ -2009,9 +2194,7 @@
       }
       try {
         const es = new EventSource(`${FIREBASE_DB_URL}/.json`);
-        const triggerSync = () => {
-          syncFromFirebase();
-        };
+        const triggerSync = () => syncFromFirebase();
         es.addEventListener("put", triggerSync);
         es.addEventListener("patch", triggerSync);
         es.onerror = () => {
@@ -2310,6 +2493,8 @@
         menuGiveaway: "Giveaway ကဏ္ဍ",
         menuLang: "ဘာသာစကား (MM / EN)",
         menuTheme: "Dark / Light Mode",
+        adminContact: "Admin Contact (@safezonegamingofficial)",
+        shareApp: "Application Share",
         menuLogout: "အကောင့်ထွက်ရန်"
       },
       EN: {
@@ -2332,6 +2517,8 @@
         menuGiveaway: "Giveaway Area",
         menuLang: "Language (MM / EN)",
         menuTheme: "Dark / Light Mode",
+        adminContact: "Admin Contact (@safezonegamingofficial)",
+        shareApp: "Application Share",
         menuLogout: "Sign Out"
       }
     };
@@ -2376,6 +2563,7 @@
     }
 
     function goHome() {
+      applyGameTheme(null);
       hideAllViews();
       document.getElementById("view-home").classList.remove("hidden");
       updateNotiIndicators();
@@ -2383,6 +2571,7 @@
     }
 
     async function openSubView(name) {
+      applyGameTheme(null);
       hideAllViews();
       document.getElementById("view-" + name).classList.remove("hidden");
       await syncFromFirebase();
@@ -2448,6 +2637,7 @@
       const cIdx = h.indexOf("cost");
       const prIdx = h.indexOf("profit");
 
+      const seenKeys = new Set();
       const out = [];
       for (let i = 1; i < lines.length; i++) {
         if (!lines[i].trim()) continue;
@@ -2460,6 +2650,11 @@
         if (!pkg || cost <= 0) continue;
         const profit = !isNaN(rawPr) ? rawPr : calcProfit(cost);
         const mmk = roundTo50(cost + profit);
+
+        const dedupKey = `${game}::${server.toLowerCase()}::${pkg.trim().toLowerCase()}::${mmk}`;
+        if (seenKeys.has(dedupKey)) continue;
+        seenKeys.add(dedupKey);
+
         out.push({ game, server, package: pkg, mmk });
       }
       return out;
@@ -2468,7 +2663,7 @@
     async function loadSheetPrices() {
       const syncEl = document.getElementById("sheetSyncLabel");
       try {
-        const res = await fetch(SHEET_CSV_URL);
+        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
         const csv = await res.text();
         allItems = parseCSV(csv);
         syncEl.textContent = allItems.length ? "Live MMK Ready ✓" : "No Sheet Rows";
@@ -2477,8 +2672,10 @@
       }
       const mlbbCount = allItems.filter(i => i.game === "MLBB").length;
       const pubgCount = allItems.filter(i => i.game === "PUBG").length;
-      document.getElementById("mlbbPkgCount").textContent = mlbbCount || "ML";
-      document.getElementById("pubgPkgCount").textContent = pubgCount || "UC";
+      const mChip = document.getElementById("mlbbPkgCount");
+      const pChip = document.getElementById("pubgPkgCount");
+      if (mChip) mChip.textContent = mlbbCount || "ML";
+      if (pChip) pChip.textContent = pubgCount || "UC";
     }
 
     function openGamePage(game) {
@@ -2486,6 +2683,7 @@
       selectedPkg = null;
       orderQty = 1;
       updateBuyButtonState();
+      applyGameTheme(game);
 
       if (game === "MLBB") {
         hideAllViews();
@@ -2515,6 +2713,7 @@
 
     function backFromPackages() {
       if (currentGame === "MLBB") {
+        applyGameTheme("MLBB");
         hideAllViews();
         document.getElementById("view-mlbb-servers").classList.remove("hidden");
         renderMlbbServers();
@@ -2529,11 +2728,18 @@
       currentCatFilter = "ALL";
       selectedPkg = null;
       updateBuyButtonState();
+      applyGameTheme(game);
 
       hideAllViews();
       document.getElementById("view-packages").classList.remove("hidden");
       document.getElementById("pkgScreenTitle").textContent = title;
       document.getElementById("pkgBannerSub").textContent = `${game} (${server}) · MMK`;
+
+      const badge = document.getElementById("pkgGameLogoBadge");
+      if (badge) {
+        badge.className = "game-logo-badge " + (game === "MLBB" ? "game-logo-mlbb" : "game-logo-pubg");
+        badge.textContent = game === "MLBB" ? "ML" : "PUBG";
+      }
 
       renderCategoryPills();
       renderMmkPackages();
@@ -2580,7 +2786,14 @@
         if (srvItems.length > 0) items = srvItems;
       }
 
-      const filtered = items.filter(i => matchCat(i.package, currentCatFilter));
+      const uniqueMap = new Map();
+      items.forEach(it => {
+        const k = `${it.package.trim().toLowerCase()}::${it.mmk}`;
+        if (!uniqueMap.has(k)) uniqueMap.set(k, it);
+      });
+      const deduped = Array.from(uniqueMap.values());
+
+      const filtered = deduped.filter(i => matchCat(i.package, currentCatFilter));
 
       if (!filtered.length) {
         grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted); font-size:13px;">Package မရှိသေးပါ။</div>`;
@@ -2750,7 +2963,7 @@
       reader.readAsDataURL(file);
     }
 
-    async function openTelegramOrderStep() {
+    async function submitOrderDirectToAdmin() {
       if (!screenshotDataUrl) {
         showToast("ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
         return;
@@ -2788,58 +3001,23 @@
         time: new Date().toLocaleString()
       };
 
-      const tgText = [
-        "SafeZone Gaming Store Order",
-        `Order ID: ${orderObj.id}`,
-        `Buyer: ${orderObj.buyer}`,
-        `Game: ${orderObj.game} (${orderObj.server})`,
-        `Account: ${orderObj.acct}`,
-        `IGN: ${orderObj.ign}`,
-        `Package: x${orderObj.qty} ${orderObj.pkg}`,
-        `Total: ${formatMmk(orderObj.total)}`,
-        `Payment: ${orderObj.pay} (09779877940)`
-      ].join("\n");
-
-      draftOrderForTg = {
-        orderObj,
-        tgUrl: `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(tgText)}`
-      };
-      openedTelegramAt = 0;
-      document.getElementById("tgSendModal").classList.add("open");
-    }
-
-    function openTelegramAppOnly() {
-      if (!draftOrderForTg) return;
-      openedTelegramAt = Date.now();
-      window.open(draftOrderForTg.tgUrl, "_blank");
-    }
-
-    async function confirmSentToTelegramAndSaveHistory() {
-      if (!draftOrderForTg) {
-        showToast("Order အချက်အလက် မရှိပါ");
-        return;
-      }
-      if (!openedTelegramAt) {
-        showToast("ပထမ '1. Telegram ဖွင့်၍ Order ပို့မည်' ကို နှိပ်ပြီး Telegram ပို့ပါ");
-        return;
-      }
-
-      const ord = draftOrderForTg.orderObj;
-      draftOrderForTg = null;
-      openedTelegramAt = 0;
-      closeModal("tgSendModal");
-
-      if (ord.ownerPhone) {
-        const list = getMyOrders(ord.ownerPhone);
-        list.unshift(ord);
-        saveMyOrders(list, ord.ownerPhone);
+      if (orderObj.ownerPhone) {
+        const list = getMyOrders(orderObj.ownerPhone);
+        list.unshift(orderObj);
+        saveMyOrders(list, orderObj.ownerPhone);
       }
 
       try {
-        await fbPut(`/orders/${ord.id}`, ord);
+        await fbPut(`/orders/${orderObj.id}`, orderObj);
       } catch (e) {}
 
-      showToast("Order History ထဲ ထည့်သွင်းပြီးပါပြီ!");
+      screenshotDataUrl = "";
+      const img = document.getElementById("ssPreviewImg");
+      if (img) img.style.display = "none";
+      const fn = document.getElementById("ssFileName");
+      if (fn) fn.textContent = "";
+
+      showToast(lang === "MM" ? "Order တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။" : "Order submitted to Admin!");
       openSubView("history");
     }
 
@@ -2885,6 +3063,21 @@
       }).join("") + `</div>`;
     }
 
+    function openSocialLink(key) {
+      const url = SOCIAL_LINKS[key];
+      if (url) window.open(url, "_blank");
+    }
+
+    function shareApplication() {
+      const shareUrl = window.location.href;
+      const shareText = "SafeZone Gaming Store - MLBB Diamonds & PUBG UC";
+      if (navigator.share) {
+        navigator.share({ title: "SafeZone Gaming Store", text: shareText, url: shareUrl }).catch(() => {});
+      } else {
+        copyValue(shareUrl, lang === "MM" ? "App Link Copy ကူးပြီးပါပြီ" : "App link copied");
+      }
+    }
+
     function openHowToFindId() {
       document.getElementById("howIdModal").classList.add("open");
     }
@@ -2907,6 +3100,7 @@
       if (e.target.id === id) closeModal(id);
     }
 
+    applyGameImagesToHome();
     applyThemeMode(themeMode);
     applyLanguage(lang);
     syncCustomerUI();
@@ -2920,6 +3114,10 @@
     syncFromFirebase();
     connectFirebaseStream();
     setInterval(syncFromFirebase, 1500);
+    setInterval(() => {
+      renderGiveawayArea();
+      updateNotiIndicators();
+    }, 10000);
   </script>
 </body>
 </html>

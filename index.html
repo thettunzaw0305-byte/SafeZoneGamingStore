@@ -2640,13 +2640,14 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       if (!grid) return;
       let items = allItems.filter(i => i.game === currentGame);
 
-      if (currentGame === "MLBB") {
-        const exact = items.filter(i => i.server.toLowerCase().includes(currentServer.split(" ")[0].toLowerCase()));
-        if (exact.length > 0) items = exact;
-      } else {
-        const srvItems = items.filter(i => i.server.toLowerCase().includes(currentServer.split(" ")[0].toLowerCase()));
-        if (srvItems.length > 0) items = srvItems;
-      }
+        if (currentGame === "MLBB") {
+    const srvKey = String(currentServer || "").split(" ")[0].toLowerCase();
+    items = items.filter(i => String(i.server || "").toLowerCase().includes(srvKey));
+  } else {
+    const srvItems = items.filter(i => String(i.server || "").toLowerCase().includes(String(currentServer || "").split(" ")[0].toLowerCase()));
+    if (srvItems.length > 0) items = srvItems;
+        }
+      
 
       const uniqueMap = new Map();
       items.forEach(it => {

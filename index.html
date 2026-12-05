@@ -1675,6 +1675,18 @@
         en: { title: "PUBG Global & Taiwan UC", desc: "Choose UC packages for Global and Taiwan servers." }
       }
     ];
+    const FALLBACK_PACKAGES = [
+      { game: "MLBB", server: "Normal Server", package: "Weekly Diamond Pass", mmk: 6500 },
+      { game: "MLBB", server: "Normal Server", package: "86 Diamonds", mmk: 5000 },
+      { game: "MLBB", server: "Normal Server", package: "172 Diamonds", mmk: 10000 },
+      { game: "MLBB", server: "Malaysia Server", package: "Weekly Diamond Pass", mmk: 6500 },
+      { game: "MLBB", server: "Singapore Server", package: "86 Diamonds", mmk: 5000 },
+      { game: "PUBG", server: "Global Server", package: "60 UC", mmk: 3800 },
+      { game: "PUBG", server: "Global Server", package: "325 UC", mmk: 18500 },
+      { game: "PUBG", server: "Global Server", package: "Royale Pass", mmk: 24500 },
+      { game: "PUBG", server: "Taiwan Server", package: "60 UC", mmk: 3900 },
+      { game: "PUBG", server: "Taiwan Server", package: "325 UC", mmk: 19000 }
+    ];
 
     let lang = localStorage.getItem("sz_lang") || "MM";
     let themeMode = localStorage.getItem("sz_theme_mode") || "dark";
@@ -1683,7 +1695,7 @@
     let allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_store_v1") || "{}");
     let usedRecoveryCodes = JSON.parse(localStorage.getItem("sz_used_recovery_codes_v1") || "[]");
     let adminGiveaways = [];
-    let allItems = [];
+    let allItems = [...FALLBACK_PACKAGES];
     let currentGame = "MLBB";
     let currentServer = "";
     let currentCatFilter = "ALL";
@@ -1813,6 +1825,95 @@
     function selectMlbbServer(srvId) {
       currentServer = srvId;
       openPackageView("MLBB", srvId, "Mobile Legends · " + srvId);
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          result.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function roundTo50(num) {
+      return Math.round(num / 50) * 50;
+    }
+
+    function calcProfit(cost) {
+      if (cost <= 5000) return 500;
+      if (cost <= 20000) return 1000;
+      return Math.round(cost * 0.05);
+    }
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const h = parseCSVLine(lines[0]).map(x => x.toLowerCase());
+      const gIdx = h.indexOf("game");
+      const sIdx = h.indexOf("server");
+      const pIdx = h.indexOf("package");
+      const cIdx = h.indexOf("cost");
+      const prIdx = h.indexOf("profit");
+
+      const seenKeys = new Set();
+      const out = [];
+      for (let i = 1; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        const cols = parseCSVLine(lines[i]);
+        const game = (cols[gIdx] || "").toUpperCase().includes("PUBG") ? "PUBG" : "MLBB";
+        const server = cols[sIdx] || (game === "MLBB" ? "Normal Server" : "Global Server");
+        const pkg = cols[pIdx] || "";
+        const cost = parseFloat((cols[cIdx] || "0").replace(/,/g, "")) || 0;
+        const rawPr = prIdx >= 0 && cols[prIdx] !== "" ? parseFloat(cols[prIdx]) : NaN;
+        if (!pkg || cost <= 0) continue;
+        const profit = !isNaN(rawPr) ? rawPr : calcProfit(cost);
+        const mmk = roundTo50(cost + profit);
+
+        const dedupKey = `${game}::${server.toLowerCase()}::${pkg.trim().toLowerCase()}::${mmk}`;
+        if (seenKeys.has(dedupKey)) continue;
+        seenKeys.add(dedupKey);
+
+        out.push({ game, server, package: pkg, mmk });
+      }
+      return out;
+    }
+
+    async function loadSheetPrices() {
+      const syncEl = document.getElementById("sheetSyncLabel");
+      try {
+        if (!SHEET_CSV_URL) throw new Error("No Sheet CSV URL");
+        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        const csv = await res.text();
+        const parsed = parseCSV(csv);
+        allItems = parsed.length ? parsed : FALLBACK_PACKAGES;
+        if (syncEl) syncEl.textContent = parsed.length ? "Live MMK Ready ✓" : "Fallback MMK";
+      } catch (e) {
+        allItems = FALLBACK_PACKAGES;
+        if (syncEl) syncEl.textContent = "Fallback MMK";
+      }
+
+      const mlbbCount = allItems.filter(i => i.game === "MLBB").length;
+      const pubgCount = allItems.filter(i => i.game === "PUBG").length;
+      const mChip = document.getElementById("mlbbPkgCount");
+      const pChip = document.getElementById("pubgPkgCount");
+      if (mChip) mChip.textContent = mlbbCount || "ML";
+      if (pChip) pChip.textContent = pubgCount || "UC";
     }
 
     function renderCategoryPills() {
@@ -2341,6 +2442,7 @@
       startNewsAutoSlide();
       renderInboxArea();
       renderGiveawayArea();
+      loadSheetPrices();
     });
   </script>
 </body>

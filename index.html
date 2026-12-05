@@ -2564,13 +2564,15 @@ const MLBB_SERVERS = [
 ];
 
 function selectMlbbServerCard(cardEl) {
-  document.querySelectorAll("#mlbbServerGrid .sz-server-card").forEach((el) => {
+  const cards = document.querySelectorAll("#mlbbServerGrid .sz-server-card");
+  cards.forEach((el) => {
     el.classList.remove("is-selected");
   });
   if (cardEl) {
     cardEl.classList.add("is-selected");
   }
 }
+    
 
     
     async function loadSheetPrices() {

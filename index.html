@@ -2477,7 +2477,8 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
         const cols = parseCSVLine(lines[i]);
         const rawGame = gIdx >= 0 ? (cols[gIdx] || "") : "";
         const game = rawGame.toUpperCase().includes("PUBG") ? "PUBG" : "MLBB";
-        const server = (sIdx >= 0 && cols[sIdx]) ? cols[sIdx] : (game === "MLBB" ? "Normal Server" : "Global Server");
+      const server = (sIdx >= 0 && cols[sIdx]) ? String(cols[sIdx]).trim() : (game === "MLBB" ? "Normal Server" : "Global Server");
+        
         const pkg = pIdx >= 0 ? (cols[pIdx] || "") : "";
 
         let mmk = 0;
@@ -2640,13 +2641,24 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       if (!grid) return;
       let items = allItems.filter(i => i.game === currentGame);
 
-        if (currentGame === "MLBB") {
-    const srvKey = String(currentServer || "").split(" ")[0].toLowerCase();
-    items = items.filter(i => String(i.server || "").toLowerCase().includes(srvKey));
+          if (currentGame === "MLBB") {
+    const mlbbServerMap = {
+      "MY": "malaysia",
+      "SG": "singapore",
+      "ID": "indo",
+      "PH": "philippines",
+      "MM": "myanmar",
+      "GL": "global"
+    };
+    const key = String(currentServer || "").trim().toUpperCase();
+    const target = mlbbServerMap[key] || key.toLowerCase();
+    items = items.filter(i => String(i.server || "").toLowerCase().includes(target));
   } else {
-    const srvItems = items.filter(i => String(i.server || "").toLowerCase().includes(String(currentServer || "").split(" ")[0].toLowerCase()));
+    const srvKey = String(currentServer || "").split(" ")[0].toLowerCase();
+    const srvItems = items.filter(i => String(i.server || "").toLowerCase().includes(srvKey));
     if (srvItems.length > 0) items = srvItems;
-        }
+          }
+      
       
 
       const uniqueMap = new Map();

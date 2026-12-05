@@ -1269,7 +1269,8 @@
         <span id="mlbbGameLogoBadge" class="game-logo-badge game-logo-mlbb">ML</span>
         <div class="sub-title" data-i18n="gameMlbb">Mobile Legends</div>
       </div>
-
+<div class="server-grid" id="mlbbServerGrid"></div>
+    </div>
       <div class="info-box">
         <div class="info-box-title" data-i18n="aboutCategory">About Category</div>
         <div data-i18n="mlbbAbout1">Mobile Legends Diamonds များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
@@ -1698,14 +1699,14 @@
       tt: "https://tiktok.com"
     };
     const ADMIN_RECOVERY_CODES = window.ADMIN_RECOVERY_CODES || ["SZR-1001", "SZR-1002", "SZR-1003"];
-    const MLBB_SERVERS = window.MLBB_SERVERS || [
-      { id: "Normal Server", badge: "ML", label: "Normal Server", enLabel: "Normal Server" },
-      { id: "Malaysia Server", badge: "🇲🇾", label: "Malaysia Server", enLabel: "Malaysia Server" },
-      { id: "Singapore Server", badge: "🇸🇬", label: "Singapore Server", enLabel: "Singapore Server" },
-      { id: "Philippines Server", badge: "🇵🇭", label: "Philippines Server", enLabel: "Philippines Server" },
-      { id: "Indonesia Server", badge: "🇮🇩", label: "Indonesia Server", enLabel: "Indonesia Server" },
-      { id: "Russia Server", badge: "🇷🇺", label: "Russia Server", enLabel: "Russia Server" }
-    ];
+    const MLBB_SERVERS = [
+  { id: "MY", code: "MY", flag: "🇲🇾", label: "Malaysia Server", enLabel: "Malaysia Server", img: "./mlbb-view.jpg" },
+  { id: "SG", code: "SG", flag: "🇸🇬", label: "Singapore Server", enLabel: "Singapore Server", img: "./mlbb-view.jpg" },
+  { id: "ID", code: "ID", flag: "🇮🇩", label: "Indonesia Server", enLabel: "Indonesia Server", img: "./mlbb-view.jpg" },
+  { id: "PH", code: "PH", flag: "🇵🇭", label: "Philippines Server", enLabel: "Philippines Server", img: "./mlbb-view.jpg" },
+  { id: "MM", code: "MM", flag: "🇲🇲", label: "Myanmar Server", enLabel: "Myanmar Server", img: "./mlbb-view.jpg" },
+  { id: "GL", code: "GLOBAL", flag: "🌐", label: "Global Server", enLabel: "Global Server", img: "./mlbb-view.jpg" }
+];
     const DEFAULT_GAME_NEWS = window.DEFAULT_GAME_NEWS || [
       {
         badge: "GAME UPDATE NEWS",
@@ -2343,15 +2344,22 @@
     }
 
     function renderMlbbServers() {
-      const grid = document.getElementById("mlbbServerGrid");
-      if (!grid) return;
-      grid.innerHTML = MLBB_SERVERS.map(s => `
-        <div class="server-tile ${s.id === currentServer ? "active" : ""}" onclick="selectMlbbServer('${s.id}')">
-          <div class="server-banner">${s.badge}</div>
-          <div class="server-label">${lang === "EN" && s.enLabel ? s.enLabel : s.label}</div>
+  const grid = document.getElementById("mlbbServerGrid");
+  if (!grid) return;
+  grid.innerHTML = MLBB_SERVERS.map(s => {
+    const title = lang === "EN" && s.enLabel ? s.enLabel : s.label;
+    return `
+      <div class="server-tile ${s.id === currentServer ? "active" : ""}" onclick="selectMlbbServer('${s.id}')">
+        <div class="server-banner">
+          <img src="${s.img}" alt="${title}" />
+          <span class="server-flag-tag">${s.flag} ${s.code}</span>
         </div>
-      `).join("");
+        <div class="server-label">${title}</div>
+      </div>
+    `;
+  }).join("");
     }
+    
 
     function selectMlbbServer(srvId) {
       currentServer = srvId;

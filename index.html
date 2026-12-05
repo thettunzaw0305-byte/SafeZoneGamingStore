@@ -1159,6 +1159,39 @@
 
     .toast.show { transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
+        .pubg-tile {
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: #141824;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .pubg-tile:active {
+      transform: scale(0.97);
+    }
+    .pubg-tile .server-tile-top {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #d97706 0%, #92400e 60%, #1c1917 100%);
+    }
+    .pubg-tile .server-emoji {
+      font-size: 32px;
+      line-height: 1;
+    }
+    .pubg-tile .server-tile-foot {
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+      background: #111827;
+    }
+    
   </style>
 </head>
 <body>
@@ -1297,17 +1330,21 @@
         <div>ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
       </div>
 
-      <div class="server-grid" id="pubgServerGrid">
-        <div class="server-card" onclick="selectPubgServer('Global Server')">
-          <div class="server-flag">🌐</div>
-          <div class="server-name">Global Server</div>
+            <div class="server-grid" id="pubgServerGrid">
+        <div class="server-tile pubg-tile" onclick="selectPubgServer('Global Server')">
+          <div class="server-tile-top">
+            <span class="server-emoji">🌐</span>
+          </div>
+          <div class="server-tile-foot">Global Server</div>
         </div>
-        <div class="server-card" onclick="selectPubgServer('Taiwan Server')">
-          <div class="server-flag">🇹🇼</div>
-          <div class="server-name">Taiwan Server</div>
+        <div class="server-tile pubg-tile" onclick="selectPubgServer('Taiwan Server')">
+          <div class="server-tile-top">
+            <span class="server-emoji">🇹🇼</span>
+          </div>
+          <div class="server-tile-foot">Taiwan Server</div>
         </div>
-      </div>
-    </div>
+            </div>
+      
     
     <!-- ==================== VIEW 3: PACKAGE GRID (MMK ONLY) ==================== -->
     <div id="view-packages" class="hidden">

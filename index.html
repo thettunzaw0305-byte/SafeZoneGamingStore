@@ -1687,6 +1687,60 @@
       { game: "PUBG", server: "Taiwan Server", package: "60 UC", mmk: 3900 },
       { game: "PUBG", server: "Taiwan Server", package: "325 UC", mmk: 19000 }
     ];
+    const I18N_TEXTS = {
+      MM: {
+        hello: "မင်္ဂလာပါ၊",
+        history: "မှတ်တမ်း",
+        giveaway: "လက်ဆောင်",
+        inbox: "အသိပေး",
+        popularGames: "ရေပန်းစား ဂိမ်းများ",
+        quickGuideTitle: "အသုံးပြုနည်း လမ်းညွှန်",
+        guide1: "၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။",
+        guide2: "၂။ Buy နှိပ်၍ User ID / Zone ID / Player ID / IGN ကို စစ်ဆေးပါ။",
+        guide3: "၃။ KBZPay / WavePay ဖြင့် လွှဲပြီး Screenshot တင်ကာ Order အတည်ပြုပါ။",
+        historyTitle: "Order History",
+        giveawayTitle: "Giveaway Seasons",
+        inboxTitle: "Notifications",
+        myAccount: "My Account",
+        signIn: "Sign In",
+        createAccount: "Create Account",
+        menuHistory: "My Order History",
+        menuGiveaway: "Giveaway Area",
+        menuLang: "Language (MM / EN)",
+        menuTheme: "Dark / Light Mode",
+        adminContact: "Admin Contact (@safezonegamingofficial)",
+        shareApp: "Application Share",
+        menuLogout: "Sign Out",
+        ticker: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ MLBB Diamonds & PUBG UC များကို MMK ဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။",
+        langSwitched: "မြန်မာဘာသာသို့ ပြောင်းလဲပြီးပါပြီ"
+      },
+      EN: {
+        hello: "Welcome,",
+        history: "History",
+        giveaway: "Giveaway",
+        inbox: "Alerts",
+        popularGames: "Popular Games",
+        quickGuideTitle: "Quick Guide",
+        guide1: "1. Select a game, server, and MMK package.",
+        guide2: "2. Tap Buy and verify your User ID / Zone ID / Player ID / IGN.",
+        guide3: "3. Pay via KBZPay / WavePay, upload the receipt screenshot, and confirm.",
+        historyTitle: "Order History",
+        giveawayTitle: "Giveaway Seasons",
+        inboxTitle: "Notifications",
+        myAccount: "My Account",
+        signIn: "Sign In",
+        createAccount: "Create Account",
+        menuHistory: "My Order History",
+        menuGiveaway: "Giveaway Area",
+        menuLang: "Language (MM / EN)",
+        menuTheme: "Dark / Light Mode",
+        adminContact: "Admin Contact (@safezonegamingofficial)",
+        shareApp: "Application Share",
+        menuLogout: "Sign Out",
+        ticker: "Welcome to SafeZone Gaming Store. Buy MLBB Diamonds & PUBG UC securely in MMK.",
+        langSwitched: "Switched to English"
+      }
+    };
 
     let lang = localStorage.getItem("sz_lang") || "MM";
     let themeMode = localStorage.getItem("sz_theme_mode") || "dark";
@@ -1708,6 +1762,34 @@
     let newsTouchStartX = 0;
     let newsReadingPause = false;
     let newsAutoTimer = null;
+
+    function applyLanguageUI() {
+      const dict = I18N_TEXTS[lang] || I18N_TEXTS.MM;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key && dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const tickerEl = document.getElementById("tickerText");
+      if (tickerEl && dict.ticker) {
+        tickerEl.textContent = dict.ticker;
+      }
+
+      const menuLangEl = document.getElementById("menuLangValue");
+      if (menuLangEl) {
+        menuLangEl.textContent = lang;
+      }
+
+      const langBadgeEl = document.getElementById("langBadge");
+      if (langBadgeEl) {
+        langBadgeEl.textContent = lang === "MM" ? "MM / EN" : "EN / MM";
+      }
+
+      renderGameNewsSlide(currentNewsIdx);
+    }
 
     function normalizePhone(raw) {
       const digits = String(raw || "").replace(/\D/g, "");
@@ -2450,8 +2532,9 @@
     function toggleLang() {
       lang = lang === "MM" ? "EN" : "MM";
       localStorage.setItem("sz_lang", lang);
-      if (document.getElementById("menuLangValue")) document.getElementById("menuLangValue").textContent = lang;
-      renderGameNewsSlide(currentNewsIdx);
+      applyLanguageUI();
+      const dict = I18N_TEXTS[lang] || I18N_TEXTS.MM;
+      showToast(dict.langSwitched);
     }
 
     function toggleThemeMode() {
@@ -2595,7 +2678,7 @@
       showView("view-home");
       document.body.classList.toggle("light-mode", themeMode === "light");
       syncCustomerUI();
-      renderGameNewsSlide(0);
+      applyLanguageUI();
       startNewsAutoSlide();
       renderInboxArea();
       renderGiveawayArea();

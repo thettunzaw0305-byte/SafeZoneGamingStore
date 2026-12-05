@@ -1261,26 +1261,23 @@
         <div data-i18n="guide3">၃။ KBZPay / WavePay ဖြင့် လွှဲပြီး Screenshot တင်ကာ Order အတည်ပြုပါ။</div>
       </div>
     </div>
+          <div id="view-mlbb-servers" class="hidden">
+        <div class="sub-topbar">
+          <button type="button" class="back-btn" onclick="goHome()">←</button>
+          <span id="mlbbGameLogoBadge" class="game-logo-badge game-logo-mlbb">ML</span>
+          <div class="sub-title" data-i18n="gameMlbb">Mobile Legends</div>
+        </div>
 
-    <!-- ==================== VIEW 2A: MLBB SERVER SELECT ==================== -->
-    <div id="view-mlbb-servers" class="hidden">
-      <div class="sub-topbar">
-        <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <span id="mlbbGameLogoBadge" class="game-logo-badge game-logo-mlbb">ML</span>
-        <div class="sub-title" data-i18n="gameMlbb">Mobile Legends</div>
-      </div>
-<div class="server-grid" id="mlbbServerGrid"></div>
-    </div>
-      <div class="info-box">
-        <div class="info-box-title" data-i18n="aboutCategory">About Category</div>
-        <div data-i18n="mlbbAbout1">Mobile Legends Diamonds များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
-        <div data-i18n="mlbbAbout2">Game ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
-        <div data-i18n="mlbbAbout3">ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
-      </div>
+        <div class="info-box">
+          <div class="info-box-title" data-i18n="aboutCategory">About Category</div>
+          <div data-i18n="mlbbAbout1">Mobile Legends Diamonds များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
+          <div data-i18n="mlbbAbout2">Game ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
+          <div data-i18n="mlbbAbout3">ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
+        </div>
 
-      <div class="server-grid" id="mlbbServerGrid"></div>
-    </div>
-
+        <div class="server-grid" id="mlbbServerGrid"></div>
+          </div>
+    
     <!-- ==================== VIEW 2B: PUBG SERVER SELECT ==================== -->
     <div id="view-pubg-servers" class="hidden">
       <div class="sub-topbar">
@@ -2359,13 +2356,12 @@
     `;
   }).join("");
     }
-    
-
     function selectMlbbServer(srvId) {
-      currentServer = srvId;
-      openPackageView("MLBB", srvId, `${getText("gameMlbb")} · ${srvId}`);
+  currentServer = srvId;
+  openPackageView("MLBB", srvId, `${getText("gameMlbb")} · ${srvId}`);
+  window.scrollTo(0, 0);
     }
-
+    
     function parseCSVLine(line) {
       const result = [];
       let cur = "";

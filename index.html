@@ -76,7 +76,7 @@ l<!DOCTYPE html>
       --purple-bright: #fbbf24;
       --purple-soft: rgba(251, 191, 36, 0.16);
     }
-        .game-bg-watermark {
+    .game-bg-watermark {
       position: fixed;
       inset: 0;
       z-index: 0;
@@ -88,6 +88,35 @@ l<!DOCTYPE html>
       transition: opacity 0.25s ease;
     }
 
+    body.game-theme-mlbb .game-bg-watermark,
+    body.game-theme-pubg .game-bg-watermark {
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    body.game-theme-mlbb,
+    body.game-theme-pubg {
+      background: transparent !important;
+    }
+
+    body.game-theme-mlbb::before,
+    body.game-theme-pubg::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body.game-theme-mlbb::before {
+      background: linear-gradient(180deg, rgba(12, 29, 61, 0.78), rgba(7, 13, 29, 0.88));
+    }
+
+    body.game-theme-pubg::before {
+      background: linear-gradient(180deg, rgba(43, 25, 9, 0.78), rgba(18, 11, 5, 0.88));
+    }
+    
+    
     body.game-theme-mlbb .game-bg-watermark,
     body.game-theme-pubg .game-bg-watermark {
       opacity: 0.28;

@@ -1690,7 +1690,7 @@
         giveaway: "လက်ဆောင်",
         inbox: "အသိပေး",
         popularGames: "ရေပန်းစား ဂိမ်းများ",
-        syncingMmk: "MMK ချိတ်ဆက်နေသည်...",
+        syncingMmk: "MMK ဈေးနှုန်း အသင့်ရှိပါပြီ ✓",
         gameMlbb: "Mobile Legends",
         gamePubg: "PUBG Mobile",
         quickGuideTitle: "အသုံးပြုနည်း လမ်းညွှန်",
@@ -1792,7 +1792,7 @@
         giveaway: "Giveaway",
         inbox: "Alerts",
         popularGames: "Popular Games",
-        syncingMmk: "Syncing MMK...",
+        syncingMmk: "MMK Ready ✓",
         gameMlbb: "Mobile Legends",
         gamePubg: "PUBG Mobile",
         quickGuideTitle: "Quick Guide",
@@ -2069,7 +2069,11 @@
       syncCustomerUI();
       showToast(lang === "EN" ? "Account created and signed in!" : "အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
     }
-
+       if (document.getElementById("sheetSyncLabel")) {
+        document.getElementById("sheetSyncLabel").textContent = getText("syncingMmk");
+        }
+    
+    
     function loginWithPassword() {
       const phone = normalizePhone(document.getElementById("loginPhoneInput").value.trim());
       const pass = document.getElementById("loginPassInput").value;

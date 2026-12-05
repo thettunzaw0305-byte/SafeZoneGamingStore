@@ -2393,30 +2393,9 @@
       return out;
     }
 
-    async function loadSheetPrices() {
-      const syncEl = document.getElementById("sheetSyncLabel");
-      try {
-        const csvUrl = normalizeSheetCsvUrl(SHEET_CSV_URL);
-        if (!csvUrl) throw new Error("Empty URL");
+        const MMK_CACHE_KEY = "sz_mmk_sheet_cache_v1";
 
-        const res = await fetch(csvUrl, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-
-        const csv = await res.text();
-        const parsed = parseCSV(csv);
-
-        if (parsed.length > 0) {
-          allItems = parsed;
-          if (syncEl) syncEl.textContent = "Live MMK Ready ✓";
-        } else {
-          allItems = FALLBACK_PACKAGES;
-          if (syncEl) syncEl.textContent = "Fallback (Check Sheet Columns)";
-        }
-      } catch (e) {
-        allItems = FALLBACK_PACKAGES;
-        if (syncEl) syncEl.textContent = "Fallback (Network/Sheet Error)";
-      }
-
+    function updatePackageCountBadges() {
       const mlbbCount = allItems.filter(i => i.game === "MLBB").length;
       const pubgCount = allItems.filter(i => i.game === "PUBG").length;
       const mChip = document.getElementById("mlbbPkgCount");
@@ -2424,6 +2403,78 @@
       if (mChip) mChip.textContent = mlbbCount || "ML";
       if (pChip) pChip.textContent = pubgCount || "UC";
     }
+
+    async function loadSheetPrices() {
+      const syncEl = document.getElementById("sheetSyncLabel");
+
+      // 1. Load cached MMK prices immediately so UI doesn't wait
+      try {
+        const cachedRaw = localStorage.getItem(MMK_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (Array.isArray(cached.items) && cached.items.length > 0) {
+            allItems = cached.items;
+            updatePackageCountBadges();
+            if (syncEl) {
+              syncEl.textContent = lang === "EN" ? "Cached MMK · Syncing..." : "သိမ်းထားသော MMK · ပြန်စစ်နေသည်...";
+            }
+          }
+        }
+      } catch (e) {}
+
+      // 2. Fetch live sheet with a 4-second timeout
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
+
+      try {
+        const csvUrl = normalizeSheetCsvUrl(SHEET_CSV_URL);
+        if (!csvUrl) throw new Error("Empty URL");
+
+        const res = await fetch(csvUrl, {
+          cache: "no-store",
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) throw new Error("HTTP " + res.status);
+
+        const csv = await res.text();
+        const parsed = parseCSV(csv);
+
+        if (parsed.length > 0) {
+          allItems = parsed;
+          try {
+            localStorage.setItem(MMK_CACHE_KEY, JSON.stringify({
+              updatedAt: Date.now(),
+              items: parsed
+            }));
+          } catch (e) {}
+          if (syncEl) {
+            syncEl.textContent = lang === "EN" ? "Live MMK Ready ✓" : "MMK ဈေးနှုန်း အသင့်ရှိပါပြီ ✓";
+          }
+        } else {
+          if (!allItems.length) allItems = [...FALLBACK_PACKAGES];
+          if (syncEl) {
+            syncEl.textContent = lang === "EN" ? "Default MMK Ready" : "ပုံမှန် MMK ဈေးနှုန်း အသင့်ရှိပါပြီ";
+          }
+        }
+      } catch (e) {
+        clearTimeout(timeoutId);
+        if (!allItems.length) {
+          allItems = [...FALLBACK_PACKAGES];
+        }
+        if (syncEl) {
+          syncEl.textContent = lang === "EN" ? "Offline / Saved MMK" : "သိမ်းထားသော MMK ဖြင့် အသင့်ရှိပါပြီ";
+        }
+      }
+
+      updatePackageCountBadges();
+      if (document.getElementById("view-packages") && !document.getElementById("view-packages").classList.contains("hidden")) {
+        renderMmkPackages();
+      }
+    }
+
+    
 
     function renderCategoryPills() {
       const pills = currentGame === "MLBB"

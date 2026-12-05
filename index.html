@@ -273,7 +273,6 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* AUTO-SLIDING GAME UPDATE NEWS BELOW TICKER */
     .update-news-wrap {
       padding: 0 16px 12px;
     }
@@ -286,14 +285,14 @@
     }
 
     .update-news-visual {
-      height: 112px;
+      height: 114px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       color: #fff;
       position: relative;
-      transition: background 0.35s ease;
+      transition: background 0.45s ease;
     }
 
     .news-vis-1 { background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 60%, #1e1b4b 100%); }
@@ -317,10 +316,11 @@
       border-radius: 999px;
     }
 
-    .news-counter {
+    .news-live-tag {
       font-size: 11px;
       font-weight: 800;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.4px;
     }
 
     .news-art-row {
@@ -349,48 +349,28 @@
       line-height: 1.35;
     }
 
-    .update-news-footer {
-      padding: 8px 12px;
+    .infinite-stream-track {
+      height: 4px;
+      width: 100%;
       background: var(--card-2);
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .news-dots {
-      display: flex;
-      align-items: center;
-      gap: 5px;
+    .infinite-stream-glow {
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--purple-bright), var(--teal), transparent);
+      animation: infiniteStreamMove 2.8s linear infinite;
+      will-change: left;
     }
 
-    .news-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--muted);
-      opacity: 0.4;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-    }
-
-    .news-dot.active {
-      width: 16px;
-      opacity: 1;
-      background: var(--purple-bright);
-    }
-
-    .news-ctrl-btn {
-      background: var(--card);
-      border: 1px solid var(--line);
-      color: var(--text);
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 8px;
-      cursor: pointer;
+    @keyframes infiniteStreamMove {
+      0% { left: -45%; }
+      100% { left: 100%; }
     }
 
     .sec-head {
@@ -1173,10 +1153,10 @@
       <!-- AUTO-SLIDING GAME UPDATE NEWS BELOW TICKER -->
       <section class="update-news-wrap no-copy-zone" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;">
         <div class="update-news-card">
-          <div class="update-news-visual news-vis-1" id="updateNewsVisual" onclick="onUpdateNewsTap()">
+          <div class="update-news-visual news-vis-1" id="updateNewsVisual" onclick="onUpdateNewsTap()" onpointerdown="pauseNewsForRead(true)" onpointerup="pauseNewsForRead(false)" onpointercancel="pauseNewsForRead(false)">
             <div class="news-top-row">
               <span class="news-chip" id="newsBadge">GAME UPDATE NEWS</span>
-              <span class="news-counter" id="newsCounter">1 / 3</span>
+              <span class="news-live-tag">AUTO · ∞</span>
             </div>
             <div class="news-art-row">
               <div class="news-art-icon" id="newsIcon">💎</div>
@@ -1186,12 +1166,8 @@
               </div>
             </div>
           </div>
-          <div class="update-news-footer">
-            <div class="news-dots" id="updateNewsDots"></div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="news-ctrl-btn" id="newsAutoBtn" onclick="toggleNewsAutoPlay()">⏸ Auto</button>
-              <button type="button" class="news-ctrl-btn" onclick="nextUpdateNews(true)">Next ›</button>
-            </div>
+          <div class="infinite-stream-track" aria-hidden="true">
+            <div class="infinite-stream-glow"></div>
           </div>
         </div>
       </section>
@@ -1413,7 +1389,6 @@
           </div>
         </div>
 
-        <!-- MENU LIST WITH LOGOS & NOTI INDICATORS -->
         <div class="detail-box">
           <div class="menu-row" onclick="openSubView('history')">
             <div class="menu-left">
@@ -1659,7 +1634,7 @@
     let gameNewsList = [...DEFAULT_GAME_NEWS];
     let currentNewsIdx = 0;
     let newsAutoTimer = null;
-    let newsAutoPlaying = true;
+    let newsReadingPause = false;
 
     let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
     let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
@@ -1675,14 +1650,18 @@
     let seenHistorySig = localStorage.getItem("sz_seen_history_sig") || "";
 
     let lastNotiToastSig = "";
-    const activeStreams = [];
+    let syncInFlight = false;
+    let sseSource = null;
+    let sseReconnectTimer = null;
 
     function phoneKey(phone) {
       return (phone || "").replace(/[^\d]/g, "");
     }
 
     async function fbGet(path) {
-      const res = await fetch(`${FIREBASE_DB_URL}${path}.json?t=${Date.now()}`);
+      const res = await fetch(`${FIREBASE_DB_URL}${path}.json?nocache=${Date.now()}`, {
+        cache: "no-store"
+      });
       if (!res.ok) throw new Error("Firebase GET failed");
       return res.json();
     }
@@ -1703,7 +1682,6 @@
       const item = gameNewsList[currentNewsIdx];
       const visEl = document.getElementById("updateNewsVisual");
       const badgeEl = document.getElementById("newsBadge");
-      const counterEl = document.getElementById("newsCounter");
       const iconEl = document.getElementById("newsIcon");
       const titleEl = document.getElementById("newsTitle");
       const descEl = document.getElementById("newsDesc");
@@ -1713,51 +1691,25 @@
         visEl.classList.add(item.visClass || "news-vis-1");
       }
       if (badgeEl) badgeEl.textContent = item.badge || "GAME UPDATE NEWS";
-      if (counterEl) counterEl.textContent = `${currentNewsIdx + 1} / ${gameNewsList.length}`;
       if (iconEl) iconEl.textContent = item.icon || "🎮";
 
       const txt = lang === "EN" ? (item.en || item.mm) : (item.mm || item.en);
       if (titleEl) titleEl.textContent = (txt && txt.title) || "";
       if (descEl) descEl.textContent = (txt && txt.desc) || "";
-
-      const dotsEl = document.getElementById("updateNewsDots");
-      if (dotsEl) {
-        dotsEl.innerHTML = gameNewsList.map((_, i) => `
-          <button type="button" class="news-dot ${i === currentNewsIdx ? "active" : ""}" onclick="goToNewsSlide(${i})" aria-label="Slide ${i + 1}"></button>
-        `).join("");
-      }
     }
 
-    function goToNewsSlide(idx) {
-      renderGameNewsSlide(idx);
-      restartNewsAutoTimer();
+    function pauseNewsForRead(isPaused) {
+      newsReadingPause = !!isPaused;
     }
 
-    function nextUpdateNews(manual) {
-      renderGameNewsSlide(currentNewsIdx + 1);
-      if (manual) restartNewsAutoTimer();
-    }
-
-    function toggleNewsAutoPlay() {
-      newsAutoPlaying = !newsAutoPlaying;
-      const btn = document.getElementById("newsAutoBtn");
-      if (btn) btn.textContent = newsAutoPlaying ? "⏸ Auto" : "▶ Play";
-      if (newsAutoPlaying) {
-        restartNewsAutoTimer();
-      } else if (newsAutoTimer) {
-        clearInterval(newsAutoTimer);
-        newsAutoTimer = null;
-      }
-    }
-
-    function restartNewsAutoTimer() {
+    function startNewsAutoSlide() {
       if (newsAutoTimer) clearInterval(newsAutoTimer);
-      if (!newsAutoPlaying) return;
       newsAutoTimer = setInterval(() => {
+        if (newsReadingPause) return;
         if (!document.getElementById("view-home").classList.contains("hidden")) {
           renderGameNewsSlide(currentNewsIdx + 1);
         }
-      }, 3500);
+      }, 6500);
     }
 
     function onUpdateNewsTap() {
@@ -1792,19 +1744,25 @@
 
     function getInboxSignature() {
       const annPart = currentAnnouncement
-        ? `${currentAnnouncement.updatedAt || ""}|${currentAnnouncement.noticeTitle || ""}|${currentAnnouncement.noticeBody || ""}`
+        ? `${currentAnnouncement.updatedAt || ""}|${currentAnnouncement.ticker || ""}|${currentAnnouncement.noticeTitle || ""}|${currentAnnouncement.noticeBody || ""}`
         : "";
-      const listPart = adminInboxList.map(x => `${x.id || ""}|${x.updatedAt || x.createdAt || ""}|${x.title || ""}`).join(";");
+      const listPart = adminInboxList
+        .map(x => `${x.id || ""}|${x.updatedAt || x.createdAt || ""}|${x.title || ""}|${x.body || ""}`)
+        .join(";");
       return `${annPart}##${listPart}`;
     }
 
     function getGiveawaySignature() {
-      return adminGiveaways.map(g => `${g.id || g.title || ""}|${g.updatedAt || g.createdAt || ""}|${g.status || ""}`).join(";");
+      return adminGiveaways
+        .map(g => `${g.id || g.title || ""}|${g.updatedAt || g.createdAt || ""}|${g.status || ""}|${g.title || ""}|${g.subtitle || ""}`)
+        .join(";");
     }
 
     function getHistorySignature() {
       const orders = getMyOrders();
-      return orders.map(o => `${o.id}|${o.status}|${o.updatedAt || o.createdAt || ""}`).join(";");
+      return orders
+        .map(o => `${o.id}|${o.status}|${o.updatedAt || o.createdAt || ""}`)
+        .join(";");
     }
 
     function setBadgeUI(badgeEl, btnEl, menuPillEl, menuArrowEl, count) {
@@ -1827,7 +1785,7 @@
 
     function updateNotiIndicators() {
       const inboxSig = getInboxSignature();
-      const hasInboxData = !!(currentAnnouncement && (currentAnnouncement.updatedAt || currentAnnouncement.noticeBody)) || adminInboxList.length > 0;
+      const hasInboxData = !!(currentAnnouncement && (currentAnnouncement.updatedAt || currentAnnouncement.noticeBody || currentAnnouncement.ticker)) || adminInboxList.length > 0;
       const inboxCount = (hasInboxData && inboxSig !== seenInboxSig)
         ? Math.max(1, adminInboxList.length)
         : 0;
@@ -1871,7 +1829,7 @@
       const liveSig = `${inboxCount}|${giveawayCount}|${historyCount}`;
       if ((inboxCount > 0 || giveawayCount > 0 || historyCount > 0) && liveSig !== lastNotiToastSig) {
         lastNotiToastSig = liveSig;
-        showToast(lang === "MM" ? "🔔 ကြေညာချက် / အသစ် ဝင်လာပါပြီ" : "🔔 New update received");
+        showToast(lang === "MM" ? "🔔 Noti အသစ် ရောက်ရှိပါပြီ" : "🔔 New notification arrived");
       }
     }
 
@@ -1959,6 +1917,8 @@
     }
 
     async function syncFromFirebase() {
+      if (syncInFlight) return;
+      syncInFlight = true;
       try {
         const [remoteUsers, remoteBanned, remoteOrders, remoteAnn, remoteGiveaways, remoteInbox, remoteNews] = await Promise.all([
           fbGet("/users"),
@@ -1973,16 +1933,16 @@
         if (remoteAnn) {
           applyAnnouncementUI(remoteAnn);
         } else {
+          currentAnnouncement = null;
           renderInboxArea();
         }
 
         if (remoteInbox && typeof remoteInbox === "object") {
           adminInboxList = Object.entries(remoteInbox).map(([id, v]) => ({ id, ...(v || {}) }));
-          renderInboxArea();
         } else {
           adminInboxList = [];
-          renderInboxArea();
         }
+        renderInboxArea();
 
         if (remoteGiveaways && typeof remoteGiveaways === "object") {
           adminGiveaways = Object.entries(remoteGiveaways)
@@ -2036,21 +1996,53 @@
           renderOrderHistory();
         }
       } catch (e) {
-        renderInboxArea();
-        renderGiveawayArea();
         updateNotiIndicators();
+      } finally {
+        syncInFlight = false;
       }
     }
 
-    function startRealtimeListeners() {
-      const paths = ["/announcements", "/inboxNotices", "/giveaways", "/orders", "/bannedUsers", "/gameNews"];
-      paths.forEach(p => {
-        try {
-          const es = new EventSource(`${FIREBASE_DB_URL}${p}.json`);
-          es.addEventListener("put", () => syncFromFirebase());
-          es.addEventListener("patch", () => syncFromFirebase());
-          activeStreams.push(es);
-        } catch (e) {}
+    function connectFirebaseStream() {
+      if (sseSource) {
+        try { sseSource.close(); } catch (e) {}
+        sseSource = null;
+      }
+      try {
+        const es = new EventSource(`${FIREBASE_DB_URL}/.json`);
+        const triggerSync = () => {
+          syncFromFirebase();
+        };
+        es.addEventListener("put", triggerSync);
+        es.addEventListener("patch", triggerSync);
+        es.onerror = () => {
+          try { es.close(); } catch (e) {}
+          sseSource = null;
+          if (!sseReconnectTimer) {
+            sseReconnectTimer = setTimeout(() => {
+              sseReconnectTimer = null;
+              connectFirebaseStream();
+              syncFromFirebase();
+            }, 1500);
+          }
+        };
+        sseSource = es;
+      } catch (e) {}
+    }
+
+    function bindWakeUpSyncEvents() {
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          connectFirebaseStream();
+          syncFromFirebase();
+        }
+      });
+      window.addEventListener("focus", () => {
+        connectFirebaseStream();
+        syncFromFirebase();
+      });
+      window.addEventListener("online", () => {
+        connectFirebaseStream();
+        syncFromFirebase();
       });
     }
 
@@ -2919,14 +2911,15 @@
     applyLanguage(lang);
     syncCustomerUI();
     renderGameNewsSlide(0);
-    restartNewsAutoTimer();
+    startNewsAutoSlide();
     renderInboxArea();
     renderGiveawayArea();
     updateNotiIndicators();
     loadSheetPrices();
+    bindWakeUpSyncEvents();
     syncFromFirebase();
-    startRealtimeListeners();
-    setInterval(syncFromFirebase, 2500);
+    connectFirebaseStream();
+    setInterval(syncFromFirebase, 1500);
   </script>
 </body>
 </html>

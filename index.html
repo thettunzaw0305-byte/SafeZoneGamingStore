@@ -52,7 +52,6 @@
       --ticker-text: #24153d;
     }
 
-    /* DYNAMIC GAME BACKGROUND THEMES WHEN ENTERING A GAME */
     body.game-theme-mlbb {
       --bg: #091329;
       --bg-grad-1: #0c1d3d;
@@ -76,6 +75,7 @@
       --purple-bright: #fbbf24;
       --purple-soft: rgba(251, 191, 36, 0.16);
     }
+
     .game-bg-watermark {
       position: fixed;
       inset: 0;
@@ -90,8 +90,7 @@
 
     body.game-theme-mlbb .game-bg-watermark,
     body.game-theme-pubg .game-bg-watermark {
-      opacity: 0.35;
-      z-index: 0;
+      opacity: 0.28;
     }
 
     body.game-theme-mlbb,
@@ -115,18 +114,11 @@
     body.game-theme-pubg::before {
       background: linear-gradient(180deg, rgba(43, 25, 9, 0.78), rgba(18, 11, 5, 0.88));
     }
-    
-    
-    body.game-theme-mlbb .game-bg-watermark,
-    body.game-theme-pubg .game-bg-watermark {
-      opacity: 0.28;
-    }
 
     body.game-theme-mlbb .page,
     body.game-theme-pubg .page {
       background: transparent !important;
     }
-    
 
     * {
       box-sizing: border-box;
@@ -150,6 +142,7 @@
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
+      z-index: 1;
     }
 
     .top-header {
@@ -335,7 +328,6 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* SWIPEABLE + AUTO GAME UPDATE SLIDER */
     .update-news-wrap { padding: 0 16px 12px; }
 
     .update-news-card {
@@ -422,61 +414,40 @@
       flex-shrink: 0;
     }
 
-    .news-heading { font-size: 14.5px; font-weight: 900; color: #fff; line-height: 1.25; }
-    .news-sub { font-size: 11.5px; color: #f1f5f9; margin-top: 2px; line-height: 1.35; }
+    .news-heading { font-size: 14px; font-weight: 800; line-height: 1.3; }
+    .news-sub { font-size: 11.5px; opacity: 0.9; margin-top: 3px; line-height: 1.35; }
 
     .infinite-stream-track {
-      height: 4px;
-      width: 100%;
-      background: var(--card-2);
-      position: relative;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
     .infinite-stream-glow {
-      position: absolute;
-      top: 0;
-      left: -45%;
       width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--purple-bright), var(--teal), transparent);
-      animation: infiniteStreamMove 2.8s linear infinite;
-      will-change: left;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: streamSlide 2.6s linear infinite;
     }
 
-    @keyframes infiniteStreamMove {
-      0% { left: -45%; }
-      100% { left: 100%; }
+    @keyframes streamSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(320%); }
     }
 
     .sec-head {
-      padding: 4px 16px 10px;
+      padding: 4px 16px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .sec-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--text);
-      display: flex;
-      align-items: center;
       gap: 8px;
     }
 
-    .sec-title::before {
-      content: "";
-      width: 3.5px;
-      height: 16px;
-      border-radius: 4px;
-      background: var(--purple-bright);
-    }
-
-    .sync-status { font-size: 11px; color: var(--teal); }
+    .sec-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .sync-status { font-size: 11px; color: var(--teal); font-weight: 700; }
 
     .games-grid {
-      padding: 0 16px 18px;
+      padding: 0 16px 14px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
@@ -491,41 +462,34 @@
     }
 
     .game-art {
-      height: 112px;
+      height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
+      font-size: 36px;
       position: relative;
-      overflow: hidden;
+      background-size: cover;
+      background-position: center;
     }
 
-    .game-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .art-mlbb { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 60%, #1e1b4b 100%); }
-    .art-pubg { background: linear-gradient(135deg, #d97706 0%, #7c2d12 65%, #1c1917 100%); }
+    .art-mlbb { background: linear-gradient(135deg, #1d4ed8, #0f172a); }
+    .art-pubg { background: linear-gradient(135deg, #b45309, #1c1917); }
 
     .game-count-chip {
       position: absolute;
       top: 8px;
       right: 8px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #fff;
-      font-size: 11px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #facc15;
+      font-size: 10px;
       font-weight: 800;
       padding: 2px 7px;
-      border-radius: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .game-foot {
-      padding: 10px 12px;
-      background: var(--card);
-      border-top: 1px solid var(--line);
+      padding: 10px;
       text-align: center;
       font-size: 13px;
       font-weight: 800;
@@ -533,21 +497,21 @@
     }
 
     .info-box {
-      margin: 12px 16px;
+      margin: 0 16px 14px;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 14px;
+      padding: 12px 14px;
       font-size: 12.5px;
+      color: var(--muted);
       line-height: 1.65;
-      color: var(--text);
     }
 
     .info-box-title {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--purple-bright);
-      margin-bottom: 6px;
+      color: var(--text);
+      margin-bottom: 4px;
     }
 
     .server-grid {
@@ -584,6 +548,38 @@
       font-size: 12.5px;
       font-weight: 800;
       color: var(--text);
+    }
+
+    .pubg-tile {
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: #141824;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pubg-tile:active { transform: scale(0.97); }
+
+    .pubg-tile .server-tile-top {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #d97706 0%, #92400e 60%, #1c1917 100%);
+    }
+
+    .pubg-tile .server-emoji { font-size: 32px; line-height: 1; }
+
+    .pubg-tile .server-tile-foot {
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+      background: #111827;
     }
 
     .cat-pills {
@@ -658,29 +654,19 @@
     }
 
     .pkg-item.selected .pkg-check { display: flex; }
-
-    .pkg-icon { font-size: 26px; margin: 4px 0; }
-
-    .pkg-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      margin-bottom: 4px;
-      word-break: break-word;
-    }
-
-    .pkg-mmk { font-size: 12px; font-weight: 900; color: var(--gold); }
+    .pkg-icon { font-size: 20px; }
+    .pkg-title { font-size: 11.5px; font-weight: 700; color: var(--text); line-height: 1.3; margin: 4px 0; }
+    .pkg-mmk { font-size: 12px; font-weight: 800; color: var(--gold); }
 
     .package-bar {
       position: fixed;
-      bottom: 0;
       left: 0;
       right: 0;
+      bottom: 0;
+      z-index: 40;
       background: var(--bottom-bar-bg);
       border-top: 1px solid var(--line);
-      padding: 12px 16px;
-      z-index: 25;
+      padding: 10px 16px;
     }
 
     .package-bar-inner {
@@ -692,28 +678,24 @@
     }
 
     .chat-circle-btn {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: var(--card-2);
       border: 1px solid var(--line);
-      color: var(--text);
-      font-size: 19px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--card);
+      font-size: 18px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .buy-main-btn {
       flex: 1;
-      height: 48px;
+      height: 44px;
       border-radius: 999px;
       border: none;
       background: var(--card-2);
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -726,8 +708,8 @@
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 60;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 80;
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -738,82 +720,50 @@
     .sheet-panel {
       width: 100%;
       max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
       background: var(--card);
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      border-top: 1.5px solid var(--line);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
       padding: 14px 16px 26px;
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     .sheet-handle {
-      width: 42px;
+      width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: var(--muted);
-      opacity: 0.45;
-      margin: 0 auto 12px;
+      background: rgba(148, 163, 184, 0.45);
+      margin: 0 auto 10px;
     }
 
-    .sheet-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+    .sheet-title { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
 
-    .summary-box {
+    .summary-box, .total-row, .player-card {
       background: var(--card-2);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .summary-box, .total-row, .player-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
     }
 
-    .qty-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--input-bg);
-      padding: 5px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-    }
+    .qty-box { display: flex; align-items: center; gap: 10px; }
 
     .qty-btn {
-      background: none;
-      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
       color: var(--text);
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
-      width: 22px;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 4px 14px;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .player-card {
-      background: var(--card-2);
-      border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .player-card.verified { border-color: var(--green); }
-
-    .player-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
     }
 
     .how-find-link {
@@ -823,33 +773,27 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: underline;
     }
 
-    .id-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
+    .id-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
 
     .app-input {
       width: 100%;
       background: var(--input-bg);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
+      margin-top: 8px;
       outline: none;
-      margin-bottom: 8px;
     }
 
-    .app-input:focus { border-color: var(--purple-bright); }
-
     .verify-preview {
-      background: var(--input-bg);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      border-radius: 11px;
       padding: 8px 10px;
       font-size: 12px;
       color: var(--green);
-      margin-top: 2px;
+      margin-top: 6px;
     }
 
     .confirm-btn {
@@ -1159,42 +1103,10 @@
 
     .toast.show { transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
-        .pubg-tile {
-      display: flex;
-      flex-direction: column;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      background: #141824;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .pubg-tile:active {
-      transform: scale(0.97);
-    }
-    .pubg-tile .server-tile-top {
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(180deg, #d97706 0%, #92400e 60%, #1c1917 100%);
-    }
-    .pubg-tile .server-emoji {
-      font-size: 32px;
-      line-height: 1;
-    }
-    .pubg-tile .server-tile-foot {
-      padding: 10px 8px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: #f8fafc;
-      background: #111827;
-    }
-    
   </style>
 </head>
 <body>
+  <div class="game-bg-watermark" id="gameBgWatermark"></div>
   <div id="toast" class="toast">Copied!</div>
 
   <div class="app-shell">
@@ -1232,19 +1144,17 @@
         </div>
       </header>
 
-      <!-- AUTO-SCROLLING & COPY-PROTECTED TICKER -->
       <div class="ticker-wrap no-copy-zone" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;">
         <div class="ticker-box">
           <span>📢</span>
           <div class="ticker-viewport">
             <div class="ticker-marquee" id="tickerText">
-              SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ MLBB Diamonds & PUBG UC များကို MMK ဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။
+              SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ MLBB Diamonds &amp; PUBG UC များကို MMK ဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SWIPEABLE + AUTO GAME UPDATE SLIDER (NO "AUTO" TEXT) -->
       <section class="update-news-wrap no-copy-zone" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;">
         <div class="update-news-card" id="updateNewsCard"
           ontouchstart="onNewsTouchStart(event)"
@@ -1264,8 +1174,8 @@
               <img id="newsImgThumb" class="news-img-thumb hidden" alt="Update Image" />
               <div class="news-art-icon" id="newsIcon">💎</div>
               <div>
-                <div class="news-heading" id="newsTitle">MLBB Weekly Pass & Skin Patch</div>
-                <div class="news-sub" id="newsDesc">လက်ရှိ Event & Patch Update များအတွက် MMK Package များ အသင့်ရှိပါသည်။</div>
+                <div class="news-heading" id="newsTitle">MLBB Weekly Pass &amp; Skin Patch</div>
+                <div class="news-sub" id="newsDesc">လက်ရှိ Event &amp; Patch Update များအတွက် MMK Package များ အသင့်ရှိပါသည်။</div>
               </div>
             </div>
           </div>
@@ -1285,7 +1195,7 @@
           <div class="game-art art-mlbb" id="mlbbHomeArt">💎<span class="game-count-chip" id="mlbbPkgCount">0</span></div>
           <div class="game-foot">Mobile Legends</div>
         </div>
-            <div class="game-card" onclick="openPubgServersView()">
+        <div class="game-card" onclick="openPubgServersView()">
           <div class="game-art art-pubg" id="pubgHomeArt">🔫<span class="game-count-chip" id="pubgPkgCount">0</span></div>
           <div class="game-foot">PUBG Mobile</div>
         </div>
@@ -1299,12 +1209,11 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 2: MLBB SERVER SELECT ==================== -->
+    <!-- ==================== VIEW 2A: MLBB SERVER SELECT ==================== -->
     <div id="view-mlbb-servers" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <span id="pkgGameLogoBadge" class="game-logo-badge game-logo-mlbb ...">ML</span>
-        
+        <span id="mlbbGameLogoBadge" class="game-logo-badge game-logo-mlbb">ML</span>
         <div class="sub-title">Mobile Legends</div>
       </div>
 
@@ -1317,9 +1226,12 @@
 
       <div class="server-grid" id="mlbbServerGrid"></div>
     </div>
+
+    <!-- ==================== VIEW 2B: PUBG SERVER SELECT ==================== -->
     <div id="view-pubg-servers" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
+        <span class="game-logo-badge game-logo-pubg">PUBG</span>
         <div class="sub-title">PUBG Mobile</div>
       </div>
 
@@ -1330,7 +1242,7 @@
         <div>ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
       </div>
 
-            <div class="server-grid" id="pubgServerGrid">
+      <div class="server-grid" id="pubgServerGrid">
         <div class="server-tile pubg-tile" onclick="selectPubgServer('Global Server')">
           <div class="server-tile-top">
             <span class="server-emoji">🌐</span>
@@ -1343,9 +1255,9 @@
           </div>
           <div class="server-tile-foot">Taiwan Server</div>
         </div>
-            </div>     </div>
-      
-    
+      </div>
+    </div>
+
     <!-- ==================== VIEW 3: PACKAGE GRID (MMK ONLY) ==================== -->
     <div id="view-packages" class="hidden">
       <div class="sub-topbar">
@@ -1449,7 +1361,7 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 5: ORDER HISTORY (READ-ONLY) ==================== -->
+    <!-- ==================== VIEW 5: ORDER HISTORY ==================== -->
     <div id="view-history" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
@@ -1619,14 +1531,14 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: GIVEAWAY RULES ==================== -->
+  <!-- ==================== MODALS & SHEETS ==================== -->
   <div id="giveawayRulesModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'giveawayRulesModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title" id="gwModalTitle">Giveaway Rules</div>
       <img id="gwModalImg" class="giveaway-img hidden" alt="Giveaway Banner" />
       <div class="detail-box" style="margin-bottom: 12px;">
-        <div class="info-box-title">Schedule & Status</div>
+        <div class="info-box-title">Schedule &amp; Status</div>
         <div id="gwModalSchedule" style="font-size:12.5px; color:var(--teal); font-weight:700;"></div>
       </div>
       <div class="detail-box" style="margin-bottom: 14px;">
@@ -1637,7 +1549,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: FORGOT PASSWORD + ADMIN RECOVERY CODE ==================== -->
   <div id="forgotPassModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'forgotPassModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1653,7 +1564,6 @@
     </div>
   </div>
 
-  <!-- ==================== BOTTOM SHEET: ORDER SUMMARY & ID CHECK ==================== -->
   <div id="orderSheet" class="sheet-backdrop" onclick="onBackdropClick(event, 'orderSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1704,1141 +1614,124 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: HOW TO FIND ID ==================== -->
   <div id="howIdModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'howIdModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title">How to find ID?</div>
-
-      <div class="detail-box" style="margin-bottom:10px;">
-        <div class="info-box-title">💎 Mobile Legends (User ID & Zone ID)</div>
-        <div style="font-size:12.5px; line-height:1.6; color:var(--text);">
-          ဂိမ်းထဲဝင်ပြီး အပေါ်ဘယ်ဘက်ထောင့်ရှိ <strong>Avatar Profile</strong> ကို နှိပ်ပါ။<br/>
-          နာမည်အောက်ရှိ ဂဏန်းများမှာ <strong>User ID (123456789)</strong> ဖြစ်ပြီး ကွင်းစကွင်းပိတ်ထဲရှိ ဂဏန်း ၄ လုံးမှာ <strong>Zone ID (1234)</strong> ဖြစ်ပါသည်။
-        </div>
+      <div class="detail-box" style="margin-bottom:14px; font-size:13px; line-height:1.65;">
+        <div><strong>MLBB:</strong> Profile ကို နှိပ်ပြီး Avatar ဘေးရှိ <code>User ID (Zone ID)</code> ကို ကြည့်ပါ။</div>
+        <div style="margin-top:6px;"><strong>PUBG Mobile:</strong> Profile ကို နှိပ်ပြီး Name အောက်ရှိ <code>Character ID</code> ကို ကြည့်ပါ။</div>
       </div>
-
-      <div class="detail-box" style="margin-bottom:14px;">
-        <div class="info-box-title">🔫 PUBG Mobile (Character / Player ID)</div>
-        <div style="font-size:12.5px; line-height:1.6; color:var(--text);">
-          LOBBY ရှိ <strong>Profile</strong> ထဲဝင်ပါ။ <strong>Basic Info</strong> အောက်တွင် <strong>UID / Character ID</strong> ကို တွေ့ရှိနိုင်ပါသည်။
-        </div>
-      </div>
-
       <button type="button" class="confirm-btn" onclick="closeModal('howIdModal')">Close</button>
     </div>
   </div>
 
-  <!-- ==================== MODAL: SUPPORT MESSAGE ==================== -->
   <div id="supportModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'supportModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title">Admin Contact</div>
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-        ဈေးနှုန်း၊ Server သို့မဟုတ် Order နှင့်ပတ်သက်ပြီး Admin ထံ ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။
-      </p>
-      <textarea id="supportMsgInput" rows="3" class="app-input" placeholder="ဥပမာ - Weekly Pass ဘယ်နှစ်ကြိမ် Stack ဝယ်လို့ရလဲဗျ..."></textarea>
-      <button type="button" class="confirm-btn" onclick="sendSupportToTg()">✈️ Telegram Admin သို့ ပို့ရန်</button>
+      <textarea id="supportMsgInput" class="app-input" rows="3" placeholder="မေးမြန်းလိုသည်များ ရေးပါ..."></textarea>
+      <button type="button" class="confirm-btn" style="margin-top:10px;" onclick="sendSupportToTg()">Send via Telegram</button>
     </div>
   </div>
 
   <script>
-    // Put real game image URLs/paths here if you have local/hosted MLBB & PUBG cover images:
-    const MLBB_ART_IMG = "MLBB.jpg";
-const PUBG_ART_IMG = "PUBG.jpg";
-
-const MLBB_BG_IMG = "MLBB.bg.jpg";
-const PUBG_BG_IMG = "PUBG.bg.jpg";
-
-    
-
-    const TG_USERNAME = "safezonegamingofficial";
-    const SOCIAL_LINKS = {
+    const FIREBASE_DB_URL = window.FIREBASE_DB_URL || "";
+    const SHEET_CSV_URL = window.SHEET_CSV_URL || "";
+    const TG_USERNAME = window.TG_USERNAME || "safezonegamingofficial";
+    const SOCIAL_LINKS = window.SOCIAL_LINKS || {
       tg: "https://t.me/safezonegamingofficial",
-      fb: "https://www.facebook.com/safezonegamingstore",
-      tt: "https://www.tiktok.com/@safezonegamingstore"
+      fb: "https://facebook.com",
+      tt: "https://tiktok.com"
     };
-
-    const FIREBASE_DB_URL = "https://safezone-store-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
-
-    const ADMIN_RECOVERY_CODES = [
-      "SZR-1001", "SZR-1002", "SZR-1003", "SZR-1004", "SZR-1005",
-      "SZR-2001", "SZR-2002", "SZR-2003", "SZR-2004", "SZR-2005",
-      "SZR-3001", "SZR-3002", "SZR-3003", "SZR-3004", "SZR-3005"
+    const ADMIN_RECOVERY_CODES = window.ADMIN_RECOVERY_CODES || ["SZR-1001", "SZR-1002", "SZR-1003"];
+    const MLBB_SERVERS = window.MLBB_SERVERS || [
+      { id: "Normal Server", badge: "ML", label: "Normal Server" },
+      { id: "SG / MY Server", badge: "SG", label: "SG / MY Server" }
     ];
-
-    const MLBB_SERVERS = [
-      { id: "Normal Server", label: "Normal Server", badge: "🌐+🇲🇲" },
-      { id: "Malaysia Server", label: "Malaysia Server", badge: "🇲🇾" },
-      { id: "Singapore Server", label: "Singapore Server", badge: "🇸🇬" },
-      { id: "Philippines Server", label: "Philippines Server", badge: "🇵🇭" },
-      { id: "Indonesia Server", label: "Indonesia Server", badge: "🇮🇩" },
-      { id: "Russia Server", label: "Russia Server", badge: "🇷🇺" }
-    ];
-
-    const DEFAULT_GAME_NEWS = [
+    const DEFAULT_GAME_NEWS = window.DEFAULT_GAME_NEWS || [
       {
-        badge: "MLBB UPDATE",
+        badge: "GAME UPDATE NEWS",
         icon: "💎",
-        imageUrl: MLBB_ART_IMG,
         visClass: "news-vis-1",
         targetGame: "MLBB",
         mm: { title: "MLBB Weekly Pass & Skin Patch", desc: "လက်ရှိ Event & Patch Update များအတွက် MMK Package များ အသင့်ရှိပါသည်။" },
-        en: { title: "MLBB Weekly Pass & Skin Patch", desc: "MMK packages ready for active events and patch updates." }
+        en: { title: "MLBB Weekly Pass & Skin Patch", desc: "MMK packages are ready for current events and patches." }
       },
       {
         badge: "PUBG MOBILE",
         icon: "🔫",
-        imageUrl: PUBG_ART_IMG,
         visClass: "news-vis-2",
         targetGame: "PUBG",
-        mm: { title: "PUBG UC & Royale Pass Update", desc: "Global Server နှင့် Taiwan Server Top-Up များ အမြန်ဝန်ဆောင်မှု ပေးနေပါသည်။" },
-        en: { title: "PUBG UC & Royale Pass Update", desc: "Fast top-up available for Global and Taiwan servers." }
-      },
-      {
-        badge: "STORE NOTICE",
-        icon: "⚡",
-        imageUrl: "",
-        visClass: "news-vis-3",
-        targetGame: "",
-        mm: { title: "KBZPay & WavePay Instant Check", desc: "ငွေလွှဲပြီး Screenshot တင်၍ Order ID ဖြင့် အမြန်စစ်ဆေးနိုင်ပါသည်။" },
-        en: { title: "KBZPay & WavePay Instant Check", desc: "Transfer via KBZPay/WavePay, attach receipt, and track orders." }
+        mm: { title: "PUBG Global & Taiwan UC", desc: "Global Server နှင့် Taiwan Server အတွက် UC Package များ ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။" },
+        en: { title: "PUBG Global & Taiwan UC", desc: "Choose UC packages for Global and Taiwan servers." }
       }
     ];
 
+    let lang = localStorage.getItem("sz_lang") || "MM";
+    let themeMode = localStorage.getItem("sz_theme_mode") || "dark";
+    let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
+    let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
+    let allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_store_v1") || "{}");
+    let usedRecoveryCodes = JSON.parse(localStorage.getItem("sz_used_recovery_codes_v1") || "[]");
+    let adminGiveaways = [];
     let allItems = [];
     let currentGame = "MLBB";
-    let currentServer = "Normal Server";
+    let currentServer = "";
     let currentCatFilter = "ALL";
     let selectedPkg = null;
     let orderQty = 1;
     let paymentMethod = "KBZPay";
     let screenshotDataUrl = "";
-    let lang = localStorage.getItem("sz_lang_v1") || "MM";
-    let themeMode = localStorage.getItem("sz_theme_v1") || "dark";
-
     let gameNewsList = [...DEFAULT_GAME_NEWS];
     let currentNewsIdx = 0;
-    let newsAutoTimer = null;
-    let newsReadingPause = false;
     let newsTouchStartX = 0;
-
-    let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
-    let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
-    let usedRecoveryCodes = JSON.parse(localStorage.getItem("sz_used_recovery_codes_v1") || "[]");
-    let allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_by_user_v1") || "{}");
-    let bannedPhonesMap = {};
-    let adminGiveaways = [];
-    let currentAnnouncement = null;
-    let adminInboxList = [];
-
-    let seenInboxSig = localStorage.getItem("sz_seen_inbox_sig") || "";
-    let seenGiveawaySig = localStorage.getItem("sz_seen_giveaway_sig") || "";
-    let seenHistorySig = localStorage.getItem("sz_seen_history_sig") || "";
-
-    let lastNotiToastSig = "";
-    let syncInFlight = false;
-    let sseSource = null;
-    let sseReconnectTimer = null;
-
-    function applyGameImagesToHome() {
-      const mlbbArt = document.getElementById("mlbbHomeArt");
-      const pubgArt = document.getElementById("pubgHomeArt");
-      if (mlbbArt && MLBB_ART_IMG) {
-        mlbbArt.innerHTML = `<img src="${MLBB_ART_IMG}" alt="Mobile Legends" /><span class="game-count-chip" id="mlbbPkgCount">0</span>`;
-      }
-      if (pubgArt && PUBG_ART_IMG) {
-        pubgArt.innerHTML = `<img src="${PUBG_ART_IMG}" alt="PUBG Mobile" /><span class="game-count-chip" id="pubgPkgCount">0</span>`;
-      }
-    }
-
-        function applyGameTheme(gameOrNone) {
-      document.body.classList.remove("game-theme-mlbb", "game-theme-pubg");
-      const badge = document.getElementById("pkgGameLogoBadge");
-
-      if (gameOrNone === "MLBB") {
-        document.body.classList.add("game-theme-mlbb");
-        if (badge && MLBB_ART_IMG) {
-          badge.style.background = "transparent";
-          badge.style.padding = "0";
-          badge.style.overflow = "hidden";
-          badge.innerHTML = `<img src="${MLBB_ART_IMG}" alt="MLBB" style="width:100%;height:100%;object-fit:cover;border-radius:9px;display:block;" />`;
-        }
-      } else if (gameOrNone === "PUBG") {
-        document.body.classList.add("game-theme-pubg");
-        if (badge && PUBG_ART_IMG) {
-          badge.style.background = "transparent";
-          badge.style.padding = "0";
-          badge.style.overflow = "hidden";
-          badge.innerHTML = `<img src="${PUBG_ART_IMG}" alt="PUBG" style="width:100%;height:100%;object-fit:cover;border-radius:9px;display:block;" />`;
-        }
-      } else if (badge) {
-        badge.style.background = "";
-        badge.style.padding = "";
-        badge.style.overflow = "";
-        badge.innerHTML = "ML";
-      }
-        }
-    
-
-    function phoneKey(phone) {
-      return (phone || "").replace(/[^\d]/g, "");
-    }
-
-    async function fbGet(path) {
-      const res = await fetch(`${FIREBASE_DB_URL}${path}.json?nocache=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error("Firebase GET failed");
-      return res.json();
-    }
-
-    async function fbPut(path, data) {
-      const res = await fetch(`${FIREBASE_DB_URL}${path}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("Firebase PUT failed");
-      return res.json();
-    }
-
-    function renderGameNewsSlide(idx) {
-      if (!gameNewsList.length) return;
-      currentNewsIdx = ((idx % gameNewsList.length) + gameNewsList.length) % gameNewsList.length;
-      const item = gameNewsList[currentNewsIdx];
-      const visEl = document.getElementById("updateNewsVisual");
-      const badgeEl = document.getElementById("newsBadge");
-      const iconEl = document.getElementById("newsIcon");
-      const imgEl = document.getElementById("newsImgThumb");
-      const titleEl = document.getElementById("newsTitle");
-      const descEl = document.getElementById("newsDesc");
-
-      if (visEl) {
-        visEl.classList.remove("news-vis-1", "news-vis-2", "news-vis-3");
-        visEl.classList.add(item.visClass || "news-vis-1");
-      }
-      if (badgeEl) badgeEl.textContent = item.badge || "GAME UPDATE";
-
-      if (item.imageUrl) {
-        if (imgEl) {
-          imgEl.src = item.imageUrl;
-          imgEl.classList.remove("hidden");
-        }
-        if (iconEl) iconEl.classList.add("hidden");
-      } else {
-        if (imgEl) imgEl.classList.add("hidden");
-        if (iconEl) {
-          iconEl.classList.remove("hidden");
-          iconEl.textContent = item.icon || "🎮";
-        }
-      }
-
-      const txt = lang === "EN" ? (item.en || item.mm) : (item.mm || item.en);
-      if (titleEl) titleEl.textContent = (txt && txt.title) || "";
-      if (descEl) descEl.textContent = (txt && txt.desc) || "";
-    }
-
-    function nextNewsSlide(e) {
-      if (e) e.stopPropagation();
-      renderGameNewsSlide(currentNewsIdx + 1);
-    }
-
-    function prevNewsSlide(e) {
-      if (e) e.stopPropagation();
-      renderGameNewsSlide(currentNewsIdx - 1);
-    }
-
-    function onNewsTouchStart(e) {
-      if (e.touches && e.touches.length) {
-        newsTouchStartX = e.touches[0].clientX;
-        newsReadingPause = true;
-      }
-    }
-
-    function onNewsTouchEnd(e) {
-      newsReadingPause = false;
-      if (!e.changedTouches || !e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - newsTouchStartX;
-      if (Math.abs(dx) > 36) {
-        if (dx < 0) renderGameNewsSlide(currentNewsIdx + 1);
-        else renderGameNewsSlide(currentNewsIdx - 1);
-      }
-    }
-
-    function pauseNewsForRead(isPaused) {
-      newsReadingPause = !!isPaused;
-    }
-    function openPubgServersView() {
-      document.querySelectorAll("[id^='view-']").forEach((el) => {
-        el.classList.add("hidden");
-      });
-      const pubgView = document.getElementById("view-pubg-servers");
-      if (pubgView) {
-        pubgView.classList.remove("hidden");
-      }
-      if (typeof applyGameTheme === "function") {
-        applyGameTheme("PUBG");
-      }
-    }
-
-    function selectPubgServer(serverName) {
-      document.querySelectorAll("[id^='view-']").forEach((el) => {
-        el.classList.add("hidden");
-      });
-      const pkgView = document.getElementById("view-packages");
-      if (pkgView) {
-        pkgView.classList.remove("hidden");
-      }
-      if (typeof openGamePage === "function") {
-        openGamePage("PUBG", serverName);
-      }
-    }
-    
-    function startNewsAutoSlide() {
-      if (newsAutoTimer) clearInterval(newsAutoTimer);
-      newsAutoTimer = setInterval(() => {
-        if (newsReadingPause) return;
-        if (!document.getElementById("view-home").classList.contains("hidden")) {
-          renderGameNewsSlide(currentNewsIdx + 1);
-        }
-      }, 6500);
-    }
-
-    function onUpdateNewsTap() {
-      const item = gameNewsList[currentNewsIdx];
-      if (item && item.targetGame) {
-        openGamePage(item.targetGame);
-      }
-    }
-
-    function rebuildGameNewsFromRemote(remoteNews) {
-      const merged = [...DEFAULT_GAME_NEWS];
-      if (remoteNews && typeof remoteNews === "object") {
-        const extra = Object.values(remoteNews)
-          .filter(x => x && (x.title || x.desc || x.imageUrl))
-          .map((x, i) => ({
-            badge: x.badge || "GAME UPDATE",
-            icon: x.icon || "🖼️",
-            imageUrl: x.imageUrl || "",
-            visClass: `news-vis-${(i % 3) + 1}`,
-            targetGame: x.targetGame || "",
-            mm: { title: x.title || "Game Update", desc: x.desc || "" },
-            en: { title: x.titleEn || x.title || "Game Update", desc: x.descEn || x.desc || "" }
-          }));
-        if (extra.length > 0) {
-          gameNewsList = [...extra, ...merged];
-          renderGameNewsSlide(0);
-          return;
-        }
-      }
-      gameNewsList = merged;
-      renderGameNewsSlide(currentNewsIdx);
-    }
-
-    function isGiveawayScheduleStarted(g) {
-      if (!g || !g.startDate) return true;
-      const startTs = new Date(g.startDate).getTime();
-      if (isNaN(startTs)) return true;
-      return Date.now() >= startTs;
-    }
-
-    function isGiveawayEnded(g) {
-      if (!g) return false;
-      if ((g.status || "").toLowerCase() === "ended") return true;
-      if (g.endDate) {
-        const endTs = new Date(g.endDate).getTime();
-        if (!isNaN(endTs) && Date.now() > endTs) return true;
-      }
-      return false;
-    }
-
-    function getActiveScheduledGiveaways() {
-      return (adminGiveaways || []).filter(g => g && g.published !== false && isGiveawayScheduleStarted(g));
-    }
-
-    function getInboxSignature() {
-      const annPart = currentAnnouncement
-        ? `${currentAnnouncement.updatedAt || ""}|${currentAnnouncement.ticker || ""}|${currentAnnouncement.noticeTitle || ""}|${currentAnnouncement.noticeBody || ""}`
-        : "";
-      const listPart = adminInboxList
-        .map(x => `${x.id || ""}|${x.updatedAt || x.createdAt || ""}|${x.title || ""}|${x.body || ""}`)
-        .join(";");
-      return `${annPart}##${listPart}`;
-    }
-
-    function getGiveawaySignature() {
-      return getActiveScheduledGiveaways()
-        .map(g => `${g.id || g.title || ""}|${g.updatedAt || g.createdAt || ""}|${isGiveawayEnded(g) ? "ended" : "active"}`)
-        .join(";");
-    }
-
-    function getHistorySignature() {
-      const orders = getMyOrders();
-      return orders
-        .map(o => `${o.id}|${o.status}|${o.updatedAt || o.createdAt || ""}`)
-        .join(";");
-    }
-
-    function setBadgeUI(badgeEl, btnEl, menuPillEl, menuArrowEl, count) {
-      const exactCount = Math.max(0, Number(count || 0));
-      const hasNew = exactCount > 0;
-      if (badgeEl) {
-        badgeEl.textContent = String(exactCount);
-        badgeEl.classList.toggle("hidden", !hasNew);
-      }
-      if (btnEl) {
-        btnEl.classList.toggle("has-noti", hasNew);
-      }
-      if (menuPillEl) {
-        menuPillEl.textContent = String(exactCount);
-        menuPillEl.classList.toggle("hidden", !hasNew);
-      }
-      if (menuArrowEl) {
-        menuArrowEl.classList.toggle("hidden", hasNew);
-      }
-    }
-
-    function updateNotiIndicators() {
-      const inboxSig = getInboxSignature();
-      const hasInboxData = !!(currentAnnouncement && (currentAnnouncement.updatedAt || currentAnnouncement.noticeBody || currentAnnouncement.ticker)) || adminInboxList.length > 0;
-      const inboxCount = (hasInboxData && inboxSig !== seenInboxSig)
-        ? Math.max(1, adminInboxList.length)
-        : 0;
-
-      const scheduledGw = getActiveScheduledGiveaways();
-      const gwSig = getGiveawaySignature();
-      const giveawayCount = (scheduledGw.length > 0 && gwSig !== seenGiveawaySig)
-        ? scheduledGw.length
-        : 0;
-
-      const myOrders = getMyOrders();
-      const updatedOrders = myOrders.filter(o => o.status && o.status !== "Pending");
-      const histSig = getHistorySignature();
-      const historyCount = (updatedOrders.length > 0 && histSig !== seenHistorySig)
-        ? updatedOrders.length
-        : 0;
-
-      setBadgeUI(
-        document.getElementById("inboxNotiBadge"),
-        document.getElementById("inboxTopBtn"),
-        document.getElementById("menuInboxNoti"),
-        document.getElementById("menuInboxArrow"),
-        inboxCount
-      );
-
-      setBadgeUI(
-        document.getElementById("giveawayNotiBadge"),
-        document.getElementById("giveawayTopBtn"),
-        document.getElementById("menuGiveawayNoti"),
-        document.getElementById("menuGiveawayArrow"),
-        giveawayCount
-      );
-
-      setBadgeUI(
-        document.getElementById("historyNotiBadge"),
-        document.getElementById("historyTopBtn"),
-        document.getElementById("menuHistoryNoti"),
-        document.getElementById("menuHistoryArrow"),
-        historyCount
-      );
-
-      const liveSig = `${inboxCount}|${giveawayCount}|${historyCount}`;
-      if ((inboxCount > 0 || giveawayCount > 0 || historyCount > 0) && liveSig !== lastNotiToastSig) {
-        lastNotiToastSig = liveSig;
-        showToast(lang === "MM" ? "🔔 Noti အသစ် ရောက်ရှိပါပြီ" : "🔔 New notification arrived");
-      }
-    }
-
-    function renderInboxArea() {
-      const box = document.getElementById("inboxContainer");
-      if (!box) return;
-
-      const cards = [];
-
-      if (adminInboxList.length > 0) {
-        adminInboxList.forEach(item => {
-          cards.push(`
-            <div class="order-card">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:13.5px;">${item.title || "📢 Admin Notice"}</strong>
-                <span class="status-tag st-done">${item.tag || "New"}</span>
-              </div>
-              <p style="font-size:12.5px; color:var(--text); margin-top:8px; line-height:1.55;">${item.body || ""}</p>
-            </div>
-          `);
-        });
-      }
-
-      const nTitle = (currentAnnouncement && currentAnnouncement.noticeTitle) || "⚡ Service & Network Notice";
-      const nBody = (currentAnnouncement && currentAnnouncement.noticeBody)
-        || "ပုံမှန်အားဖြင့် 5–15 မိနစ်အတွင်း ထည့်သွင်းပေးပါသည်။ လိုင်းအခက်အခဲ သို့မဟုတ် Server ကြန့်ကြာချိန်များရှိပါက ဤနေရာတွင် ကြေညာချက်များ ထည့်သွင်းဖော်ပြပေးပါမည်။";
-
-      cards.push(`
-        <div class="order-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13.5px;">${nTitle}</strong>
-            <span class="status-tag st-done">Info</span>
-          </div>
-          <p style="font-size:12.5px; color:var(--text); margin-top:8px; line-height:1.55;">${nBody}</p>
-        </div>
-      `);
-
-      box.innerHTML = cards.join("");
-    }
-
-    function applyAnnouncementUI(ann) {
-      if (!ann || typeof ann !== "object") return;
-      currentAnnouncement = ann;
-      const tickerEl = document.getElementById("tickerText");
-
-      if (ann.ticker && tickerEl && tickerEl.textContent !== ann.ticker) {
-        tickerEl.textContent = ann.ticker;
-        tickerEl.style.animation = "none";
-        void tickerEl.offsetWidth;
-        tickerEl.style.animation = "";
-      }
-      renderInboxArea();
-    }
-
-    function renderGiveawayArea() {
-      const box = document.getElementById("giveawayContainer");
-      if (!box) return;
-      const visibleList = getActiveScheduledGiveaways();
-      window.__visibleGiveaways = visibleList;
-
-      if (!visibleList.length) {
-        box.innerHTML = `
-          <div class="empty-state">
-            <div style="font-size:38px; margin-bottom:10px;">🎁</div>
-            <div style="font-weight:700; color:var(--text); margin-bottom:4px;">
-              ${lang === "MM" ? "Giveaway အစီအစဉ် မရှိသေးပါ" : "No Active Giveaway Yet"}
-            </div>
-            <div style="font-size:12.5px;">
-              ${lang === "MM" ? "သတ်မှတ်ရက် ရောက်သည့်အခါ ဤနေရာတွင် ပေါ်လာပါမည်။" : "Updates will appear here once scheduled."}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      box.innerHTML = visibleList.map((g, idx) => {
-        const ended = isGiveawayEnded(g);
-        const chipText = ended ? (lang === "MM" ? "End Giveaway" : "End Giveaway") : (g.status || "Active");
-        const imgHtml = g.imageUrl ? `<img src="${g.imageUrl}" class="giveaway-img" alt="Giveaway" />` : "";
-        return `
-          <div class="giveaway-card" onclick="openGiveawayRulesModal(${idx})">
-            <div class="giveaway-banner">
-              <span class="ended-chip">${chipText}</span>
-              ${imgHtml}
-              <div style="font-size: 17px; font-weight: 900; color: #facc15;">${g.title || "Giveaway"}</div>
-              <div style="font-size: 12.5px; color: #f3e8ff; margin-top: 4px;">${g.subtitle || ""}</div>
-            </div>
-            <div style="padding: 12px 14px; font-size: 12px; color: var(--muted); display:flex; justify-content:space-between; align-items:center;">
-              <span>${g.detail || (lang === "MM" ? "စည်းမျဉ်းကြည့်ရန် ပုံကိုနှိပ်ပါ" : "Tap card to view rules")}</span>
-              <span style="color:var(--purple-bright); font-weight:800;">${lang === "MM" ? "Rules ›" : "Rules ›"}</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openGiveawayRulesModal(idx) {
-      const g = (window.__visibleGiveaways || [])[idx];
-      if (!g) return;
-      document.getElementById("gwModalTitle").textContent = g.title || "Giveaway Rules";
-      const imgEl = document.getElementById("gwModalImg");
-      if (g.imageUrl) {
-        imgEl.src = g.imageUrl;
-        imgEl.classList.remove("hidden");
-      } else {
-        imgEl.classList.add("hidden");
-      }
-      const ended = isGiveawayEnded(g);
-      const schedTxt = [
-        g.startDate ? `Start: ${new Date(g.startDate).toLocaleString()}` : "",
-        g.endDate ? `End: ${new Date(g.endDate).toLocaleString()}` : "",
-        `Status: ${ended ? "End Giveaway" : (g.status || "Active")}`
-      ].filter(Boolean).join(" · ");
-      document.getElementById("gwModalSchedule").textContent = schedTxt;
-      document.getElementById("gwModalRules").textContent = g.rules || g.detail || (lang === "MM" ? "စည်းမျဉ်း မသတ်မှတ်ရသေးပါ။" : "No rules specified.");
-      document.getElementById("giveawayRulesModal").classList.add("open");
-    }
-
-    async function syncFromFirebase() {
-      if (syncInFlight) return;
-      syncInFlight = true;
-      try {
-        const [remoteUsers, remoteBanned, remoteOrders, remoteAnn, remoteGiveaways, remoteInbox, remoteNews] = await Promise.all([
-          fbGet("/users"),
-          fbGet("/bannedUsers"),
-          fbGet("/orders"),
-          fbGet("/announcements"),
-          fbGet("/giveaways"),
-          fbGet("/inboxNotices"),
-          fbGet("/gameNews")
-        ]);
-
-        if (remoteAnn) {
-          applyAnnouncementUI(remoteAnn);
-        } else {
-          currentAnnouncement = null;
-          renderInboxArea();
-        }
-
-        if (remoteInbox && typeof remoteInbox === "object") {
-          adminInboxList = Object.entries(remoteInbox).map(([id, v]) => ({ id, ...(v || {}) }));
-        } else {
-          adminInboxList = [];
-        }
-        renderInboxArea();
-
-        if (remoteGiveaways && typeof remoteGiveaways === "object") {
-          adminGiveaways = Object.entries(remoteGiveaways)
-            .map(([id, v]) => ({ id, ...(v || {}) }))
-            .filter(x => x && x.published !== false);
-        } else {
-          adminGiveaways = [];
-        }
-        renderGiveawayArea();
-
-        rebuildGameNewsFromRemote(remoteNews);
-
-        if (remoteUsers && typeof remoteUsers === "object") {
-          Object.values(remoteUsers).forEach(u => {
-            if (u && u.phone) {
-              usersDb[u.phone] = {
-                name: u.name || "Player",
-                phone: u.phone,
-                passHash: u.passHash || ""
-              };
-            }
-          });
-          localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
-        }
-
-        bannedPhonesMap = (remoteBanned && typeof remoteBanned === "object") ? remoteBanned : {};
-
-        if (activeSessionPhone && isPhoneBanned(activeSessionPhone)) {
-          activeSessionPhone = "";
-          localStorage.removeItem("sz_active_session_phone");
-          showToast("ဤအကောင့်ကို Admin မှ Ban ထားပါသည်");
-        }
-
-        if (remoteOrders && typeof remoteOrders === "object") {
-          const grouped = {};
-          Object.values(remoteOrders).forEach(o => {
-            if (!o || !o.ownerPhone) return;
-            if (!grouped[o.ownerPhone]) grouped[o.ownerPhone] = [];
-            grouped[o.ownerPhone].push(o);
-          });
-          Object.keys(grouped).forEach(ph => {
-            grouped[ph].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            allOrdersStore[ph] = grouped[ph];
-          });
-          localStorage.setItem("sz_orders_by_user_v1", JSON.stringify(allOrdersStore));
-        }
-
-        syncCustomerUI();
-        updateNotiIndicators();
-        if (!document.getElementById("view-history").classList.contains("hidden")) {
-          renderOrderHistory();
-        }
-      } catch (e) {
-        updateNotiIndicators();
-      } finally {
-        syncInFlight = false;
-      }
-    }
-
-    function connectFirebaseStream() {
-      if (sseSource) {
-        try { sseSource.close(); } catch (e) {}
-        sseSource = null;
-      }
-      try {
-        const es = new EventSource(`${FIREBASE_DB_URL}/.json`);
-        const triggerSync = () => syncFromFirebase();
-        es.addEventListener("put", triggerSync);
-        es.addEventListener("patch", triggerSync);
-        es.onerror = () => {
-          try { es.close(); } catch (e) {}
-          sseSource = null;
-          if (!sseReconnectTimer) {
-            sseReconnectTimer = setTimeout(() => {
-              sseReconnectTimer = null;
-              connectFirebaseStream();
-              syncFromFirebase();
-            }, 1500);
-          }
-        };
-        sseSource = es;
-      } catch (e) {}
-    }
-
-    function bindWakeUpSyncEvents() {
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) {
-          connectFirebaseStream();
-          syncFromFirebase();
-        }
-      });
-      window.addEventListener("focus", () => {
-        connectFirebaseStream();
-        syncFromFirebase();
-      });
-      window.addEventListener("online", () => {
-        connectFirebaseStream();
-        syncFromFirebase();
-      });
-    }
-
-    function isPhoneBanned(phone) {
-      const key = phoneKey(phone);
-      return !!(key && bannedPhonesMap && bannedPhonesMap[key]);
-    }
-
-    function normalizePhone(raw) {
-      const digits = (raw || "").replace(/[^\d+]/g, "");
-      if (/^09\d{7,9}$/.test(digits)) return "+959" + digits.slice(2);
-      if (/^959\d{7,9}$/.test(digits)) return "+" + digits;
-      if (/^\+959\d{7,9}$/.test(digits)) return digits;
-      return "";
-    }
-
-    function simpleHash(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0).toString(16);
-    }
-
-    function getLoggedInUser() {
-      if (!activeSessionPhone || !usersDb[activeSessionPhone]) return null;
-      return usersDb[activeSessionPhone];
-    }
-
-    function applyAuthTabUI(mode) {
-      const isLogin = mode === "login";
-      document.getElementById("tabLogin").classList.toggle("active", isLogin);
-      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
-      document.getElementById("authLoginPanel").classList.toggle("hidden", !isLogin);
-      document.getElementById("authRegisterPanel").classList.toggle("hidden", isLogin);
-    }
-
-    function logoutDirectly() {
-      if (!getLoggedInUser()) return;
-      activeSessionPhone = "";
-      localStorage.removeItem("sz_active_session_phone");
-      applyAuthTabUI("login");
-      syncCustomerUI();
-      updateNotiIndicators();
-      showToast(lang === "MM" ? "အကောင့်မှ ထွက်ပြီးပါပြီ" : "Signed out");
-    }
-
-    async function registerAccount() {
-      const name = document.getElementById("regNameInput").value.trim() || "Player";
-      const phone = normalizePhone(document.getElementById("regPhoneInput").value.trim());
-      const pass = document.getElementById("regPassInput").value;
-      const pass2 = document.getElementById("regPassConfirmInput").value;
-
-      if (!phone) {
-        showToast("ဖုန်းနံပါတ်မှန် ဖြည့်ပါ (ဥပမာ - 09779877940)");
-        return;
-      }
-      if (isPhoneBanned(phone)) {
-        showToast("ဤဖုန်းနံပါတ်ကို Admin မှ Ban ထားပါသည်");
-        return;
-      }
-      if (!pass || pass.length < 4) {
-        showToast("Password အနည်းဆုံး 4 လုံး ထည့်ပါ");
-        return;
-      }
-      if (pass !== pass2) {
-        showToast("Password နှစ်ခု မတူညီပါ");
-        return;
-      }
-      if (usersDb[phone]) {
-        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ရှိပြီးသား ဖြစ်ပါသည် (Sign In ဝင်ပါ)");
-        applyAuthTabUI("login");
-        document.getElementById("loginPhoneInput").value = phone;
-        return;
-      }
-
-      const userObj = {
-        name,
-        phone,
-        passHash: simpleHash(phone + "::" + pass),
-        joinedAt: Date.now()
-      };
-
-      usersDb[phone] = userObj;
-      localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
-
-      activeSessionPhone = phone;
-      localStorage.setItem("sz_active_session_phone", phone);
-
-      try {
-        await fbPut(`/users/${phoneKey(phone)}`, userObj);
-      } catch (e) {}
-
-      document.getElementById("regPassInput").value = "";
-      document.getElementById("regPassConfirmInput").value = "";
-      syncCustomerUI();
-      updateNotiIndicators();
-      showToast("အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
-    }
-
-    async function loginWithPassword() {
-      const phone = normalizePhone(document.getElementById("loginPhoneInput").value.trim());
-      const pass = document.getElementById("loginPassInput").value;
-
-      if (!phone || !pass) {
-        showToast("ဖုန်းနံပါတ် နှင့် Password ဖြည့်ပါ");
-        return;
-      }
-
-      await syncFromFirebase();
-
-      if (isPhoneBanned(phone)) {
-        showToast("ဤဖုန်းနံပါတ်ကို Admin မှ Ban ထားပါသည်");
-        return;
-      }
-
-      const user = usersDb[phone];
-      if (!user) {
-        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိသေးပါ (Create Account နှိပ်ပါ)");
-        return;
-      }
-
-      if (user.passHash !== simpleHash(phone + "::" + pass)) {
-        showToast("Password မှားယွင်းနေပါသည်!");
-        return;
-      }
-
-      activeSessionPhone = phone;
-      localStorage.setItem("sz_active_session_phone", phone);
-      document.getElementById("loginPassInput").value = "";
-      syncCustomerUI();
-      updateNotiIndicators();
-      showToast("Sign In အောင်မြင်ပါသည်!");
-    }
-
-    function openForgotModal() {
-      const prePhone = document.getElementById("loginPhoneInput").value.trim();
-      if (prePhone) document.getElementById("fpPhoneInput").value = prePhone;
-      document.getElementById("forgotPassModal").classList.add("open");
-    }
-
-    function requestRecoveryCodeFromAdmin() {
-      const phoneRaw = document.getElementById("fpPhoneInput").value.trim();
-      const norm = normalizePhone(phoneRaw) || phoneRaw || "-";
-      const msg = `မင်္ဂလာပါ Admin၊ Password ပြန်ပြင်ရန် Recovery Code တောင်းခံပါသည်။\nPhone: ${norm}`;
-      window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    async function resetPasswordWithAdminCode() {
-      const phone = normalizePhone(document.getElementById("fpPhoneInput").value.trim());
-      const code = document.getElementById("fpAdminCodeInput").value.trim().toUpperCase();
-      const newPass = document.getElementById("fpNewPassInput").value;
-
-      if (!phone) {
-        showToast("အကောင့်ဖုန်းနံပါတ်မှန် ဖြည့်ပါ");
-        return;
-      }
-      if (!usersDb[phone]) {
-        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိပါ");
-        return;
-      }
-      if (!ADMIN_RECOVERY_CODES.includes(code)) {
-        showToast("Admin Recovery Code မှားယွင်းနေပါသည်");
-        return;
-      }
-      if (usedRecoveryCodes.includes(code)) {
-        showToast("ဤ Recovery Code ကို အသုံးပြုပြီးသား ဖြစ်ပါသည်");
-        return;
-      }
-      if (!newPass || newPass.length < 4) {
-        showToast("Password အသစ် အနည်းဆုံး 4 လုံး ထည့်ပါ");
-        return;
-      }
-
-      usersDb[phone].passHash = simpleHash(phone + "::" + newPass);
-      localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
-
-      try {
-        await fbPut(`/users/${phoneKey(phone)}/passHash`, usersDb[phone].passHash);
-      } catch (e) {}
-
-      usedRecoveryCodes.push(code);
-      localStorage.setItem("sz_used_recovery_codes_v1", JSON.stringify(usedRecoveryCodes));
-
-      activeSessionPhone = phone;
-      localStorage.setItem("sz_active_session_phone", phone);
-
-      document.getElementById("fpAdminCodeInput").value = "";
-      document.getElementById("fpNewPassInput").value = "";
-      closeModal("forgotPassModal");
-      syncCustomerUI();
-      updateNotiIndicators();
-      showToast("Password အသစ် ပြောင်းလဲပြီး အကောင့်ဝင်ပြီးပါပြီ!");
-    }
-
-    function getMyOrders(phoneOverride) {
-      const phone = phoneOverride || activeSessionPhone;
-      if (!phone) return [];
-      return allOrdersStore[phone] || [];
-    }
-
-    function saveMyOrders(list, phoneOverride) {
-      const phone = phoneOverride || activeSessionPhone;
-      if (!phone) return;
-      allOrdersStore[phone] = list;
-      localStorage.setItem("sz_orders_by_user_v1", JSON.stringify(allOrdersStore));
-    }
-
-    function syncCustomerUI() {
-      const user = getLoggedInUser();
-      const name = user ? (user.name || "Player") : "Guest";
-      const letter = name.charAt(0).toUpperCase() || "G";
-
-      document.getElementById("headerUserName").textContent = name;
-      document.getElementById("avatarLetter").textContent = letter;
-      document.getElementById("profileDisplayName").textContent = name;
-      document.getElementById("profileAvatarLetter").textContent = letter;
-      document.getElementById("profileAccountTag").textContent = user
-        ? `✓ Signed In · ${user.phone}`
-        : "Guest (Sign In or Create Account)";
-
-      document.getElementById("logoutMenuRow").classList.toggle("hidden", !user);
-      document.getElementById("activeSessionBox").classList.toggle("hidden", !user);
-      document.getElementById("authFormsCard").classList.toggle("hidden", !!user);
-      if (user) {
-        document.getElementById("activeSessionPhoneText").textContent = user.phone;
-      }
-    }
-
-    function applyThemeMode(mode) {
-      themeMode = mode === "light" ? "light" : "dark";
-      localStorage.setItem("sz_theme_v1", themeMode);
-      document.body.classList.toggle("light-mode", themeMode === "light");
-      const badge = document.getElementById("themeModeBadge");
-      const logo = document.getElementById("themeLogoBadge");
-      if (badge) badge.textContent = themeMode === "light" ? "Light" : "Dark";
-      if (logo) logo.textContent = themeMode === "light" ? "☀️" : "🌙";
-    }
-
-    function toggleThemeMode() {
-      const next = themeMode === "dark" ? "light" : "dark";
-      applyThemeMode(next);
-      showToast(next === "light" ? "Light Mode သို့ ပြောင်းပြီးပါပြီ" : "Dark Mode သို့ ပြောင်းပြီးပါပြီ");
-    }
-
-    const I18N = {
-      MM: {
-        hello: "မင်္ဂလာပါ၊",
-        history: "မှတ်တမ်း",
-        giveaway: "လက်ဆောင်",
-        inbox: "အသိပေး",
-        popularGames: "ရေပန်းစား ဂိမ်းများ",
-        quickGuideTitle: "အသုံးပြုနည်း လမ်းညွှန်",
-        guide1: "၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။",
-        guide2: "၂။ Buy နှိပ်၍ User ID / Zone ID / Player ID / IGN ကို စစ်ဆေးပါ။",
-        guide3: "၃။ KBZPay / WavePay ဖြင့် လွှဲပြီး Screenshot တင်ကာ Order အတည်ပြုပါ။",
-        historyTitle: "Order မှတ်တမ်း",
-        giveawayTitle: "Giveaway အစီအစဉ်များ",
-        inboxTitle: "ကြေညာချက်များ",
-        myAccount: "ကျွန်ုပ်၏ အကောင့်",
-        signIn: "အကောင့်ဝင်ရန်",
-        createAccount: "အကောင့်အသစ်ဖွင့်ရန်",
-        menuHistory: "Order မှတ်တမ်းများ",
-        menuGiveaway: "Giveaway ကဏ္ဍ",
-        menuLang: "ဘာသာစကား (MM / EN)",
-        menuTheme: "Dark / Light Mode",
-        adminContact: "Admin Contact (@safezonegamingofficial)",
-        shareApp: "Application Share",
-        menuLogout: "အကောင့်ထွက်ရန်"
-      },
-      EN: {
-        hello: "Hello,",
-        history: "History",
-        giveaway: "Giveaway",
-        inbox: "Inbox",
-        popularGames: "Popular Games",
-        quickGuideTitle: "Quick Guide",
-        guide1: "1. Pick a game, select your server, and choose an MMK package.",
-        guide2: "2. Tap Buy and verify User ID / Zone ID / Player ID / IGN.",
-        guide3: "3. Pay via KBZPay / WavePay, upload screenshot, and confirm order.",
-        historyTitle: "Order History",
-        giveawayTitle: "Giveaway Seasons",
-        inboxTitle: "Notifications",
-        myAccount: "My Account",
-        signIn: "Sign In",
-        createAccount: "Create Account",
-        menuHistory: "My Order History",
-        menuGiveaway: "Giveaway Area",
-        menuLang: "Language (MM / EN)",
-        menuTheme: "Dark / Light Mode",
-        adminContact: "Admin Contact (@safezonegamingofficial)",
-        shareApp: "Application Share",
-        menuLogout: "Sign Out"
-      }
-    };
-
-    function applyLanguage(targetLang) {
-      lang = targetLang === "EN" ? "EN" : "MM";
-      localStorage.setItem("sz_lang_v1", lang);
-      document.documentElement.lang = lang === "MM" ? "my" : "en";
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (I18N[lang] && I18N[lang][key]) {
-          el.textContent = I18N[lang][key];
-        }
-      });
-      const menuLangVal = document.getElementById("menuLangValue");
-      if (menuLangVal) menuLangVal.textContent = lang;
-      renderGameNewsSlide(currentNewsIdx);
-      renderGiveawayArea();
-    }
-
-    function toggleLang() {
-      const next = lang === "MM" ? "EN" : "MM";
-      applyLanguage(next);
-      showToast(next === "MM" ? "မြန်မာဘာသာသို့ ပြောင်းလဲပြီးပါပြီ" : "Switched to English");
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
-    }
-
-    function copyValue(text, msg) {
-      navigator.clipboard.writeText(text).then(() => showToast(msg));
-    }
+    let newsReadingPause = false;
+    let newsAutoTimer = null;
 
     function hideAllViews() {
-      ["view-home", "view-mlbb-servers", "view-packages", "view-checkout",
-       "view-history", "view-giveaway", "view-notifications", "view-profile"]
-        .forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.querySelectorAll("[id^='view-']").forEach((el) => {
+        el.classList.add("hidden");
+      });
+    }
+
+    function showView(viewId) {
+      hideAllViews();
+      const target = document.getElementById(viewId);
+      if (target) {
+        target.classList.remove("hidden");
+      }
     }
 
     function goHome() {
-      applyGameTheme(null);
-      hideAllViews();
-      document.getElementById("view-home").classList.remove("hidden");
-      updateNotiIndicators();
+      showView("view-home");
+      applyGameTheme("");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    async function openSubView(name) {
-      applyGameTheme(null);
-      hideAllViews();
-      document.getElementById("view-" + name).classList.remove("hidden");
-      await syncFromFirebase();
-
-      if (name === "history") {
-        seenHistorySig = getHistorySignature();
-        localStorage.setItem("sz_seen_history_sig", seenHistorySig);
-        renderOrderHistory();
-      } else if (name === "notifications") {
-        seenInboxSig = getInboxSignature();
-        localStorage.setItem("sz_seen_inbox_sig", seenInboxSig);
-        renderInboxArea();
-      } else if (name === "giveaway") {
-        seenGiveawaySig = getGiveawaySignature();
-        localStorage.setItem("sz_seen_giveaway_sig", seenGiveawaySig);
-        renderGiveawayArea();
-      }
-
-      updateNotiIndicators();
+    function openSubView(name) {
+      showView("view-" + name);
+      if (name === "history") renderOrderHistory();
+      if (name === "giveaway") renderGiveawayArea();
+      if (name === "notifications") renderInboxArea();
+      if (name === "profile") syncCustomerUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function calcProfit(cost) {
-      if (cost < 5000) return 350;
-      if (cost < 15000) return 650;
-      if (cost < 30000) return 1000;
-      if (cost < 60000) return 1500;
-      if (cost < 120000) return 2000;
-      if (cost < 200000) return 3000;
-      if (cost < 400000) return 4000;
-      return 5000;
+    function openPubgServersView() {
+      currentGame = "PUBG";
+      selectedPkg = null;
+      orderQty = 1;
+      updateBuyButtonState();
+      showView("view-pubg-servers");
+      applyGameTheme("PUBG");
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function roundTo50(num) {
-      return Math.round(num / 50) * 50;
-    }
-
-    function formatMmk(num) {
-      return Number(num || 0).toLocaleString("en-US") + " MMK";
-    }
-
-    function parseCSVLine(line) {
-      const res = [];
-      let cur = "";
-      let q = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') q = !q;
-        else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
-        else cur += ch;
-      }
-      res.push(cur.trim());
-      return res;
-    }
-
-    function parseCSV(text) {
-      const lines = text.trim().split(/\r?\n/);
-      if (lines.length < 2) return [];
-      const h = parseCSVLine(lines[0]).map(x => x.toLowerCase());
-      const gIdx = h.indexOf("game");
-      const sIdx = h.indexOf("server");
-      const pIdx = h.indexOf("package");
-      const cIdx = h.indexOf("cost");
-      const prIdx = h.indexOf("profit");
-
-      const seenKeys = new Set();
-      const out = [];
-      for (let i = 1; i < lines.length; i++) {
-        if (!lines[i].trim()) continue;
-        const cols = parseCSVLine(lines[i]);
-        const game = (cols[gIdx] || "").toUpperCase().includes("PUBG") ? "PUBG" : "MLBB";
-        const server = cols[sIdx] || (game === "MLBB" ? "Normal Server" : "Global Server");
-        const pkg = cols[pIdx] || "";
-        const cost = parseFloat((cols[cIdx] || "0").replace(/,/g, "")) || 0;
-        const rawPr = prIdx >= 0 && cols[prIdx] !== "" ? parseFloat(cols[prIdx]) : NaN;
-        if (!pkg || cost <= 0) continue;
-        const profit = !isNaN(rawPr) ? rawPr : calcProfit(cost);
-        const mmk = roundTo50(cost + profit);
-
-        const dedupKey = `${game}::${server.toLowerCase()}::${pkg.trim().toLowerCase()}::${mmk}`;
-        if (seenKeys.has(dedupKey)) continue;
-        seenKeys.add(dedupKey);
-
-        out.push({ game, server, package: pkg, mmk });
-      }
-      return out;
-    }
-
-    async function loadSheetPrices() {
-      const syncEl = document.getElementById("sheetSyncLabel");
-      try {
-        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
-        const csv = await res.text();
-        allItems = parseCSV(csv);
-        syncEl.textContent = allItems.length ? "Live MMK Ready ✓" : "No Sheet Rows";
-      } catch (e) {
-        syncEl.textContent = "Offline / Retry";
-      }
-      const mlbbCount = allItems.filter(i => i.game === "MLBB").length;
-      const pubgCount = allItems.filter(i => i.game === "PUBG").length;
-      const mChip = document.getElementById("mlbbPkgCount");
-      const pChip = document.getElementById("pubgPkgCount");
-      if (mChip) mChip.textContent = mlbbCount || "ML";
-      if (pChip) pChip.textContent = pubgCount || "UC";
+    function selectPubgServer(serverName) {
+      currentGame = "PUBG";
+      currentServer = serverName || "Global Server";
+      openPackageView("PUBG", currentServer, "PUBG Mobile · " + currentServer);
     }
 
     function openGamePage(game) {
@@ -2849,37 +1742,21 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
       applyGameTheme(game);
 
       if (game === "MLBB") {
-        hideAllViews();
-        document.getElementById("view-mlbb-servers").classList.remove("hidden");
+        showView("view-mlbb-servers");
         renderMlbbServers();
       } else {
-        currentServer = "Global Server";
-        openPackageView("PUBG", "Global Server", "PUBG Mobile · Global Server");
+        openPubgServersView();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderMlbbServers() {
-      const grid = document.getElementById("mlbbServerGrid");
-      grid.innerHTML = MLBB_SERVERS.map(s => `
-        <div class="server-tile ${s.id === currentServer ? "active" : ""}" onclick="selectMlbbServer('${s.id}')">
-          <div class="server-banner">${s.badge}</div>
-          <div class="server-label">${s.label}</div>
-        </div>
-      `).join("");
-    }
-
-    function selectMlbbServer(srvId) {
-      currentServer = srvId;
-      openPackageView("MLBB", srvId, "Mobile Legends · " + srvId);
     }
 
     function backFromPackages() {
       if (currentGame === "MLBB") {
         applyGameTheme("MLBB");
-        hideAllViews();
-        document.getElementById("view-mlbb-servers").classList.remove("hidden");
+        showView("view-mlbb-servers");
         renderMlbbServers();
+      } else if (currentGame === "PUBG") {
+        openPubgServersView();
       } else {
         goHome();
       }
@@ -2893,8 +1770,7 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
       updateBuyButtonState();
       applyGameTheme(game);
 
-      hideAllViews();
-      document.getElementById("view-packages").classList.remove("hidden");
+      showView("view-packages");
       document.getElementById("pkgScreenTitle").textContent = title;
       document.getElementById("pkgBannerSub").textContent = `${game} (${server}) · MMK`;
 
@@ -2909,12 +1785,35 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function applyGameTheme(game) {
+      document.body.classList.remove("game-theme-mlbb", "game-theme-pubg");
+      if (game === "MLBB") document.body.classList.add("game-theme-mlbb");
+      if (game === "PUBG") document.body.classList.add("game-theme-pubg");
+    }
+
+    function renderMlbbServers() {
+      const grid = document.getElementById("mlbbServerGrid");
+      if (!grid) return;
+      grid.innerHTML = MLBB_SERVERS.map(s => `
+        <div class="server-tile ${s.id === currentServer ? "active" : ""}" onclick="selectMlbbServer('${s.id}')">
+          <div class="server-banner">${s.badge}</div>
+          <div class="server-label">${s.label}</div>
+        </div>
+      `).join("");
+    }
+
+    function selectMlbbServer(srvId) {
+      currentServer = srvId;
+      openPackageView("MLBB", srvId, "Mobile Legends · " + srvId);
+    }
+
     function renderCategoryPills() {
       const pills = currentGame === "MLBB"
         ? ["ALL", "Weekly", "2x Diamond", "Pass / Pack"]
         : ["ALL", "UC", "Pass", "WOW / Risk"];
 
       const row = document.getElementById("catPillsRow");
+      if (!row) return;
       row.innerHTML = pills.map(p => `
         <button type="button" class="cat-pill ${currentCatFilter === p ? "active" : ""}" onclick="filterCategory('${p}')">${p}</button>
       `).join("");
@@ -2937,8 +1836,13 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
       return true;
     }
 
+    function formatMmk(val) {
+      return Number(val || 0).toLocaleString("en-US") + " MMK";
+    }
+
     function renderMmkPackages() {
       const grid = document.getElementById("mmkPackageGrid");
+      if (!grid) return;
       let items = allItems.filter(i => i.game === currentGame);
 
       if (currentGame === "MLBB") {
@@ -2955,11 +1859,11 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
         if (!uniqueMap.has(k)) uniqueMap.set(k, it);
       });
       const deduped = Array.from(uniqueMap.values());
-
       const filtered = deduped.filter(i => matchCat(i.package, currentCatFilter));
 
       if (!filtered.length) {
         grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted); font-size:13px;">Package မရှိသေးပါ။</div>`;
+        window.__visiblePkgs = [];
         return;
       }
 
@@ -2992,6 +1896,7 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
 
     function updateBuyButtonState() {
       const btn = document.getElementById("buyBtn");
+      if (!btn) return;
       if (selectedPkg) {
         btn.classList.add("ready");
         btn.textContent = `Buy · ${formatMmk(selectedPkg.mmk)}`;
@@ -3076,8 +1981,7 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
       }
 
       closeModal("orderSheet");
-      hideAllViews();
-      document.getElementById("view-checkout").classList.remove("hidden");
+      showView("view-checkout");
 
       const total = selectedPkg.mmk * orderQty;
       document.getElementById("coOrderSummary").innerHTML = `
@@ -3099,8 +2003,7 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
     }
 
     function backToPackagesFromCheckout() {
-      hideAllViews();
-      document.getElementById("view-packages").classList.remove("hidden");
+      showView("view-packages");
     }
 
     function selectPayMethod(method) {
@@ -3126,19 +2029,29 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
       reader.readAsDataURL(file);
     }
 
+    function getLoggedInUser() {
+      return activeSessionPhone && usersDb[activeSessionPhone] ? usersDb[activeSessionPhone] : null;
+    }
+
+    function getMyOrders(phoneOverride) {
+      const phone = phoneOverride || activeSessionPhone;
+      if (!phone) return [];
+      return allOrdersStore[phone] || [];
+    }
+
+    function saveMyOrders(list, phone) {
+      if (!phone) return;
+      allOrdersStore[phone] = list;
+      localStorage.setItem("sz_orders_store_v1", JSON.stringify(allOrdersStore));
+    }
+
     async function submitOrderDirectToAdmin() {
       if (!screenshotDataUrl) {
         showToast("ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
         return;
       }
 
-      await syncFromFirebase();
       const user = getLoggedInUser();
-      if (user && isPhoneBanned(user.phone)) {
-        showToast("ဤအကောင့်ကို Admin မှ Ban ထားပါသည်");
-        return;
-      }
-
       const total = selectedPkg.mmk * orderQty;
       const ign = document.getElementById("inpIgn").value.trim() || "-";
       const idText = currentGame === "MLBB"
@@ -3170,9 +2083,15 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
         saveMyOrders(list, orderObj.ownerPhone);
       }
 
-      try {
-        await fbPut(`/orders/${orderObj.id}`, orderObj);
-      } catch (e) {}
+      if (FIREBASE_DB_URL) {
+        try {
+          await fetch(`${FIREBASE_DB_URL}/orders/${orderObj.id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(orderObj)
+          });
+        } catch (e) {}
+      }
 
       screenshotDataUrl = "";
       const img = document.getElementById("ssPreviewImg");
@@ -3226,6 +2145,133 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
       }).join("") + `</div>`;
     }
 
+    function renderGiveawayArea() {
+      const box = document.getElementById("giveawayContainer");
+      if (!box) return;
+      if (!adminGiveaways.length) {
+        box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🎁</div><div>လက်ရှိ Giveaway Season မရှိသေးပါ။</div></div>`;
+      }
+    }
+
+    function renderInboxArea() {
+      const box = document.getElementById("inboxContainer");
+      if (!box) return;
+      box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🔔</div><div>အသိပေးစာ အသစ်မရှိသေးပါ။</div></div>`;
+    }
+
+    function syncCustomerUI() {
+      const user = getLoggedInUser();
+      const name = user ? user.name : "Guest";
+      const letter = (name || "G").charAt(0).toUpperCase();
+      if (document.getElementById("headerUserName")) document.getElementById("headerUserName").textContent = name;
+      if (document.getElementById("avatarLetter")) document.getElementById("avatarLetter").textContent = letter;
+      if (document.getElementById("profileDisplayName")) document.getElementById("profileDisplayName").textContent = name;
+      if (document.getElementById("profileAvatarLetter")) document.getElementById("profileAvatarLetter").textContent = letter;
+      if (document.getElementById("profileAccountTag")) {
+        document.getElementById("profileAccountTag").textContent = user ? user.phone : "Not Logged In";
+      }
+      if (document.getElementById("activeSessionBox")) {
+        document.getElementById("activeSessionBox").classList.toggle("hidden", !user);
+      }
+      if (document.getElementById("activeSessionPhoneText")) {
+        document.getElementById("activeSessionPhoneText").textContent = user ? user.phone : "-";
+      }
+      if (document.getElementById("logoutMenuRow")) {
+        document.getElementById("logoutMenuRow").classList.toggle("hidden", !user);
+      }
+    }
+
+    function toggleLang() {
+      lang = lang === "MM" ? "EN" : "MM";
+      localStorage.setItem("sz_lang", lang);
+      if (document.getElementById("menuLangValue")) document.getElementById("menuLangValue").textContent = lang;
+      renderGameNewsSlide(currentNewsIdx);
+    }
+
+    function toggleThemeMode() {
+      themeMode = themeMode === "dark" ? "light" : "dark";
+      localStorage.setItem("sz_theme_mode", themeMode);
+      document.body.classList.toggle("light-mode", themeMode === "light");
+      if (document.getElementById("themeModeBadge")) {
+        document.getElementById("themeModeBadge").textContent = themeMode === "light" ? "Light" : "Dark";
+      }
+    }
+
+    function renderGameNewsSlide(idx) {
+      if (!gameNewsList.length) return;
+      currentNewsIdx = ((idx % gameNewsList.length) + gameNewsList.length) % gameNewsList.length;
+      const item = gameNewsList[currentNewsIdx];
+      const visEl = document.getElementById("updateNewsVisual");
+      const badgeEl = document.getElementById("newsBadge");
+      const iconEl = document.getElementById("newsIcon");
+      const imgEl = document.getElementById("newsImgThumb");
+      const titleEl = document.getElementById("newsTitle");
+      const descEl = document.getElementById("newsDesc");
+
+      if (visEl) {
+        visEl.classList.remove("news-vis-1", "news-vis-2", "news-vis-3");
+        visEl.classList.add(item.visClass || "news-vis-1");
+      }
+      if (badgeEl) badgeEl.textContent = item.badge || "GAME UPDATE";
+      if (imgEl) imgEl.classList.add("hidden");
+      if (iconEl) {
+        iconEl.classList.remove("hidden");
+        iconEl.textContent = item.icon || "🎮";
+      }
+      const txt = lang === "EN" ? (item.en || item.mm) : (item.mm || item.en);
+      if (titleEl) titleEl.textContent = (txt && txt.title) || "";
+      if (descEl) descEl.textContent = (txt && txt.desc) || "";
+    }
+
+    function nextNewsSlide(e) {
+      if (e) e.stopPropagation();
+      renderGameNewsSlide(currentNewsIdx + 1);
+    }
+
+    function prevNewsSlide(e) {
+      if (e) e.stopPropagation();
+      renderGameNewsSlide(currentNewsIdx - 1);
+    }
+
+    function onNewsTouchStart(e) {
+      if (e.touches && e.touches.length) {
+        newsTouchStartX = e.touches[0].clientX;
+        newsReadingPause = true;
+      }
+    }
+
+    function onNewsTouchEnd(e) {
+      newsReadingPause = false;
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - newsTouchStartX;
+      if (Math.abs(dx) > 36) {
+        if (dx < 0) renderGameNewsSlide(currentNewsIdx + 1);
+        else renderGameNewsSlide(currentNewsIdx - 1);
+      }
+    }
+
+    function pauseNewsForRead(isPaused) {
+      newsReadingPause = !!isPaused;
+    }
+
+    function startNewsAutoSlide() {
+      if (newsAutoTimer) clearInterval(newsAutoTimer);
+      newsAutoTimer = setInterval(() => {
+        if (newsReadingPause) return;
+        const homeEl = document.getElementById("view-home");
+        if (homeEl && !homeEl.classList.contains("hidden")) {
+          renderGameNewsSlide(currentNewsIdx + 1);
+        }
+      }, 6500);
+    }
+
+    function onUpdateNewsTap() {
+      const item = gameNewsList[currentNewsIdx];
+      if (item && item.targetGame) {
+        openGamePage(item.targetGame);
+      }
+    }
+
     function openSocialLink(key) {
       const url = SOCIAL_LINKS[key];
       if (url) window.open(url, "_blank");
@@ -3239,6 +2285,21 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
       } else {
         copyValue(shareUrl, lang === "MM" ? "App Link Copy ကူးပြီးပါပြီ" : "App link copied");
       }
+    }
+
+    function copyValue(val, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      showToast(msg || "Copied!");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
     }
 
     function openHowToFindId() {
@@ -3256,31 +2317,23 @@ const PUBG_BG_IMG = "PUBG.bg.jpg";
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
     }
 
     function onBackdropClick(e, id) {
       if (e.target.id === id) closeModal(id);
     }
 
-    applyGameImagesToHome();
-    applyThemeMode(themeMode);
-    applyLanguage(lang);
-    syncCustomerUI();
-    renderGameNewsSlide(0);
-    startNewsAutoSlide();
-    renderInboxArea();
-    renderGiveawayArea();
-    updateNotiIndicators();
-    loadSheetPrices();
-    bindWakeUpSyncEvents();
-    syncFromFirebase();
-    connectFirebaseStream();
-    setInterval(syncFromFirebase, 1500);
-    setInterval(() => {
+    document.addEventListener("DOMContentLoaded", function () {
+      showView("view-home");
+      document.body.classList.toggle("light-mode", themeMode === "light");
+      syncCustomerUI();
+      renderGameNewsSlide(0);
+      startNewsAutoSlide();
+      renderInboxArea();
       renderGiveawayArea();
-      updateNotiIndicators();
-    }, 10000);
+    });
   </script>
 </body>
 </html>

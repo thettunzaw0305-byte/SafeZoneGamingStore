@@ -129,6 +129,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html,
+    body {
+      overscroll-behavior-y: none;
+      overscroll-behavior: none;
+    }
+
     body {
       background: linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
       color: var(--text);
@@ -727,6 +733,7 @@
       padding: 14px 16px 26px;
       max-height: 88vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .sheet-handle {
@@ -1902,6 +1909,26 @@
     let newsTouchStartX = 0;
     let newsReadingPause = false;
     let newsAutoTimer = null;
+    let ptrStartY = 0;
+
+    function initPreventPullToRefresh() {
+      document.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length === 1) {
+          ptrStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      document.addEventListener("touchmove", function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        const currentY = e.touches[0].clientY;
+        const pullingDown = currentY > ptrStartY;
+        const insideScrollableSheet = e.target && e.target.closest ? e.target.closest(".sheet-panel") : null;
+        if (insideScrollableSheet) return;
+        if (pullingDown && window.scrollY <= 0) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+    }
 
     function getText(key) {
       const dict = I18N_TEXTS[lang] || I18N_TEXTS.MM;
@@ -2902,6 +2929,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", function () {
+      initPreventPullToRefresh();
       showView("view-home");
       document.body.classList.toggle("light-mode", themeMode === "light");
       applyLanguageUI();

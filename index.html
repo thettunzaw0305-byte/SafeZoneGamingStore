@@ -645,13 +645,24 @@
 .pubg-tile .server-emoji {
   position: relative;
   z-index: 2;
-  font-size: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 24px;
   line-height: 1;
-  background: rgba(10, 15, 28, 0.72);
-  padding: 5px 10px;
+  background: rgba(10, 15, 28, 0.78);
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
+
+.pubg-tile .country-code {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #f8fafc;
+}
+    
 
 .pubg-tile .server-tile-foot {
   padding: 10px 8px;
@@ -1325,20 +1336,20 @@
       </div>
 
       <div class="server-grid" id="pubgServerGrid">
-        <div class="server-tile pubg-tile" onclick="selectPubgServer('Global Server')">
-          <div class="server-tile-top">
-            <span class="server-emoji">🌐</span>
-          </div>
-          <div class="server-tile-foot" data-i18n="srvGlobal">Global Server</div>
-        </div>
-        <div class="server-tile pubg-tile" onclick="selectPubgServer('Taiwan Server')">
-          <div class="server-tile-top">
-            <span class="server-emoji">🇹🇼</span>
-          </div>
-          <div class="server-tile-foot" data-i18n="srvTaiwan">Taiwan Server</div>
-        </div>
-      </div>
+  <div class="server-tile pubg-tile" onclick="selectPubgServer('Global Server')">
+    <div class="server-tile-top">
+      <span class="server-emoji">🌐 <span class="country-code">GLB</span></span>
     </div>
+    <div class="server-tile-foot" data-i18n="srvGlobal">Global Server</div>
+  </div>
+  <div class="server-tile pubg-tile" onclick="selectPubgServer('Taiwan Server')">
+    <div class="server-tile-top">
+      <span class="server-emoji">🇹🇼 <span class="country-code">TW</span></span>
+    </div>
+    <div class="server-tile-foot" data-i18n="srvTaiwan">Taiwan Server</div>
+  </div>
+      </div>
+      
 
     <!-- ==================== VIEW 3: PACKAGE GRID (MMK ONLY) ==================== -->
     <div id="view-packages" class="hidden">

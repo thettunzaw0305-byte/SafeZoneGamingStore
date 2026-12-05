@@ -599,6 +599,20 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.game-logo-badge {
+  overflow: hidden;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
     
     .pubg-tile {
@@ -1264,7 +1278,7 @@
           <div id="view-mlbb-servers" class="hidden">
         <div class="sub-topbar">
           <button type="button" class="back-btn" onclick="goHome()">←</button>
-          <span id="mlbbGameLogoBadge" class="game-logo-badge game-logo-mlbb">ML</span>
+          <span id="mlbbGameLogoBadge" class="game-logo-badge game-logo-mlbb"><img src="./SZGSLogo.png" alt="SafeZone Gaming Store" /> </span>
           <div class="sub-title" data-i18n="gameMlbb">Mobile Legends</div>
         </div>
 

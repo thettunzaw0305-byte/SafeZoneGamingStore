@@ -614,55 +614,38 @@
   display: block;
 }
 
+    
     .pubg-tile {
-  position: relative;
-  z-index: 1;
-  pointer-events: auto;
-}
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: #141824;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
 
-.pubg-tile .server-tile-top {
-  position: relative;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.72) 100%),
-    url("./PUBG.bg.jpg") center / cover no-repeat !important;
-}
+    .pubg-tile:active { transform: scale(0.97); }
 
-.pubg-tile .server-emoji {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 16px;
-  line-height: 1;
-  background: rgba(10, 15, 28, 0.82);
-  padding: 4px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  pointer-events: none;
-}
+    .pubg-tile .server-tile-top {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #d97706 0%, #92400e 60%, #1c1917 100%);
+    }
 
-.pubg-tile .country-code {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #f8fafc;
-}
-    
+    .pubg-tile .server-emoji { font-size: 32px; line-height: 1; }
 
-.pubg-tile .server-tile-foot {
-  padding: 10px 8px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 600;
-  color: #f8fafc;
-  background: #111827;
-}
-    
+    .pubg-tile .server-tile-foot {
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+      background: #111827;
+    }
 
     .cat-pills {
       padding: 0 16px 12px;
@@ -1313,8 +1296,7 @@
     <div id="view-pubg-servers" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <span class="game-logo-badge game-logo-pubg"> <img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />
- </span>
+        <span class="game-logo-badge game-logo-pubg">PUBG</span>
         <div class="sub-title" data-i18n="gamePubg">PUBG Mobile</div>
       </div>
 
@@ -1326,21 +1308,20 @@
       </div>
 
       <div class="server-grid" id="pubgServerGrid">
-  <div class="server-tile pubg-tile" onclick="selectPubgServer('Global Server')">
-    <div class="server-tile-top">
-      <span class="server-emoji">🌐 <span class="country-code">GLB</span></span>
-    </div>
-    <div class="server-tile-foot" data-i18n="srvGlobal">Global Server</div>
-  </div>
-  <div class="server-tile pubg-tile" onclick="selectPubgServer('Taiwan Server')">
-    <div class="server-tile-top">
-      <span class="server-emoji">🇹🇼 <span class="country-code">TW</span></span>
-    </div>
-    <div class="server-tile-foot" data-i18n="srvTaiwan">Taiwan Server</div>
-  </div>
+        <div class="server-tile pubg-tile" onclick="selectPubgServer('Global Server')">
+          <div class="server-tile-top">
+            <span class="server-emoji">🌐</span>
+          </div>
+          <div class="server-tile-foot" data-i18n="srvGlobal">Global Server</div>
+        </div>
+        <div class="server-tile pubg-tile" onclick="selectPubgServer('Taiwan Server')">
+          <div class="server-tile-top">
+            <span class="server-emoji">🇹🇼</span>
+          </div>
+          <div class="server-tile-foot" data-i18n="srvTaiwan">Taiwan Server</div>
+        </div>
       </div>
-      
-      
+    </div>
 
     <!-- ==================== VIEW 3: PACKAGE GRID (MMK ONLY) ==================== -->
     <div id="view-packages" class="hidden">
@@ -2345,35 +2326,32 @@
     }
 
     function openPackageView(game, server, title) {
-  try {
-    currentGame = game || "MLBB";
-    currentServer = server || "Global Server";
-    currentCatFilter = "ALL";
-    selectedPkg = null;
-    if (typeof updateBuyButtonState === "function") updateBuyButtonState();
-    if (typeof applyGameTheme === "function") applyGameTheme(currentGame);
-    if (typeof showView === "function") showView("view-packages");
+      currentGame = game;
+      currentServer = server;
+      currentCatFilter = "ALL";
+      selectedPkg = null;
+      updateBuyButtonState();
+      applyGameTheme(game);
 
-    const titleEl = document.getElementById("pkgScreenTitle");
-    if (titleEl) titleEl.textContent = title || "";
+      showView("view-packages");
+      document.getElementById("pkgScreenTitle").textContent = title;
+      document.getElementById("pkgBannerSub").textContent = `${game} (${server}) · MMK`;
 
-    const subEl = document.getElementById("pkgBannerSub");
-    if (subEl) subEl.textContent = `${currentGame} (${currentServer}) · MMK`;
-
-    const badge = document.getElementById("pkgGameLogoBadge");
-    if (badge) {
-      badge.className = "game-logo-badge " + (currentGame === "MLBB" ? "game-logo-mlbb" : "game-logo-pubg");
-      badge.innerHTML = `<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />`;
-    }
-
-    if (typeof renderCategoryPills === "function") renderCategoryPills();
-    if (typeof renderMmkPackages === "function") renderMmkPackages();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } catch (err) {
-    console.error("openPackageView error:", err);
+const badge = document.getElementById("pkgGameLogoBadge");
+if (badge) {
+  badge.className = "game-logo-badge " + (game === "MLBB" ? "game-logo-mlbb" : "game-logo-pubg");
+  if (game === "MLBB") {
+    badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />';
+  } else {
+    badge.textContent = "PUBG";
   }
 }
-
+      
+      
+      renderCategoryPills();
+      renderMmkPackages();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     function applyGameTheme(game) {
       document.body.classList.remove("game-theme-mlbb", "game-theme-pubg");
@@ -2632,20 +2610,15 @@
     function renderMmkPackages() {
       const grid = document.getElementById("mmkPackageGrid");
       if (!grid) return;
-      
-const safeItems = Array.isArray(allItems) ? allItems : [];
-const srvText = String(currentServer || "");
-const srvKey = srvText.split(" ")[0].toLowerCase();
-let items = safeItems.filter((i) => i && String(i.game || "") === currentGame);
+      let items = allItems.filter(i => i.game === currentGame);
 
-if (currentGame === "MLBB") {
-  const exact = items.filter((i) => String(i.server || "").toLowerCase().includes(srvKey));
-  if (exact.length > 0) items = exact;
-} else {
-  const srvItems = items.filter((i) => String(i.server || "").toLowerCase().includes(srvKey));
-  if (srvItems.length > 0) items = srvItems;
-}
-
+      if (currentGame === "MLBB") {
+        const exact = items.filter(i => i.server.toLowerCase().includes(currentServer.split(" ")[0].toLowerCase()));
+        if (exact.length > 0) items = exact;
+      } else {
+        const srvItems = items.filter(i => i.server.toLowerCase().includes(currentServer.split(" ")[0].toLowerCase()));
+        if (srvItems.length > 0) items = srvItems;
+      }
 
       const uniqueMap = new Map();
       items.forEach(it => {

@@ -329,7 +329,6 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* SWIPEABLE + AUTO GAME UPDATE SLIDER */
     .update-news-wrap { padding: 0 16px 12px; }
 
     .update-news-card {
@@ -1020,18 +1019,6 @@
       display: block;
     }
 
-    .ended-chip {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.78);
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
     .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
 
     .menu-row {
@@ -1121,7 +1108,7 @@
           <div class="avatar-circle" id="avatarLetter">G</div>
           <div>
             <div class="greet-sub" data-i18n="hello">မင်္ဂလာပါ၊</div>
-            <div class="greet-name" id="headerUserName">Guest</div>
+            <div class="greet-name" id="headerUserName" data-i18n="guestName">Guest</div>
           </div>
         </div>
 
@@ -1191,17 +1178,17 @@
 
       <div class="sec-head">
         <div class="sec-title" data-i18n="popularGames">ရေပန်းစား ဂိမ်းများ</div>
-        <div class="sync-status" id="sheetSyncLabel">Syncing MMK...</div>
+        <div class="sync-status" id="sheetSyncLabel" data-i18n="syncingMmk">Syncing MMK...</div>
       </div>
 
       <section class="games-grid">
         <div class="game-card" onclick="openGamePage('MLBB')">
           <div class="game-art art-mlbb" id="mlbbHomeArt">💎<span class="game-count-chip" id="mlbbPkgCount">0</span></div>
-          <div class="game-foot">Mobile Legends</div>
+          <div class="game-foot" data-i18n="gameMlbb">Mobile Legends</div>
         </div>
         <div class="game-card" onclick="openPubgServersView()">
           <div class="game-art art-pubg" id="pubgHomeArt">🔫<span class="game-count-chip" id="pubgPkgCount">0</span></div>
-          <div class="game-foot">PUBG Mobile</div>
+          <div class="game-foot" data-i18n="gamePubg">PUBG Mobile</div>
         </div>
       </section>
 
@@ -1218,14 +1205,14 @@
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
         <span id="mlbbGameLogoBadge" class="game-logo-badge game-logo-mlbb">ML</span>
-        <div class="sub-title">Mobile Legends</div>
+        <div class="sub-title" data-i18n="gameMlbb">Mobile Legends</div>
       </div>
 
       <div class="info-box">
-        <div class="info-box-title">About Category</div>
-        <div>Mobile Legends Diamonds များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
-        <div>Game ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
-        <div>ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
+        <div class="info-box-title" data-i18n="aboutCategory">About Category</div>
+        <div data-i18n="mlbbAbout1">Mobile Legends Diamonds များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
+        <div data-i18n="mlbbAbout2">Game ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
+        <div data-i18n="mlbbAbout3">ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
       </div>
 
       <div class="server-grid" id="mlbbServerGrid"></div>
@@ -1236,14 +1223,14 @@
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
         <span class="game-logo-badge game-logo-pubg">PUBG</span>
-        <div class="sub-title">PUBG Mobile</div>
+        <div class="sub-title" data-i18n="gamePubg">PUBG Mobile</div>
       </div>
 
       <div class="info-box">
-        <div class="info-box-title">About Category</div>
-        <div>PUBG Mobile UC များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
-        <div>Player ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
-        <div>ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
+        <div class="info-box-title" data-i18n="aboutCategory">About Category</div>
+        <div data-i18n="pubgAbout1">PUBG Mobile UC များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
+        <div data-i18n="pubgAbout2">Player ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
+        <div data-i18n="pubgAbout3">ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
       </div>
 
       <div class="server-grid" id="pubgServerGrid">
@@ -1251,13 +1238,13 @@
           <div class="server-tile-top">
             <span class="server-emoji">🌐</span>
           </div>
-          <div class="server-tile-foot">Global Server</div>
+          <div class="server-tile-foot" data-i18n="srvGlobal">Global Server</div>
         </div>
         <div class="server-tile pubg-tile" onclick="selectPubgServer('Taiwan Server')">
           <div class="server-tile-top">
             <span class="server-emoji">🇹🇼</span>
           </div>
-          <div class="server-tile-foot">Taiwan Server</div>
+          <div class="server-tile-foot" data-i18n="srvTaiwan">Taiwan Server</div>
         </div>
       </div>
     </div>
@@ -1267,26 +1254,26 @@
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="backFromPackages()">←</button>
         <span class="game-logo-badge game-logo-mlbb" id="pkgGameLogoBadge">ML</span>
-        <div class="sub-title" id="pkgScreenTitle">Select Package(s)</div>
+        <div class="sub-title" id="pkgScreenTitle" data-i18n="selectPackageTitle">Select Package(s)</div>
       </div>
 
       <div class="info-box" id="pkgCategoryBanner" style="margin-bottom: 10px;">
         <div class="info-box-title" id="pkgBannerSub">MMK Price List</div>
-        <div id="pkgBannerDesc">MMK တစ်မျိုးတည်းဖြင့် ဝယ်ယူနိုင်သော Package များ ဖြစ်ပါသည်။</div>
+        <div id="pkgBannerDesc" data-i18n="mmkOnlyDesc">MMK တစ်မျိုးတည်းဖြင့် ဝယ်ယူနိုင်သော Package များ ဖြစ်ပါသည်။</div>
       </div>
 
       <div class="cat-pills" id="catPillsRow"></div>
 
       <div class="sec-head">
-        <div class="sec-title">Select Package(s) · MMK</div>
+        <div class="sec-title" data-i18n="selectPackageSec">Select Package(s) · MMK</div>
       </div>
 
       <div class="pkg-grid" id="mmkPackageGrid"></div>
 
       <div class="package-bar">
         <div class="package-bar-inner">
-          <button type="button" class="chat-circle-btn" onclick="openSupportModal()" title="မေးမြန်းရန်">💬</button>
-          <button type="button" id="buyBtn" class="buy-main-btn" onclick="openOrderSummarySheet()">Buy</button>
+          <button type="button" class="chat-circle-btn" onclick="openSupportModal()" title="Chat">💬</button>
+          <button type="button" id="buyBtn" class="buy-main-btn" onclick="openOrderSummarySheet()" data-i18n="buyBtn">Buy</button>
         </div>
       </div>
     </div>
@@ -1295,18 +1282,18 @@
     <div id="view-checkout" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="backToPackagesFromCheckout()">←</button>
-        <div class="sub-title">Checkout</div>
+        <div class="sub-title" data-i18n="checkoutTitle">Checkout</div>
       </div>
 
       <div class="checkout-wrap">
-        <div class="sec-title" style="padding: 0 0 8px;">Order Summary</div>
+        <div class="sec-title" style="padding: 0 0 8px;" data-i18n="orderSummaryTitle">Order Summary</div>
         <div class="detail-box" id="coOrderSummary"></div>
 
-        <div class="sec-title" style="padding: 0 0 8px;">Player Information</div>
+        <div class="sec-title" style="padding: 0 0 8px;" data-i18n="playerInfoTitle">Player Information</div>
         <div class="detail-box" id="coPlayerInfo"></div>
 
-        <div class="sec-title" style="padding: 0 0 4px;">Payment Method</div>
-        <p style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">
+        <div class="sec-title" style="padding: 0 0 4px;" data-i18n="paymentMethodTitle">Payment Method</div>
+        <p style="font-size: 12px; color: var(--muted); margin-bottom: 8px;" data-i18n="paymentHint">
           ကျသင့်ငွေကို အတိအကျ လွှဲပေးပြီး ငွေလွှဲပြေစာ Screenshot ကို ထည့်သွင်းပေးပါ။
         </p>
 
@@ -1332,19 +1319,19 @@
         </div>
 
         <div class="detail-box">
-          <div style="font-size: 11px; color: var(--muted);">Account Name</div>
+          <div style="font-size: 11px; color: var(--muted);" data-i18n="accountNameLbl">Account Name</div>
           <div style="font-size: 15px; font-weight: 800; color: #38bdf8; margin-top: 2px;">SafeZone Official</div>
 
           <div class="copy-line">
             <div>
-              <div style="font-size: 11px; color: var(--muted);">Account Number</div>
+              <div style="font-size: 11px; color: var(--muted);" data-i18n="accountNumberLbl">Account Number</div>
               <div style="font-size: 15px; font-weight: 900; color: var(--text);">09779877940</div>
             </div>
-            <button type="button" class="mini-copy" onclick="copyValue('09779877940', 'နံပါတ် Copy ကူးပြီးပါပြီ')">📋 Copy</button>
+            <button type="button" class="mini-copy" onclick="copyValue('09779877940', getCopyMsg())" data-i18n="copyBtn">📋 Copy</button>
           </div>
 
-          <div class="info-box-title" style="margin-top: 12px;">ငွေလွှဲလမ်းညွှန် (Instructions)</div>
-          <div style="font-size: 12px; color: var(--text); line-height: 1.65;">
+          <div class="info-box-title" style="margin-top: 12px;" data-i18n="payInstructionsTitle">ငွေလွှဲလမ်းညွှန် (Instructions)</div>
+          <div style="font-size: 12px; color: var(--text); line-height: 1.65;" data-i18n="payInstructionsBody">
             • <strong>09779877940 (SafeZone Official)</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>
             • Notes တွင် <strong>Payment</strong> ဟုသာ ထည့်ပေးပါ။<br/>
             • ငွေလွှဲပြေစာ Screenshot ကို အောက်တွင် တင်ပြီး Order တင်ပေးပါ။
@@ -1352,16 +1339,16 @@
         </div>
 
         <div class="upload-box">
-          <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">Upload Screenshot(s)</div>
+          <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;" data-i18n="uploadSsTitle">Upload Screenshot(s)</div>
           <label class="upload-btn">
-            📷 Add Screenshot
+            <span data-i18n="addSsBtn">📷 Add Screenshot</span>
             <input type="file" id="ssFileInput" accept="image/*" style="display: none;" onchange="handleScreenshotUpload(event)" />
           </label>
           <div id="ssFileName" style="font-size: 11.5px; color: var(--teal); margin-top: 6px;"></div>
           <img id="ssPreviewImg" class="ss-preview" alt="Receipt Preview" />
         </div>
 
-        <button type="button" class="confirm-btn" onclick="submitOrderDirectToAdmin()">Confirm Order</button>
+        <button type="button" class="confirm-btn" onclick="submitOrderDirectToAdmin()" data-i18n="confirmOrderBtn">Confirm Order</button>
       </div>
     </div>
 
@@ -1403,17 +1390,17 @@
           <div style="display:flex; align-items:center; gap:12px;">
             <div class="avatar-circle" id="profileAvatarLetter" style="width:52px; height:52px; font-size:20px;">G</div>
             <div>
-              <div style="font-size:16px; font-weight:800;" id="profileDisplayName">Guest</div>
-              <div style="font-size:12px; color:var(--muted);" id="profileAccountTag">Not Logged In</div>
+              <div style="font-size:16px; font-weight:800;" id="profileDisplayName" data-i18n="guestName">Guest</div>
+              <div style="font-size:12px; color:var(--muted);" id="profileAccountTag" data-i18n="notLoggedIn">Not Logged In</div>
             </div>
           </div>
         </div>
 
         <div class="detail-box hidden" id="activeSessionBox">
-          <div class="info-box-title">Active Account Session</div>
+          <div class="info-box-title" data-i18n="activeSessionTitle">Active Account Session</div>
           <div style="font-size:13px; color:var(--text); line-height:1.6;">
-            အကောင့်ဝင်ထားပြီးသား ဖြစ်သည့်အတွက် Password ခဏခဏ ရိုက်စရာမလိုပါ။<br/>
-            Phone: <strong id="activeSessionPhoneText">-</strong>
+            <span data-i18n="activeSessionDesc">အကောင့်ဝင်ထားပြီးသား ဖြစ်သည့်အတွက် Password ခဏခဏ ရိုက်စရာမလိုပါ။</span><br/>
+            <span data-i18n="phoneLbl">Phone</span>: <strong id="activeSessionPhoneText">-</strong>
           </div>
         </div>
 
@@ -1424,17 +1411,17 @@
           </div>
 
           <div id="authLoginPanel">
-            <input type="tel" id="loginPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
-            <input type="password" id="loginPassInput" class="app-input" placeholder="Password ရိုက်ထည့်ပါ" />
-            <button type="button" class="link-btn" onclick="openForgotModal()">Forgot Password? (Admin Code ဖြင့် ပြန်ပြင်မည်)</button>
+            <input type="tel" id="loginPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" data-i18n-placeholder="phLoginPhone" />
+            <input type="password" id="loginPassInput" class="app-input" placeholder="Password ရိုက်ထည့်ပါ" data-i18n-placeholder="phLoginPass" />
+            <button type="button" class="link-btn" onclick="openForgotModal()" data-i18n="forgotPassBtn">Forgot Password? (Admin Code ဖြင့် ပြန်ပြင်မည်)</button>
             <button type="button" class="confirm-btn" onclick="loginWithPassword()" data-i18n="signIn">Sign In</button>
           </div>
 
           <div id="authRegisterPanel" class="hidden">
-            <input type="text" id="regNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" />
-            <input type="tel" id="regPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" />
-            <input type="password" id="regPassInput" class="app-input" placeholder="ကိုယ်ပိုင် Password (အနည်းဆုံး 4 လုံး)" />
-            <input type="password" id="regPassConfirmInput" class="app-input" placeholder="Password ထပ်မံရိုက်ထည့်ပါ" />
+            <input type="text" id="regNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" data-i18n-placeholder="phRegName" />
+            <input type="tel" id="regPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" data-i18n-placeholder="phRegPhone" />
+            <input type="password" id="regPassInput" class="app-input" placeholder="ကိုယ်ပိုင် Password (အနည်းဆုံး 4 လုံး)" data-i18n-placeholder="phRegPass" />
+            <input type="password" id="regPassConfirmInput" class="app-input" placeholder="Password ထပ်မံရိုက်ထည့်ပါ" data-i18n-placeholder="phRegPassConfirm" />
             <button type="button" class="confirm-btn" onclick="registerAccount()" data-i18n="createAccount">Create Account</button>
           </div>
         </div>
@@ -1502,7 +1489,7 @@
           <div class="menu-row" onclick="openSocialLink('tg')">
             <div class="menu-left">
               <span class="menu-logo-badge logo-tg">✈️</span>
-              <span>Telegram Channel</span>
+              <span data-i18n="tgChannel">Telegram Channel</span>
             </div>
             <span class="menu-arrow">›</span>
           </div>
@@ -1510,7 +1497,7 @@
           <div class="menu-row" onclick="openSocialLink('fb')">
             <div class="menu-left">
               <span class="menu-logo-badge logo-fb">📘</span>
-              <span>Facebook Page</span>
+              <span data-i18n="fbPage">Facebook Page</span>
             </div>
             <span class="menu-arrow">›</span>
           </div>
@@ -1518,7 +1505,7 @@
           <div class="menu-row" onclick="openSocialLink('tt')">
             <div class="menu-left">
               <span class="menu-logo-badge logo-tt">🎵</span>
-              <span>TikTok</span>
+              <span data-i18n="tiktokLbl">TikTok</span>
             </div>
             <span class="menu-arrow">›</span>
           </div>
@@ -1539,39 +1526,39 @@
   <div id="giveawayRulesModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'giveawayRulesModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="sheet-title" id="gwModalTitle">Giveaway Rules</div>
+      <div class="sheet-title" id="gwModalTitle" data-i18n="gwRulesTitle">Giveaway Rules</div>
       <img id="gwModalImg" class="giveaway-img hidden" alt="Giveaway Banner" />
       <div class="detail-box" style="margin-bottom: 12px;">
-        <div class="info-box-title">Schedule &amp; Status</div>
+        <div class="info-box-title" data-i18n="gwScheduleTitle">Schedule &amp; Status</div>
         <div id="gwModalSchedule" style="font-size:12.5px; color:var(--teal); font-weight:700;"></div>
       </div>
       <div class="detail-box" style="margin-bottom: 14px;">
-        <div class="info-box-title">Giveaway Rules</div>
+        <div class="info-box-title" data-i18n="gwRulesTitle">Giveaway Rules</div>
         <div id="gwModalRules" style="font-size:13px; color:var(--text); line-height:1.7; white-space:pre-line;"></div>
       </div>
-      <button type="button" class="confirm-btn" onclick="closeModal('giveawayRulesModal')">Close</button>
+      <button type="button" class="confirm-btn" onclick="closeModal('giveawayRulesModal')" data-i18n="closeBtn">Close</button>
     </div>
   </div>
 
   <div id="forgotPassModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'forgotPassModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="sheet-title">🔑 Forgot Password (Admin Code Reset)</div>
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;">
+      <div class="sheet-title" data-i18n="fpTitle">🔑 Forgot Password (Admin Code Reset)</div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;" data-i18n="fpDesc">
         အကောင့် မှန်ရဲ့သား Code မကျပါက Admin ထံမှ Recovery Code တောင်းပြီး Password အသစ် ပြန်သတ်မှတ်ပါ။
       </p>
-      <input type="tel" id="fpPhoneInput" class="app-input" placeholder="အကောင့်ဖွင့်ထားသော ဖုန်းနံပါတ်" />
-      <input type="text" id="fpAdminCodeInput" class="app-input" placeholder="Admin ထံမှ ရရှိသော Recovery Code (ဥပမာ - SZR-1001)" />
-      <input type="password" id="fpNewPassInput" class="app-input" placeholder="Password အသစ် (အနည်းဆုံး 4 လုံး)" />
-      <button type="button" class="secondary-btn" onclick="requestRecoveryCodeFromAdmin()">📩 Admin ထံ Code တောင်းရန် (Telegram)</button>
-      <button type="button" class="confirm-btn" onclick="resetPasswordWithAdminCode()">Reset Password</button>
+      <input type="tel" id="fpPhoneInput" class="app-input" placeholder="အကောင့်ဖွင့်ထားသော ဖုန်းနံပါတ်" data-i18n-placeholder="phFpPhone" />
+      <input type="text" id="fpAdminCodeInput" class="app-input" placeholder="Admin ထံမှ ရရှိသော Recovery Code (ဥပမာ - SZR-1001)" data-i18n-placeholder="phFpCode" />
+      <input type="password" id="fpNewPassInput" class="app-input" placeholder="Password အသစ် (အနည်းဆုံး 4 လုံး)" data-i18n-placeholder="phFpNewPass" />
+      <button type="button" class="secondary-btn" onclick="requestRecoveryCodeFromAdmin()" data-i18n="requestCodeBtn">📩 Admin ထံ Code တောင်းရန် (Telegram)</button>
+      <button type="button" class="confirm-btn" onclick="resetPasswordWithAdminCode()" data-i18n="resetPassBtn">Reset Password</button>
     </div>
   </div>
 
   <div id="orderSheet" class="sheet-backdrop" onclick="onBackdropClick(event, 'orderSheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="sheet-title">Order Summary</div>
+      <div class="sheet-title" data-i18n="orderSummaryTitle">Order Summary</div>
 
       <div class="summary-box">
         <div>
@@ -1586,56 +1573,56 @@
       </div>
 
       <div class="total-row">
-        <span style="color:var(--muted);">Total</span>
+        <span style="color:var(--muted);" data-i18n="totalLbl">Total</span>
         <span id="sheetTotalMmk" style="color:var(--gold); font-size:17px;">0 MMK</span>
       </div>
 
       <div class="player-card" id="playerInfoCard">
         <div class="player-head">
-          <span style="font-size:13.5px; font-weight:800;">Player Information</span>
-          <button type="button" class="how-find-link" onclick="openHowToFindId()">How to find ID?</button>
+          <span style="font-size:13.5px; font-weight:800;" data-i18n="playerInfoTitle">Player Information</span>
+          <button type="button" class="how-find-link" onclick="openHowToFindId()" data-i18n="howFindId">How to find ID?</button>
         </div>
 
         <div id="sheetMlbbInputs">
           <div class="id-row">
-            <input type="text" id="inpUserId" inputmode="numeric" class="app-input" placeholder="User ID" oninput="liveCheckAccount()" />
-            <input type="text" id="inpZoneId" inputmode="numeric" class="app-input" placeholder="Zone ID" oninput="liveCheckAccount()" />
+            <input type="text" id="inpUserId" inputmode="numeric" class="app-input" placeholder="User ID" data-i18n-placeholder="phUserId" oninput="liveCheckAccount()" />
+            <input type="text" id="inpZoneId" inputmode="numeric" class="app-input" placeholder="Zone ID" data-i18n-placeholder="phZoneId" oninput="liveCheckAccount()" />
           </div>
         </div>
 
         <div id="sheetPubgInputs" class="hidden">
-          <input type="text" id="inpPubgId" inputmode="numeric" class="app-input" placeholder="Player ID (Character ID)" oninput="liveCheckAccount()" />
+          <input type="text" id="inpPubgId" inputmode="numeric" class="app-input" placeholder="Player ID (Character ID)" data-i18n-placeholder="phPubgId" oninput="liveCheckAccount()" />
         </div>
 
-        <input type="text" id="inpIgn" class="app-input" placeholder="In-Game Name (IGN)" oninput="liveCheckAccount()" />
+        <input type="text" id="inpIgn" class="app-input" placeholder="In-Game Name (IGN)" data-i18n-placeholder="phIgn" oninput="liveCheckAccount()" />
 
         <div class="verify-preview" id="accountCheckBox">
           ID / Server / IGN ကို ဖြည့်သွင်းပြီး စစ်ဆေးပါ။
         </div>
       </div>
 
-      <button type="button" class="confirm-btn" onclick="proceedToCheckout()">Confirm</button>
+      <button type="button" class="confirm-btn" onclick="proceedToCheckout()" data-i18n="confirmBtn">Confirm</button>
     </div>
   </div>
 
   <div id="howIdModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'howIdModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="sheet-title">How to find ID?</div>
+      <div class="sheet-title" data-i18n="howFindId">How to find ID?</div>
       <div class="detail-box" style="margin-bottom:14px; font-size:13px; line-height:1.65;">
-        <div><strong>MLBB:</strong> Profile ကို နှိပ်ပြီး Avatar ဘေးရှိ <code>User ID (Zone ID)</code> ကို ကြည့်ပါ။</div>
-        <div style="margin-top:6px;"><strong>PUBG Mobile:</strong> Profile ကို နှိပ်ပြီး Name အောက်ရှိ <code>Character ID</code> ကို ကြည့်ပါ။</div>
+        <div data-i18n="howMlbbTip"><strong>MLBB:</strong> Profile ကို နှိပ်ပြီး Avatar ဘေးရှိ <code>User ID (Zone ID)</code> ကို ကြည့်ပါ။</div>
+        <div style="margin-top:6px;" data-i18n="howPubgTip"><strong>PUBG Mobile:</strong> Profile ကို နှိပ်ပြီး Name အောက်ရှိ <code>Character ID</code> ကို ကြည့်ပါ။</div>
       </div>
-      <button type="button" class="confirm-btn" onclick="closeModal('howIdModal')">Close</button>
+      <button type="button" class="confirm-btn" onclick="closeModal('howIdModal')" data-i18n="closeBtn">Close</button>
     </div>
   </div>
 
   <div id="supportModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'supportModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="sheet-title">Admin Contact</div>
-      <textarea id="supportMsgInput" class="app-input" rows="3" placeholder="မေးမြန်းလိုသည်များ ရေးပါ..."></textarea>
-      <button type="button" class="confirm-btn" style="margin-top:10px;" onclick="sendSupportToTg()">Send via Telegram</button>
+      <div class="sheet-title" data-i18n="supportTitle">Admin Contact</div>
+      <textarea id="supportMsgInput" class="app-input" rows="3" placeholder="မေးမြန်းလိုသည်များ ရေးပါ..." data-i18n-placeholder="phSupportMsg"></textarea>
+      <button type="button" class="confirm-btn" style="margin-top:10px;" onclick="sendSupportToTg()" data-i18n="sendViaTg">Send via Telegram</button>
     </div>
   </div>
 
@@ -1650,12 +1637,12 @@
     };
     const ADMIN_RECOVERY_CODES = window.ADMIN_RECOVERY_CODES || ["SZR-1001", "SZR-1002", "SZR-1003"];
     const MLBB_SERVERS = window.MLBB_SERVERS || [
-      { id: "Normal Server", badge: "ML", label: "Normal Server" },
-      { id: "Malaysia Server", badge: "🇲🇾", label: "Malaysia Server" },
-      { id: "Singapore Server", badge: "🇸🇬", label: "Singapore Server" },
-      { id: "Philippines Server", badge: "🇵🇭", label: "Philippines Server" },
-      { id: "Indonesia Server", badge: "🇮🇩", label: "Indonesia Server" },
-      { id: "Russia Server", badge: "🇷🇺", label: "Russia Server" }
+      { id: "Normal Server", badge: "ML", label: "Normal Server", enLabel: "Normal Server" },
+      { id: "Malaysia Server", badge: "🇲🇾", label: "Malaysia Server", enLabel: "Malaysia Server" },
+      { id: "Singapore Server", badge: "🇸🇬", label: "Singapore Server", enLabel: "Singapore Server" },
+      { id: "Philippines Server", badge: "🇵🇭", label: "Philippines Server", enLabel: "Philippines Server" },
+      { id: "Indonesia Server", badge: "🇮🇩", label: "Indonesia Server", enLabel: "Indonesia Server" },
+      { id: "Russia Server", badge: "🇷🇺", label: "Russia Server", enLabel: "Russia Server" }
     ];
     const DEFAULT_GAME_NEWS = window.DEFAULT_GAME_NEWS || [
       {
@@ -1687,58 +1674,211 @@
       { game: "PUBG", server: "Taiwan Server", package: "60 UC", mmk: 3900 },
       { game: "PUBG", server: "Taiwan Server", package: "325 UC", mmk: 19000 }
     ];
+
     const I18N_TEXTS = {
       MM: {
         hello: "မင်္ဂလာပါ၊",
+        guestName: "Guest",
         history: "မှတ်တမ်း",
         giveaway: "လက်ဆောင်",
         inbox: "အသိပေး",
         popularGames: "ရေပန်းစား ဂိမ်းများ",
+        syncingMmk: "MMK ချိတ်ဆက်နေသည်...",
+        gameMlbb: "Mobile Legends",
+        gamePubg: "PUBG Mobile",
         quickGuideTitle: "အသုံးပြုနည်း လမ်းညွှန်",
         guide1: "၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။",
         guide2: "၂။ Buy နှိပ်၍ User ID / Zone ID / Player ID / IGN ကို စစ်ဆေးပါ။",
         guide3: "၃။ KBZPay / WavePay ဖြင့် လွှဲပြီး Screenshot တင်ကာ Order အတည်ပြုပါ။",
+        aboutCategory: "About Category",
+        mlbbAbout1: "Mobile Legends Diamonds များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
+        mlbbAbout2: "Game ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။",
+        mlbbAbout3: "ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။",
+        pubgAbout1: "PUBG Mobile UC များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
+        pubgAbout2: "Player ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။",
+        pubgAbout3: "ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။",
+        srvGlobal: "Global Server",
+        srvTaiwan: "Taiwan Server",
+        selectPackageTitle: "Package ရွေးချယ်ရန်",
+        mmkOnlyDesc: "MMK တစ်မျိုးတည်းဖြင့် ဝယ်ယူနိုင်သော Package များ ဖြစ်ပါသည်။",
+        selectPackageSec: "Package ရွေးချယ်ပါ · MMK",
+        noPkgAvailable: "Package မရှိသေးပါ။",
+        buyBtn: "ဝယ်ယူမည်",
+        checkoutTitle: "ငွေပေးချေရန် (Checkout)",
+        orderSummaryTitle: "Order Summary",
+        playerInfoTitle: "Player Information",
+        paymentMethodTitle: "Payment Method",
+        paymentHint: "ကျသင့်ငွေကို အတိအကျ လွှဲပေးပြီး ငွေလွှဲပြေစာ Screenshot ကို ထည့်သွင်းပေးပါ။",
+        accountNameLbl: "Account Name",
+        accountNumberLbl: "Account Number",
+        copyBtn: "📋 Copy",
+        copiedMsg: "နံပါတ် Copy ကူးပြီးပါပြီ",
+        payInstructionsTitle: "ငွေလွှဲလမ်းညွှန် (Instructions)",
+        payInstructionsBody: "• <strong>09779877940 (SafeZone Official)</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>• Notes တွင် <strong>Payment</strong> ဟုသာ ထည့်ပေးပါ။<br/>• ငွေလွှဲပြေစာ Screenshot ကို အောက်တွင် တင်ပြီး Order တင်ပေးပါ။",
+        uploadSsTitle: "Upload Screenshot(s)",
+        addSsBtn: "📷 Add Screenshot",
+        confirmOrderBtn: "Confirm Order",
         historyTitle: "Order History",
         giveawayTitle: "Giveaway Seasons",
         inboxTitle: "Notifications",
         myAccount: "My Account",
+        notLoggedIn: "Not Logged In",
+        activeSessionTitle: "Active Account Session",
+        activeSessionDesc: "အကောင့်ဝင်ထားပြီးသား ဖြစ်သည့်အတွက် Password ခဏခဏ ရိုက်စရာမလိုပါ။",
+        phoneLbl: "Phone",
         signIn: "Sign In",
         createAccount: "Create Account",
+        forgotPassBtn: "Forgot Password? (Admin Code ဖြင့် ပြန်ပြင်မည်)",
         menuHistory: "My Order History",
         menuGiveaway: "Giveaway Area",
         menuLang: "Language (MM / EN)",
         menuTheme: "Dark / Light Mode",
         adminContact: "Admin Contact (@safezonegamingofficial)",
         shareApp: "Application Share",
+        tgChannel: "Telegram Channel",
+        fbPage: "Facebook Page",
+        tiktokLbl: "TikTok",
         menuLogout: "Sign Out",
+        gwRulesTitle: "Giveaway Rules",
+        gwScheduleTitle: "Schedule & Status",
+        closeBtn: "Close",
+        fpTitle: "🔑 Forgot Password (Admin Code Reset)",
+        fpDesc: "အကောင့် မှန်ရဲ့သား Code မကျပါက Admin ထံမှ Recovery Code တောင်းပြီး Password အသစ် ပြန်သတ်မှတ်ပါ။",
+        requestCodeBtn: "📩 Admin ထံ Code တောင်းရန် (Telegram)",
+        resetPassBtn: "Reset Password",
+        totalLbl: "Total",
+        howFindId: "How to find ID?",
+        howMlbbTip: "<strong>MLBB:</strong> Profile ကို နှိပ်ပြီး Avatar ဘေးရှိ <code>User ID (Zone ID)</code> ကို ကြည့်ပါ။",
+        howPubgTip: "<strong>PUBG Mobile:</strong> Profile ကို နှိပ်ပြီး Name အောက်ရှိ <code>Character ID</code> ကို ကြည့်ပါ။",
+        confirmBtn: "Confirm",
+        supportTitle: "Admin Contact",
+        sendViaTg: "Send via Telegram",
         ticker: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ MLBB Diamonds & PUBG UC များကို MMK ဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။",
-        langSwitched: "မြန်မာဘာသာသို့ ပြောင်းလဲပြီးပါပြီ"
+        langSwitched: "မြန်မာဘာသာသို့ ပြောင်းလဲပြီးပါပြီ",
+        phLoginPhone: "ဖုန်းနံပါတ် (ဥပမာ - 09779877940)",
+        phLoginPass: "Password ရိုက်ထည့်ပါ",
+        phRegName: "ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)",
+        phRegPhone: "ဖုန်းနံပါတ် (ဥပမာ - 09779877940)",
+        phRegPass: "ကိုယ်ပိုင် Password (အနည်းဆုံး 4 လုံး)",
+        phRegPassConfirm: "Password ထပ်မံရိုက်ထည့်ပါ",
+        phFpPhone: "အကောင့်ဖွင့်ထားသော ဖုန်းနံပါတ်",
+        phFpCode: "Admin ထံမှ ရရှိသော Recovery Code (ဥပမာ - SZR-1001)",
+        phFpNewPass: "Password အသစ် (အနည်းဆုံး 4 လုံး)",
+        phUserId: "User ID",
+        phZoneId: "Zone ID",
+        phPubgId: "Player ID (Character ID)",
+        phIgn: "In-Game Name (IGN)",
+        phSupportMsg: "မေးမြန်းလိုသည်များ ရေးပါ...",
+        checkPrompt: "ID / Server / IGN ကို ဖြည့်သွင်းပြီး စစ်ဆေးပါ။",
+        mlbbCheckHint: "User ID, Zone ID နှင့် In-Game Name ကို မှန်ကန်စွာ ဖြည့်ပါ။",
+        pubgCheckHint: "PUBG Player ID (ဂဏန်း ၇ လုံးမှ ၁၅ လုံး) ကို မှန်ကန်စွာ ဖြည့်ပါ။",
+        noGiveaway: "လက်ရှိ Giveaway Season မရှိသေးပါ။",
+        noInbox: "အသိပေးစာ အသစ်မရှိသေးပါ။",
+        noOrders: "You have no orders yet.",
+        signInRequiredMsg: "ကိုယ့် Order History ကြည့်ရန် ဖုန်းနံပါတ်နှင့် Password ဖြင့် Sign In ဝင်ပါ။",
+        goAuthBtn: "Go to Sign In / Create"
       },
       EN: {
         hello: "Welcome,",
+        guestName: "Guest",
         history: "History",
         giveaway: "Giveaway",
         inbox: "Alerts",
         popularGames: "Popular Games",
+        syncingMmk: "Syncing MMK...",
+        gameMlbb: "Mobile Legends",
+        gamePubg: "PUBG Mobile",
         quickGuideTitle: "Quick Guide",
         guide1: "1. Select a game, server, and MMK package.",
         guide2: "2. Tap Buy and verify your User ID / Zone ID / Player ID / IGN.",
         guide3: "3. Pay via KBZPay / WavePay, upload the receipt screenshot, and confirm.",
+        aboutCategory: "About Category",
+        mlbbAbout1: "Choose Mobile Legends Diamonds according to your account server.",
+        mlbbAbout2: "Enter your Game ID to verify your server and In-Game Name.",
+        mlbbAbout3: "Submit your order together with your payment receipt.",
+        pubgAbout1: "Choose PUBG Mobile UC according to your account server.",
+        pubgAbout2: "Enter your Player ID to verify your server and In-Game Name.",
+        pubgAbout3: "Submit your order together with your payment receipt.",
+        srvGlobal: "Global Server",
+        srvTaiwan: "Taiwan Server",
+        selectPackageTitle: "Select Package(s)",
+        mmkOnlyDesc: "Packages available to purchase in MMK.",
+        selectPackageSec: "Select Package(s) · MMK",
+        noPkgAvailable: "No packages available yet.",
+        buyBtn: "Buy",
+        checkoutTitle: "Checkout",
+        orderSummaryTitle: "Order Summary",
+        playerInfoTitle: "Player Information",
+        paymentMethodTitle: "Payment Method",
+        paymentHint: "Transfer the exact total amount and upload your payment screenshot.",
+        accountNameLbl: "Account Name",
+        accountNumberLbl: "Account Number",
+        copyBtn: "📋 Copy",
+        copiedMsg: "Number copied to clipboard",
+        payInstructionsTitle: "Payment Instructions",
+        payInstructionsBody: "• Transfer the exact MMK total to <strong>09779877940 (SafeZone Official)</strong>.<br/>• Put only <strong>Payment</strong> in Notes.<br/>• Upload your transfer screenshot below and confirm your order.",
+        uploadSsTitle: "Upload Screenshot(s)",
+        addSsBtn: "📷 Add Screenshot",
+        confirmOrderBtn: "Confirm Order",
         historyTitle: "Order History",
         giveawayTitle: "Giveaway Seasons",
         inboxTitle: "Notifications",
         myAccount: "My Account",
+        notLoggedIn: "Not Logged In",
+        activeSessionTitle: "Active Account Session",
+        activeSessionDesc: "You are already signed in; no need to re-enter your password.",
+        phoneLbl: "Phone",
         signIn: "Sign In",
         createAccount: "Create Account",
+        forgotPassBtn: "Forgot Password? (Reset with Admin Code)",
         menuHistory: "My Order History",
         menuGiveaway: "Giveaway Area",
         menuLang: "Language (MM / EN)",
         menuTheme: "Dark / Light Mode",
         adminContact: "Admin Contact (@safezonegamingofficial)",
         shareApp: "Application Share",
+        tgChannel: "Telegram Channel",
+        fbPage: "Facebook Page",
+        tiktokLbl: "TikTok",
         menuLogout: "Sign Out",
+        gwRulesTitle: "Giveaway Rules",
+        gwScheduleTitle: "Schedule & Status",
+        closeBtn: "Close",
+        fpTitle: "🔑 Forgot Password (Admin Code Reset)",
+        fpDesc: "If you forgot your password or code, request a recovery code from Admin and set a new password.",
+        requestCodeBtn: "📩 Request Code from Admin (Telegram)",
+        resetPassBtn: "Reset Password",
+        totalLbl: "Total",
+        howFindId: "How to find ID?",
+        howMlbbTip: "<strong>MLBB:</strong> Tap Profile and check <code>User ID (Zone ID)</code> next to your avatar.",
+        howPubgTip: "<strong>PUBG Mobile:</strong> Tap Profile and check your <code>Character ID</code> below your name.",
+        confirmBtn: "Confirm",
+        supportTitle: "Admin Contact",
+        sendViaTg: "Send via Telegram",
         ticker: "Welcome to SafeZone Gaming Store. Buy MLBB Diamonds & PUBG UC securely in MMK.",
-        langSwitched: "Switched to English"
+        langSwitched: "Switched to English",
+        phLoginPhone: "Phone number (e.g. 09779877940)",
+        phLoginPass: "Enter your password",
+        phRegName: "Customer name (e.g. Ko Kyaw)",
+        phRegPhone: "Phone number (e.g. 09779877940)",
+        phRegPass: "Create password (min 4 characters)",
+        phRegPassConfirm: "Confirm your password",
+        phFpPhone: "Registered phone number",
+        phFpCode: "Recovery Code from Admin (e.g. SZR-1001)",
+        phFpNewPass: "New password (min 4 characters)",
+        phUserId: "User ID",
+        phZoneId: "Zone ID",
+        phPubgId: "Player ID (Character ID)",
+        phIgn: "In-Game Name (IGN)",
+        phSupportMsg: "Write your message...",
+        checkPrompt: "Fill in ID / Server / IGN to verify.",
+        mlbbCheckHint: "Enter valid User ID, Zone ID, and In-Game Name.",
+        pubgCheckHint: "Enter a valid PUBG Player ID (7 to 15 digits).",
+        noGiveaway: "No active giveaway season.",
+        noInbox: "No new notifications.",
+        noOrders: "You have no orders yet.",
+        signInRequiredMsg: "Please sign in with your phone number and password to view Order History.",
+        goAuthBtn: "Go to Sign In / Create"
       }
     };
 
@@ -1763,13 +1903,34 @@
     let newsReadingPause = false;
     let newsAutoTimer = null;
 
+    function getText(key) {
+      const dict = I18N_TEXTS[lang] || I18N_TEXTS.MM;
+      return dict[key] || (I18N_TEXTS.MM[key] || "");
+    }
+
+    function getCopyMsg() {
+      return getText("copiedMsg");
+    }
+
     function applyLanguageUI() {
       const dict = I18N_TEXTS[lang] || I18N_TEXTS.MM;
+      document.documentElement.lang = lang === "EN" ? "en" : "my";
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (key && dict[key]) {
-          el.textContent = dict[key];
+        if (key && dict[key] !== undefined) {
+          if (key === "payInstructionsBody" || key === "howMlbbTip" || key === "howPubgTip") {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (key && dict[key] !== undefined) {
+          el.placeholder = dict[key];
         }
       });
 
@@ -1788,7 +1949,31 @@
         langBadgeEl.textContent = lang === "MM" ? "MM / EN" : "EN / MM";
       }
 
+      const themeBadgeEl = document.getElementById("themeModeBadge");
+      if (themeBadgeEl) {
+        themeBadgeEl.textContent = themeMode === "light" ? "Light" : "Dark";
+      }
+
+      if (currentServer) {
+        const titleEl = document.getElementById("pkgScreenTitle");
+        if (titleEl) {
+          const gName = currentGame === "MLBB" ? getText("gameMlbb") : getText("gamePubg");
+          titleEl.textContent = `${gName} · ${currentServer}`;
+        }
+      }
+
       renderGameNewsSlide(currentNewsIdx);
+      renderMlbbServers();
+      renderCategoryPills();
+      renderMmkPackages();
+      updateBuyButtonState();
+      selectPayMethod(paymentMethod);
+      renderGiveawayArea();
+      renderInboxArea();
+      if (document.getElementById("view-history") && !document.getElementById("view-history").classList.contains("hidden")) {
+        renderOrderHistory();
+      }
+      liveCheckAccount();
     }
 
     function normalizePhone(raw) {
@@ -1824,19 +2009,19 @@
       const passConfirm = document.getElementById("regPassConfirmInput").value;
 
       if (!name) {
-        showToast("ဝယ်သူအမည် ထည့်ပါ");
+        showToast(lang === "EN" ? "Please enter your name" : "ဝယ်သူအမည် ထည့်ပါ");
         return;
       }
       if (!phone || phone.length < 8) {
-        showToast("ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ");
+        showToast(lang === "EN" ? "Please enter a valid phone number" : "ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ");
         return;
       }
       if (!pass || pass.length < 4) {
-        showToast("Password အနည်းဆုံး 4 လုံး ထည့်ပါ");
+        showToast(lang === "EN" ? "Password must be at least 4 characters" : "Password အနည်းဆုံး 4 လုံး ထည့်ပါ");
         return;
       }
       if (pass !== passConfirm) {
-        showToast("Password နှစ်ခု မတူညီပါ");
+        showToast(lang === "EN" ? "Passwords do not match" : "Password နှစ်ခု မတူညီပါ");
         return;
       }
 
@@ -1848,14 +2033,13 @@
       };
       localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
 
-      // Account ဖွင့်ပြီးသည်နှင့် Session သိမ်းပြီး Password ထပ်မတောင်းစေရန် ဖွက်မည်
       activeSessionPhone = phone;
       localStorage.setItem("sz_active_session_phone", phone);
 
       document.getElementById("regPassInput").value = "";
       document.getElementById("regPassConfirmInput").value = "";
       syncCustomerUI();
-      showToast("အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
+      showToast(lang === "EN" ? "Account created and signed in!" : "အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
     }
 
     function loginWithPassword() {
@@ -1863,18 +2047,18 @@
       const pass = document.getElementById("loginPassInput").value;
 
       if (!phone || !pass) {
-        showToast("ဖုန်းနံပါတ် နှင့် Password ဖြည့်ပါ");
+        showToast(lang === "EN" ? "Please enter phone number and password" : "ဖုန်းနံပါတ် နှင့် Password ဖြည့်ပါ");
         return;
       }
 
       const user = usersDb[phone];
       if (!user) {
-        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိသေးပါ (Create Account နှိပ်ပါ)");
+        showToast(lang === "EN" ? "Account not found. Please tap Create Account." : "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိသေးပါ (Create Account နှိပ်ပါ)");
         return;
       }
 
       if (user.passHash !== simpleHash(phone + "::" + pass)) {
-        showToast("Password မှားယွင်းနေပါသည်!");
+        showToast(lang === "EN" ? "Incorrect password!" : "Password မှားယွင်းနေပါသည်!");
         return;
       }
 
@@ -1882,7 +2066,7 @@
       localStorage.setItem("sz_active_session_phone", phone);
       document.getElementById("loginPassInput").value = "";
       syncCustomerUI();
-      showToast("Sign In အောင်မြင်ပါသည်!");
+      showToast(lang === "EN" ? "Signed in successfully!" : "Sign In အောင်မြင်ပါသည်!");
     }
 
     function openForgotModal() {
@@ -1904,19 +2088,19 @@
       const newPass = document.getElementById("fpNewPassInput").value;
 
       if (!phone || !usersDb[phone]) {
-        showToast("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိပါ");
+        showToast(lang === "EN" ? "Account not found for this phone" : "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်မရှိပါ");
         return;
       }
       if (!ADMIN_RECOVERY_CODES.includes(code)) {
-        showToast("Admin Recovery Code မှားယွင်းနေပါသည်");
+        showToast(lang === "EN" ? "Invalid Admin Recovery Code" : "Admin Recovery Code မှားယွင်းနေပါသည်");
         return;
       }
       if (usedRecoveryCodes.includes(code)) {
-        showToast("ဤ Recovery Code ကို အသုံးပြုပြီးသား ဖြစ်ပါသည်");
+        showToast(lang === "EN" ? "This Recovery Code has already been used" : "ဤ Recovery Code ကို အသုံးပြုပြီးသား ဖြစ်ပါသည်");
         return;
       }
       if (!newPass || newPass.length < 4) {
-        showToast("Password အသစ် အနည်းဆုံး 4 လုံး ထည့်ပါ");
+        showToast(lang === "EN" ? "New password must be at least 4 characters" : "Password အသစ် အနည်းဆုံး 4 လုံး ထည့်ပါ");
         return;
       }
 
@@ -1931,7 +2115,7 @@
       document.getElementById("fpNewPassInput").value = "";
       closeModal("forgotPassModal");
       syncCustomerUI();
-      showToast("Password အသစ် ပြောင်းလဲပြီး အကောင့်ဝင်ပြီးပါပြီ!");
+      showToast(lang === "EN" ? "Password updated and signed in!" : "Password အသစ် ပြောင်းလဲပြီး အကောင့်ဝင်ပြီးပါပြီ!");
     }
 
     function logoutDirectly() {
@@ -1944,7 +2128,7 @@
     function syncCustomerUI() {
       const user = getLoggedInUser();
       const isLoggedIn = !!user;
-      const name = user ? user.name : "Guest";
+      const name = user ? user.name : getText("guestName");
       const letter = (name || "G").charAt(0).toUpperCase();
 
       if (document.getElementById("headerUserName")) document.getElementById("headerUserName").textContent = name;
@@ -1952,10 +2136,9 @@
       if (document.getElementById("profileDisplayName")) document.getElementById("profileDisplayName").textContent = name;
       if (document.getElementById("profileAvatarLetter")) document.getElementById("profileAvatarLetter").textContent = letter;
       if (document.getElementById("profileAccountTag")) {
-        document.getElementById("profileAccountTag").textContent = isLoggedIn ? user.phone : "Not Logged In";
+        document.getElementById("profileAccountTag").textContent = isLoggedIn ? user.phone : getText("notLoggedIn");
       }
 
-      // Account ဖွင့်ပြီးသား / ဝင်ပြီးသားဆိုလျှင် Sign In / Password form ကို ဖွက်ထားမည်
       if (document.getElementById("authFormsCard")) {
         document.getElementById("authFormsCard").classList.toggle("hidden", isLoggedIn);
       }
@@ -2012,7 +2195,7 @@
     function selectPubgServer(serverName) {
       currentGame = "PUBG";
       currentServer = serverName || "Global Server";
-      openPackageView("PUBG", currentServer, "PUBG Mobile · " + currentServer);
+      openPackageView("PUBG", currentServer, `${getText("gamePubg")} · ${currentServer}`);
     }
 
     function openGamePage(game) {
@@ -2078,14 +2261,14 @@
       grid.innerHTML = MLBB_SERVERS.map(s => `
         <div class="server-tile ${s.id === currentServer ? "active" : ""}" onclick="selectMlbbServer('${s.id}')">
           <div class="server-banner">${s.badge}</div>
-          <div class="server-label">${s.label}</div>
+          <div class="server-label">${lang === "EN" && s.enLabel ? s.enLabel : s.label}</div>
         </div>
       `).join("");
     }
 
     function selectMlbbServer(srvId) {
       currentServer = srvId;
-      openPackageView("MLBB", srvId, "Mobile Legends · " + srvId);
+      openPackageView("MLBB", srvId, `${getText("gameMlbb")} · ${srvId}`);
     }
 
     function parseCSVLine(line) {
@@ -2184,9 +2367,10 @@
 
       const row = document.getElementById("catPillsRow");
       if (!row) return;
-      row.innerHTML = pills.map(p => `
-        <button type="button" class="cat-pill ${currentCatFilter === p ? "active" : ""}" onclick="filterCategory('${p}')">${p}</button>
-      `).join("");
+      row.innerHTML = pills.map(p => {
+        const label = p === "ALL" ? (lang === "EN" ? "ALL" : "အားလုံး") : p;
+        return `<button type="button" class="cat-pill ${currentCatFilter === p ? "active" : ""}" onclick="filterCategory('${p}')">${label}</button>`;
+      }).join("");
     }
 
     function filterCategory(p) {
@@ -2232,7 +2416,7 @@
       const filtered = deduped.filter(i => matchCat(i.package, currentCatFilter));
 
       if (!filtered.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted); font-size:13px;">Package မရှိသေးပါ။</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted); font-size:13px;">${getText("noPkgAvailable")}</div>`;
         window.__visiblePkgs = [];
         return;
       }
@@ -2269,16 +2453,16 @@
       if (!btn) return;
       if (selectedPkg) {
         btn.classList.add("ready");
-        btn.textContent = `Buy · ${formatMmk(selectedPkg.mmk)}`;
+        btn.textContent = `${getText("buyBtn")} · ${formatMmk(selectedPkg.mmk)}`;
       } else {
         btn.classList.remove("ready");
-        btn.textContent = "Buy";
+        btn.textContent = getText("buyBtn");
       }
     }
 
     function openOrderSummarySheet() {
       if (!selectedPkg) {
-        showToast("Package တစ်ခု အရင်ရွေးချယ်ပါ");
+        showToast(lang === "EN" ? "Please select a package first" : "Package တစ်ခု အရင်ရွေးချယ်ပါ");
         return;
       }
       document.getElementById("sheetPkgName").textContent = selectedPkg.package;
@@ -2306,6 +2490,7 @@
       const ign = document.getElementById("inpIgn").value.trim();
       const box = document.getElementById("accountCheckBox");
       const card = document.getElementById("playerInfoCard");
+      if (!box || !card) return;
 
       if (currentGame === "MLBB") {
         const uid = document.getElementById("inpUserId").value.trim();
@@ -2315,7 +2500,7 @@
           box.innerHTML = `✓ <strong>${ign}</strong> (${currentServer}) · ID: ${uid} (${zid})`;
         } else {
           card.classList.remove("verified");
-          box.textContent = "User ID, Zone ID နှင့် In-Game Name ကို မှန်ကန်စွာ ဖြည့်ပါ။";
+          box.textContent = uid || zid || ign ? getText("mlbbCheckHint") : getText("checkPrompt");
         }
       } else {
         const pid = document.getElementById("inpPubgId").value.trim();
@@ -2324,7 +2509,7 @@
           box.innerHTML = `✓ <strong>${ign || "PUBG Player"}</strong> (${currentServer}) · Player ID: ${pid}`;
         } else {
           card.classList.remove("verified");
-          box.textContent = "PUBG Player ID (ဂဏန်း ၇ လုံးမှ ၁၅ လုံး) ကို မှန်ကန်စွာ ဖြည့်ပါ။";
+          box.textContent = pid || ign ? getText("pubgCheckHint") : getText("checkPrompt");
         }
       }
     }
@@ -2337,14 +2522,14 @@
         const uid = document.getElementById("inpUserId").value.trim();
         const zid = document.getElementById("inpZoneId").value.trim();
         if (!/^\d{5,12}$/.test(uid) || !/^\d{3,6}$/.test(zid) || !ign) {
-          showToast("User ID, Zone ID နှင့် IGN ကို မှန်ကန်စွာ ဖြည့်ပါ");
+          showToast(lang === "EN" ? "Please enter valid User ID, Zone ID, and IGN" : "User ID, Zone ID နှင့် IGN ကို မှန်ကန်စွာ ဖြည့်ပါ");
           return;
         }
         acctSummary = `User ID: ${uid} · Zone ID: ${zid}`;
       } else {
         const pid = document.getElementById("inpPubgId").value.trim();
         if (!/^\d{7,15}$/.test(pid)) {
-          showToast("PUBG Player ID ကို မှန်ကန်စွာ ဖြည့်ပါ");
+          showToast(lang === "EN" ? "Please enter a valid PUBG Player ID" : "PUBG Player ID ကို မှန်ကန်စွာ ဖြည့်ပါ");
           return;
         }
         acctSummary = `Player ID: ${pid}`;
@@ -2362,10 +2547,12 @@
         <div style="font-size:12px; color:var(--muted); margin-top:4px;">${currentGame} · ${currentServer}</div>
       `;
 
+      const pNameLbl = lang === "EN" ? "Player Name" : "Player Name";
+      const srvLbl = lang === "EN" ? "Server" : "Server";
       document.getElementById("coPlayerInfo").innerHTML = `
-        <div style="font-size:13px;"><strong>Player Name:</strong> ${ign || "-"}</div>
+        <div style="font-size:13px;"><strong>${pNameLbl}:</strong> ${ign || "-"}</div>
         <div style="font-size:13px; margin-top:4px;"><strong>${acctSummary}</strong></div>
-        <div style="font-size:12px; color:var(--teal); margin-top:4px;">Server: ${currentServer}</div>
+        <div style="font-size:12px; color:var(--teal); margin-top:4px;">${srvLbl}: ${currentServer}</div>
       `;
 
       selectPayMethod(paymentMethod);
@@ -2382,7 +2569,9 @@
       document.getElementById("payTileWave").classList.toggle("active", method === "WavePay");
       const qrBox = document.getElementById("qrBoxCard");
       qrBox.classList.toggle("wave-qr", method === "WavePay");
-      document.getElementById("qrHeading").textContent = `Scan QR to Pay (${method})`;
+      document.getElementById("qrHeading").textContent = lang === "EN"
+        ? `Scan QR to Pay (${method})`
+        : `QR Scan ဖတ်၍ ငွေလွှဲပါ (${method})`;
     }
 
     function handleScreenshotUpload(e) {
@@ -2417,7 +2606,7 @@
 
     async function submitOrderDirectToAdmin() {
       if (!screenshotDataUrl) {
-        showToast("ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
+        showToast(lang === "EN" ? "Please upload your payment screenshot first" : "ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
         return;
       }
 
@@ -2478,22 +2667,24 @@
       const user = getLoggedInUser();
 
       if (!user) {
-        document.getElementById("historyPageTitle").textContent = "Order History · Sign In Required";
+        document.getElementById("historyPageTitle").textContent = lang === "EN"
+          ? "Order History · Sign In Required"
+          : "Order History · Sign In လိုအပ်ပါသည်";
         box.innerHTML = `
           <div class="empty-state">
             <div style="font-size:38px; margin-bottom:10px;">🔒</div>
-            <div style="margin-bottom:14px;">ကိုယ့် Order History ကြည့်ရန် ဖုန်းနံပါတ်နှင့် Password ဖြင့် Sign In ဝင်ပါ။</div>
-            <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">Go to Sign In / Create</button>
+            <div style="margin-bottom:14px;">${getText("signInRequiredMsg")}</div>
+            <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">${getText("goAuthBtn")}</button>
           </div>
         `;
         return;
       }
 
       const myOrders = getMyOrders();
-      document.getElementById("historyPageTitle").textContent = `Order History · ${user.phone}`;
+      document.getElementById("historyPageTitle").textContent = `${getText("historyTitle")} · ${user.phone}`;
 
       if (!myOrders.length) {
-        box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>You have no orders yet.</div></div>`;
+        box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>${getText("noOrders")}</div></div>`;
         return;
       }
 
@@ -2519,22 +2710,21 @@
       const box = document.getElementById("giveawayContainer");
       if (!box) return;
       if (!adminGiveaways.length) {
-        box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🎁</div><div>လက်ရှိ Giveaway Season မရှိသေးပါ။</div></div>`;
+        box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🎁</div><div>${getText("noGiveaway")}</div></div>`;
       }
     }
 
     function renderInboxArea() {
       const box = document.getElementById("inboxContainer");
       if (!box) return;
-      box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🔔</div><div>အသိပေးစာ အသစ်မရှိသေးပါ။</div></div>`;
+      box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🔔</div><div>${getText("noInbox")}</div></div>`;
     }
 
     function toggleLang() {
       lang = lang === "MM" ? "EN" : "MM";
       localStorage.setItem("sz_lang", lang);
       applyLanguageUI();
-      const dict = I18N_TEXTS[lang] || I18N_TEXTS.MM;
-      showToast(dict.langSwitched);
+      showToast(getText("langSwitched"));
     }
 
     function toggleThemeMode() {
@@ -2680,8 +2870,6 @@
       syncCustomerUI();
       applyLanguageUI();
       startNewsAutoSlide();
-      renderInboxArea();
-      renderGiveawayArea();
       loadSheetPrices();
     });
   </script>

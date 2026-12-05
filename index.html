@@ -2337,12 +2337,17 @@
       document.getElementById("pkgScreenTitle").textContent = title;
       document.getElementById("pkgBannerSub").textContent = `${game} (${server}) · MMK`;
 
-      const badge = document.getElementById("pkgGameLogoBadge");
-      if (badge) {
-        badge.className = "game-logo-badge " + (game === "MLBB" ? "game-logo-mlbb" : "game-logo-pubg");
-        badge.textContent = game === "MLBB" ? "innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />" : "PUBG";
-      }
-
+const badge = document.getElementById("pkgGameLogoBadge");
+if (badge) {
+  badge.className = "game-logo-badge " + (game === "MLBB" ? "game-logo-mlbb" : "game-logo-pubg");
+  if (game === "MLBB") {
+    badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />';
+  } else {
+    badge.textContent = "PUBG";
+  }
+}
+      
+      
       renderCategoryPills();
       renderMmkPackages();
       window.scrollTo({ top: 0, behavior: "smooth" });

@@ -520,57 +520,86 @@
       color: var(--text);
       margin-bottom: 4px;
     }
-.sz-server-grid {
+
+    .server-grid {
+  padding: 0 16px 18px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 
-.sz-server-card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.sz-server-media {
+.server-tile {
   position: relative;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #111622;
-  aspect-ratio: 16 / 9;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
 }
 
-.sz-server-img {
+.server-tile:active {
+  transform: scale(0.98);
+}
+
+.server-tile.active {
+  border-color: var(--purple-bright);
+  box-shadow: 0 0 0 1px var(--purple-bright);
+}
+
+.server-banner {
+  position: relative;
+  height: 92px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--card-2);
+}
+
+.server-banner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.sz-server-vignette {
+.server-banner::after {
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 15, 28, 0.25) 0%, rgba(10, 15, 28, 0.65) 100%);
+  background: linear-gradient(180deg, rgba(18, 11, 30, 0.08) 0%, rgba(18, 11, 30, 0.32) 100%);
+  pointer-events: none;
 }
 
-.sz-server-code-badge {
+.server-flag-tag {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 7px;
+  right: 7px;
   z-index: 2;
-  padding: 3px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.85);
-  color: #facc15;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.6px;
+  line-height: 1.1;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.68);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  line-height: 1.2;
+  backdrop-filter: blur(4px);
 }
-    
+
+.server-label {
+  padding: 9px 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  background: var(--card);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
     
     .pubg-tile {
       display: flex;

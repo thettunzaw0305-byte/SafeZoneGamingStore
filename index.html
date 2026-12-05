@@ -1284,7 +1284,31 @@
 
       <div class="server-grid" id="mlbbServerGrid"></div>
     </div>
+    <div id="view-pubg-servers" class="hidden">
+      <div class="sub-topbar">
+        <button type="button" class="back-btn" onclick="goHome()">←</button>
+        <div class="sub-title">PUBG Mobile</div>
+      </div>
 
+      <div class="info-box">
+        <div class="info-box-title">About Category</div>
+        <div>PUBG Mobile UC များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
+        <div>Player ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
+        <div>ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
+      </div>
+
+      <div class="server-grid" id="pubgServerGrid">
+        <div class="server-card" onclick="selectPubgServer('Global Server')">
+          <div class="server-flag">🌐</div>
+          <div class="server-name">Global Server</div>
+        </div>
+        <div class="server-card" onclick="selectPubgServer('Taiwan Server')">
+          <div class="server-flag">🇹🇼</div>
+          <div class="server-name">Taiwan Server</div>
+        </div>
+      </div>
+    </div>
+    
     <!-- ==================== VIEW 3: PACKAGE GRID (MMK ONLY) ==================== -->
     <div id="view-packages" class="hidden">
       <div class="sub-topbar">

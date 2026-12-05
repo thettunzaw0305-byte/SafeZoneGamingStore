@@ -52,6 +52,7 @@
       --ticker-text: #24153d;
     }
 
+    /* DYNAMIC GAME BACKGROUND THEMES */
     body.game-theme-mlbb {
       --bg: #091329;
       --bg-grad-1: #0c1d3d;
@@ -328,6 +329,7 @@
       100% { transform: translateX(-100%); }
     }
 
+    /* SWIPEABLE + AUTO GAME UPDATE SLIDER */
     .update-news-wrap { padding: 0 16px 12px; }
 
     .update-news-card {
@@ -1102,6 +1104,8 @@
     }
 
     .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ALWAYS AT END OF STYLE SO NOTHING OVERRIDES IT */
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1647,7 +1651,11 @@
     const ADMIN_RECOVERY_CODES = window.ADMIN_RECOVERY_CODES || ["SZR-1001", "SZR-1002", "SZR-1003"];
     const MLBB_SERVERS = window.MLBB_SERVERS || [
       { id: "Normal Server", badge: "ML", label: "Normal Server" },
-      { id: "SG / MY Server", badge: "SG", label: "SG / MY Server" }
+      { id: "Malaysia Server", badge: "🇲🇾", label: "Malaysia Server" },
+      { id: "Singapore Server", badge: "🇸🇬", label: "Singapore Server" },
+      { id: "Philippines Server", badge: "🇵🇭", label: "Philippines Server" },
+      { id: "Indonesia Server", badge: "🇮🇩", label: "Indonesia Server" },
+      { id: "Russia Server", badge: "🇷🇺", label: "Russia Server" }
     ];
     const DEFAULT_GAME_NEWS = window.DEFAULT_GAME_NEWS || [
       {

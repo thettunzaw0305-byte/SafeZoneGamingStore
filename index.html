@@ -2970,7 +2970,7 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
         `;
         return;
       }
-        let __szOrderSyncTimer = null;
+            let __szOrderSyncTimer = null;
 
     async function syncMyOrderStatusesFromFirebase() {
       const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
@@ -3012,30 +3012,20 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
           if (typeof saveMyOrders === "function") {
             saveMyOrders(updatedList, phone);
           }
-
-                  if (changed) {
-          if (typeof allOrdersStore !== "undefined" && allOrdersStore && typeof allOrdersStore === "object") {
-            allOrdersStore[phone] = updatedList;
-          }
-          if (typeof saveMyOrders === "function") {
-            saveMyOrders(updatedList, phone);
-          }
           if (typeof renderOrderHistory === "function") {
             renderOrderHistory();
           }
-        
-      
         }
       } catch (err) {
         // network error ignore
       }
-    
+    }
 
     document.addEventListener("DOMContentLoaded", () => {
       syncMyOrderStatusesFromFirebase();
       if (!__szOrderSyncTimer) {
         __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
-      }
+   }
     });
       
       

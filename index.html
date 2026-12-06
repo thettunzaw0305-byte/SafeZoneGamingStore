@@ -3158,21 +3158,35 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
     document.addEventListener("DOMContentLoaded", function () {
       initPreventPullToRefresh();
       showView("view-home");
+            history.replaceState({ view: "view-home" }, "");
+      
       document.body.classList.toggle("light-mode", themeMode === "light");
       applyLanguageUI();
       syncCustomerUI();
       startNewsAutoSlide();
       loadSheetPrices();
     });
-    window.addEventListener("popstate", function (e) {
-  const openSheet = Array.from(document.querySelectorAll(".sheet-backdrop.open")).pop();
-  if (openSheet) {
-    openSheet.classList.remove("open");
-    return;
-  }
-  const viewId = (e.state && e.state.view) || "view-home";
-  showView(viewId);
-});
+        window.addEventListener("popstate", function (e) {
+      const openSheet = Array.from(document.querySelectorAll(".sheet-backdrop.open")).pop();
+      if (openSheet) {
+        openSheet.classList.remove("open");
+        return;
+      }
+
+      const currentView = getCurrentViewName();
+      const viewId = (e.state && e.state.view) || "view-home";
+
+      if (currentView === "view-home" && viewId === "view-home") {
+        history.pushState({ view: "view-home" }, "");
+        return;
+      }
+
+      showView(viewId);
+      if (viewId === "view-home") {
+        history.pushState({ view: "view-home" }, "");
+      }
+    });
+    
     
     
   </script>

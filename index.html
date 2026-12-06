@@ -2315,7 +2315,11 @@
         target.classList.remove("hidden");
       }
     }
-    
+    function getCurrentViewName() {
+  const v = Array.from(document.querySelectorAll("[id^='view-']")).find(el => !el.classList.contains("hidden"));
+  return v ? v.id : "view-home";
+}
+
     
 
     function goHome() {
@@ -2332,6 +2336,8 @@
       if (name === "profile") syncCustomerUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+    history.pushState({ view: getCurrentViewName() }, "");
+
 
     function openPubgServersView() {
       currentGame = "PUBG";
@@ -2364,6 +2370,7 @@
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+ history.pushState({ view: getCurrentViewName() }, "");
 
     function backFromPackages() {
       if (currentGame === "MLBB") {
@@ -2396,6 +2403,8 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       renderMmkPackages();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+    history.pushState({ view: getCurrentViewName() }, "");
+
 
     function applyGameTheme(game) {
       document.body.classList.remove("game-theme-mlbb", "game-theme-pubg");
@@ -3155,6 +3164,16 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       startNewsAutoSlide();
       loadSheetPrices();
     });
+    window.addEventListener("popstate", function (e) {
+  const openSheet = Array.from(document.querySelectorAll(".sheet-backdrop.open")).pop();
+  if (openSheet) {
+    openSheet.classList.remove("open");
+    return;
+  }
+  const viewId = (e.state && e.state.view) || "view-home";
+  showView(viewId);
+});
+    
     
   </script>
 </body>

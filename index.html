@@ -2027,16 +2027,7 @@
     let newsReadingPause = false;
     let newsAutoTimer = null;
     let ptrStartY = 0;
-        let newsAutoTimer = null;
-    let ptrStartY = 0;
-
-    let isHandlingPopState = false;
-
-    function getCurrentActiveViewId() {
-      const active = Array.from(document.querySelectorAll("[id^='view-']"))
-        .find(el => !el.classList.contains("hidden"));
-      return active ? active.id : "view-home";
-    }
+        
     function initPreventPullToRefresh() {
       document.addEventListener("touchstart", function (e) {
         if (e.touches && e.touches.length === 1) {

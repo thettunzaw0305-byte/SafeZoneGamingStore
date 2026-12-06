@@ -2970,7 +2970,64 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
         `;
         return;
       }
+    let __szOrderSyncTimer = null;
 
+    async function syncMyOrderStatusesFromFirebase() {
+      const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
+      if (!user || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
+
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
+        if (!res.ok) return;
+        const fbOrders = await res.json();
+        if (!fbOrders || typeof fbOrders !== "object") return;
+
+        let changed = false;
+        const allSavedOrders = JSON.parse(localStorage.getItem("sz_orders_v1") || localStorage.getItem("orders") || "[]");
+
+        const updatedList = Array.isArray(allSavedOrders) ? allSavedOrders.map(item => {
+          const remote = fbOrders[item.id];
+          if (!remote) return item;
+
+          const nextStatus = remote.status || item.status || "Pending";
+          const nextReason = remote.rejectReason || "";
+          if (item.status !== nextStatus || (item.rejectReason || "") !== nextReason) {
+            changed = true;
+            return {
+              ...item,
+              status: nextStatus,
+              rejectReason: nextReason,
+              updatedAt: remote.updatedAt || Date.now()
+            };
+          }
+          return item;
+        }) : [];
+
+        if (changed) {
+          if (localStorage.getItem("sz_orders_v1") !== null) {
+            localStorage.setItem("sz_orders_v1", JSON.stringify(updatedList));
+          }
+          if (localStorage.getItem("orders") !== null) {
+            localStorage.setItem("orders", JSON.stringify(updatedList));
+          }
+          const historyBox = document.getElementById("orderHistoryContainer");
+          if (historyBox && historyBox.offsetParent !== null && typeof renderOrderHistory === "function") {
+            renderOrderHistory();
+          }
+        }
+      } catch (err) {
+        // network error ignore
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncMyOrderStatusesFromFirebase();
+      if (!__szOrderSyncTimer) {
+        __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
+      }
+    });
+
+      
       const myOrders = getMyOrders();
       document.getElementById("historyPageTitle").textContent = `${getText("historyTitle")} · ${user.phone}`;
 

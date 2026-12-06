@@ -2324,14 +2324,7 @@
         target.classList.remove("hidden");
       }
     }
-    const _origShowView = showView;
-showView = function (viewId) {
-  const prevId = getCurrentActiveViewId();
-  _origShowView(viewId);
-  if (!isHandlingPopState && viewId !== "view-home" && prevId !== viewId) {
-    history.pushState({ viewId }, "");
-  }
-};
+    
     
 
     function goHome() {
@@ -3171,41 +3164,6 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       startNewsAutoSlide();
       loadSheetPrices();
     });
-    window.addEventListener("popstate", function (event) {
-  isHandlingPopState = true;
-  try {
-    const openSheet = Array.from(document.querySelectorAll(".sheet-backdrop.open")).pop();
-    if (openSheet) {
-      openSheet.classList.remove("open");
-      return;
-    }
-
-    const targetView = (event.state && event.state.viewId) || "view-home";
-    _origShowView(targetView);
-    if (targetView === "view-home") {
-      applyGameTheme("");
-    } else if (targetView === "view-mlbb-servers") {
-      applyGameTheme("MLBB");
-      renderMlbbServers();
-    } else if (targetView === "view-pubg-servers") {
-      applyGameTheme("PUBG");
-    } else if (targetView === "view-packages") {
-      applyGameTheme(currentGame);
-      renderCategoryPills();
-      renderMmkPackages();
-    } else if (targetView === "view-history") {
-      renderOrderHistory();
-    } else if (targetView === "view-giveaway") {
-      renderGiveawayArea();
-    } else if (targetView === "view-notifications") {
-      renderInboxArea();
-    } else if (targetView === "view-profile") {
-      syncCustomerUI();
-    }
-  } finally {
-    isHandlingPopState = false;
-  }
-});
     
   </script>
 </body>

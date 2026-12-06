@@ -2970,11 +2970,12 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
         `;
         return;
       }
-    let __szOrderSyncTimer = null;
+        let __szOrderSyncTimer = null;
 
     async function syncMyOrderStatusesFromFirebase() {
       const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
-      if (!user || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
+      const phone = user?.phone || (typeof activeSessionPhone !== "undefined" ? activeSessionPhone : "");
+      if (!phone || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
 
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
@@ -2983,9 +2984,10 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
         if (!fbOrders || typeof fbOrders !== "object") return;
 
         let changed = false;
-        const allSavedOrders = JSON.parse(localStorage.getItem("sz_orders_v1") || localStorage.getItem("orders") || "[]");
+        const currentList = typeof getMyOrders === "function" ? getMyOrders(phone) : [];
+        if (!Array.isArray(currentList) || !currentList.length) return;
 
-        const updatedList = Array.isArray(allSavedOrders) ? allSavedOrders.map(item => {
+        const updatedList = currentList.map(item => {
           const remote = fbOrders[item.id];
           if (!remote) return item;
 
@@ -3001,15 +3003,16 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
             };
           }
           return item;
-        }) : [];
+        });
 
         if (changed) {
-          if (localStorage.getItem("sz_orders_v1") !== null) {
-            localStorage.setItem("sz_orders_v1", JSON.stringify(updatedList));
+          if (typeof allOrdersStore !== "undefined" && allOrdersStore && typeof allOrdersStore === "object") {
+            allOrdersStore[phone] = updatedList;
           }
-          if (localStorage.getItem("orders") !== null) {
-            localStorage.setItem("orders", JSON.stringify(updatedList));
+          if (typeof saveMyOrders === "function") {
+            saveMyOrders(updatedList, phone);
           }
+
           const historyBox = document.getElementById("orderHistoryContainer");
           if (historyBox && historyBox.offsetParent !== null && typeof renderOrderHistory === "function") {
             renderOrderHistory();
@@ -3026,7 +3029,7 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
         __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
       }
     });
-
+      
       
       const myOrders = getMyOrders();
       document.getElementById("historyPageTitle").textContent = `${getText("historyTitle")} · ${user.phone}`;

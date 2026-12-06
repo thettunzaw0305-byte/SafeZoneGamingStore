@@ -4,33 +4,974 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SafeZone Gaming Store</title>
-  <!-- လိုအပ်ပါက မူရင်း <style> အပိုင်းကို ဤနေရာတွင် ထည့်သွင်းပါ -->
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0e1320;
+      --surface-2: #141b2d;
+      --text: #f3f6ff;
+      --muted: #8b95b0;
+      --line: rgba(255, 255, 255, 0.08);
+      --gold: #f5b942;
+      --gold-2: #ffd97d;
+      --teal: #20c997;
+      --danger: #ff5c77;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light-mode {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --text: #111827;
+      --muted: #5b657d;
+      --line: rgba(17, 24, 39, 0.09);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 32px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guest-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+    }
+
+    .guest-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #e08e1b);
+      color: #111;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-nav-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quick-pill {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ticker-wrap {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      padding: 7px 14px;
+      font-size: 12px;
+      color: var(--gold-2);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .section-block {
+      padding: 14px 16px 4px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .game-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .game-card-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .news-visual {
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.16), rgba(32, 201, 151, 0.12));
+    }
+
+    .news-body {
+      padding: 12px 14px 14px;
+    }
+
+    .news-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .news-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 15;
+    }
+
+    .back-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-title {
+      font-size: 15px;
+      font-weight: 800;
+      flex: 1;
+    }
+
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .server-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .server-tile.active {
+      border-color: var(--gold);
+    }
+
+    .server-banner {
+      position: relative;
+      height: 76px;
+      background: var(--surface-2);
+    }
+
+    .server-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .server-flag-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .server-label {
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px 4px;
+      overflow-x: auto;
+    }
+
+    .cat-pill {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-pill.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 12px 16px 90px;
+    }
+
+    .pkg-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .pkg-item.selected {
+      border-color: var(--gold);
+      background: rgba(245, 185, 66, 0.08);
+    }
+
+    .pkg-check {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .pkg-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .pkg-mmk {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .buy-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 10px 16px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      z-index: 18;
+    }
+
+    .buy-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .buy-btn.ready {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .detail-box, .menu-card, .order-card, .player-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .info-box-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pay-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .pay-tile.active {
+      border-color: var(--gold);
+      background: rgba(245, 185, 66, 0.1);
+    }
+
+    .qr-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .qr-img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin: 8px auto;
+      display: block;
+      background: #fff;
+      padding: 6px;
+    }
+
+    .app-input {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      margin-bottom: 9px;
+      outline: none;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #111;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .menu-row:last-child {
+      border-bottom: none;
+    }
+
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 12px 16px 24px;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line);
+      margin: 0 auto 10px;
+    }
+
+    .sheet-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .summary-box, .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .id-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .verify-preview {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .st-pending {
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--gold);
+    }
+
+    .st-done {
+      background: rgba(32, 201, 151, 0.16);
+      color: var(--teal);
+    }
+
+    .st-rejected {
+      background: rgba(255, 92, 119, 0.16);
+      color: var(--danger);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
-  <!-- မူရင်း view-home / view-mlbb-servers / view-pubg-servers / view-packages / view-checkout / view-profile HTML များ -->
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-left" onclick="goHome()">
+        <img src="./SZGSLogo.png" alt="SafeZone Gaming Store" class="brand-logo" />
+        <span class="brand-name">SafeZone Gaming</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="chip-btn" id="langBadge" onclick="toggleLang()">MM / EN</button>
+        <button type="button" class="chip-btn" id="themeModeBadge" onclick="toggleThemeMode()">Dark</button>
+      </div>
+    </header>
 
-  <div class="menu-row" onclick="openSocialLink('tt')">
-    <div class="menu-left">
-      <span class="menu-logo-badge logo-tt">🎵</span>
-      <span data-i18n="tiktokLbl">TikTok</span>
+    <div class="guest-bar">
+      <div class="guest-user" onclick="openSubView('profile')">
+        <div class="avatar-circle" id="avatarLetter">G</div>
+        <div>
+          <div style="font-size:11px; color:var(--muted);" data-i18n="hello">မင်္ဂလာပါ၊</div>
+          <div style="font-size:13.5px; font-weight:800;" id="headerUserName" data-i18n="guestName">Guest</div>
+        </div>
+      </div>
+      <div class="quick-nav-pills">
+        <button type="button" class="quick-pill" onclick="openSubView('history')" data-i18n="history">မှတ်တမ်း</button>
+        <button type="button" class="quick-pill" onclick="openSubView('giveaway')" data-i18n="giveaway">လက်ဆောင်</button>
+        <button type="button" class="quick-pill" onclick="openSubView('notifications')" data-i18n="inbox">အသိပေး</button>
+      </div>
     </div>
-    <span class="menu-arrow">›</span>
+
+    <div class="ticker-wrap">
+      <span id="tickerText">SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ MLBB Diamonds &amp; PUBG UC များကို MMK ဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။</span>
+    </div>
+
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div class="section-block">
+        <div class="section-title">
+          <span data-i18n="popularGames">ရေပန်းစား ဂိမ်းများ</span>
+          <span style="font-size:11.5px; color:var(--teal);" id="sheetSyncLabel" data-i18n="syncingMmk">MMK ဈေးနှုန်း အသင့်ရှိပါပြီ ✓</span>
+        </div>
+        <div class="games-grid">
+          <div class="game-card" onclick="openGamePage('MLBB')">
+            <div style="font-size:24px;">💎</div>
+            <div class="game-card-title" data-i18n="gameMlbb">မိုဘိုင်း လက်ကျန်</div>
+            <div class="game-card-sub">MLBB · <span id="mlbbPkgCount">ML</span></div>
+          </div>
+          <div class="game-card" onclick="openGamePage('PUBG')">
+            <div style="font-size:24px;">🔫</div>
+            <div class="game-card-title" data-i18n="gamePubg">ပက်ကျိ</div>
+            <div class="game-card-sub">PUBG · <span id="pubgPkgCount">UC</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">
+          <span>News &amp; Updates</span>
+          <div>
+            <button type="button" class="chip-btn" onclick="prevNewsSlide(event)">‹</button>
+            <button type="button" class="chip-btn" onclick="nextNewsSlide(event)">›</button>
+          </div>
+        </div>
+        <div class="news-card"
+             onclick="onUpdateNewsTap()"
+             onmouseenter="pauseNewsForRead(true)"
+             onmouseleave="pauseNewsForRead(false)"
+             ontouchstart="onNewsTouchStart(event)"
+             ontouchend="onNewsTouchEnd(event)">
+          <div class="news-visual news-vis-1" id="updateNewsVisual">
+            <span id="newsBadge" style="font-size:11px; font-weight:800;">GAME UPDATE NEWS</span>
+            <span id="newsIcon" style="font-size:22px;">💎</span>
+            <img id="newsImgThumb" class="hidden" alt="News" />
+          </div>
+          <div class="news-body">
+            <div class="news-title" id="newsTitle">MLBB Weekly Pass &amp; Skin Patch</div>
+            <div class="news-desc" id="newsDesc">လက်ရှိ Event &amp; Patch Update များအတွက် MMK Package များ အသင့်ရှိပါသည်။</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="detail-box">
+          <div class="info-box-title" data-i18n="quickGuideTitle">အသုံးပြုနည်း လမ်းညွှန်</div>
+          <div style="font-size:12.5px; line-height:1.65;" data-i18n="guide1">၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။</div>
+          <div style="font-size:12.5px; line-height:1.65;" data-i18n="guide2">၂။ Buy နှိပ်၍ User ID / Zone ID / Player ID / IGN ကို စစ်ဆေးပါ။</div>
+          <div style="font-size:12.5px; line-height:1.65;" data-i18n="guide3">၃။ KBZPay / WavePay ဖြင့် လွှဲပြီး Screenshot တင်ကာ Order အတည်ပြုပါ။</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MLBB SERVERS VIEW -->
+    <section id="view-mlbb-servers" class="hidden">
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">‹ Back</button>
+        <div class="sub-title" data-i18n="gameMlbb">မိုဘိုင်း လက်ကျန်</div>
+      </div>
+      <div class="server-grid" id="mlbbServerGrid"></div>
+    </section>
+
+    <!-- PUBG SERVERS VIEW -->
+    <section id="view-pubg-servers" class="hidden">
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">‹ Back</button>
+        <div class="sub-title" data-i18n="gamePubg">ပက်ကျိ</div>
+      </div>
+      <div class="server-grid">
+        <div class="server-tile" onclick="selectPubgServer('Global Server')">
+          <div class="server-banner">
+            <span class="server-flag-tag">🌐 GLOBAL</span>
+          </div>
+          <div class="server-label" data-i18n="srvGlobal">Global Server</div>
+        </div>
+        <div class="server-tile" onclick="selectPubgServer('Taiwan Server')">
+          <div class="server-banner">
+            <span class="server-flag-tag">🇹🇼 TAIWAN</span>
+          </div>
+          <div class="server-label" data-i18n="srvTaiwan">Taiwan Server</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES VIEW -->
+    <section id="view-packages" class="hidden">
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="backFromPackages()">‹ Back</button>
+        <div class="sub-title" id="pkgScreenTitle" data-i18n="selectPackageTitle">Package ရွေးချယ်ရန်</div>
+        <button type="button" class="chip-btn" id="refreshPricesBtn" onclick="manualRefreshPrices()">↻</button>
+      </div>
+      <div style="padding:10px 16px 0; display:flex; align-items:center; gap:10px;">
+        <div id="pkgGameLogoBadge"></div>
+        <div>
+          <div style="font-size:12px; color:var(--muted);" id="pkgBannerSub">MMK</div>
+          <div style="font-size:12px; color:var(--muted);" data-i18n="mmkOnlyDesc">MMK တစ်မျိုးတည်းဖြင့် ဝယ်ယူနိုင်သော Package များ ဖြစ်ပါသည်။</div>
+        </div>
+      </div>
+      <div class="cat-pills" id="catPillsRow"></div>
+      <div class="pkg-grid" id="mmkPackageGrid"></div>
+      <div class="buy-bar">
+        <button type="button" class="buy-btn" id="buyBtn" onclick="openOrderSummarySheet()" data-i18n="buyBtn">ဝယ်ယူမည်</button>
+      </div>
+    </section>
+
+    <!-- CHECKOUT VIEW -->
+    <section id="view-checkout" class="hidden">
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="backToPackagesFromCheckout()">‹ Back</button>
+        <div class="sub-title" data-i18n="checkoutTitle">ငွေပေးချေရန် (Checkout)</div>
+      </div>
+      <div class="section-block">
+        <div class="detail-box" style="margin-bottom:10px;">
+          <div class="info-box-title" data-i18n="orderSummaryTitle">Order Summary</div>
+          <div id="coOrderSummary"></div>
+        </div>
+        <div class="detail-box" style="margin-bottom:10px;">
+          <div class="info-box-title" data-i18n="playerInfoTitle">Player Information</div>
+          <div id="coPlayerInfo"></div>
+        </div>
+        <div class="detail-box" style="margin-bottom:10px;">
+          <div class="info-box-title" data-i18n="paymentMethodTitle">Payment Method</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;" data-i18n="paymentHint">ကျသင့်ငွေကို အတိအကျ လွှဲပေးပြီး ငွေလွှဲပြေစာ Screenshot ကို ထည့်သွင်းပေးပါ။</div>
+          <div class="pay-grid">
+            <div class="pay-tile active" id="payTileKBZ" onclick="selectPayMethod('KBZPay')">KBZPay</div>
+            <div class="pay-tile" id="payTileWave" onclick="selectPayMethod('WavePay')">WavePay</div>
+          </div>
+          <div class="qr-box" id="qrBoxCard">
+            <div id="qrHeading" style="font-size:13px; font-weight:800;">QR Scan ဖတ်၍ ငွေလွှဲပါ (KBZPay)</div>
+            <img id="qrImg" class="qr-img" src="./kpay.qr.jpg" alt="KBZPay QR" />
+            <div style="font-size:12.5px;"><strong data-i18n="accountNameLbl">Account Name</strong>: SafeZone Official</div>
+            <div style="font-size:12.5px; margin-top:4px;">
+              <strong data-i18n="accountNumberLbl">Account Number</strong>: 09779877940
+              <button type="button" class="chip-btn" onclick="copyValue('09779877940', getCopyMsg())" data-i18n="copyBtn">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="detail-box" style="margin-bottom:10px;">
+          <div class="info-box-title" data-i18n="payInstructionsTitle">ငွေလွှဲလမ်းညွှန် (Instructions)</div>
+          <div style="font-size:12.5px; line-height:1.6;" data-i18n="payInstructionsBody">
+            • <strong>09779877940 (SafeZone Official)</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>• Notes တွင် <strong>Payment</strong> ဟုသာ ထည့်ပေးပါ။<br/>• ငွေလွှဲပြေစာ Screenshot ကို အောက်တွင် တင်ပြီး Order တင်ပေးပါ။
+          </div>
+        </div>
+        <div class="detail-box" style="margin-bottom:14px;">
+          <div class="info-box-title" data-i18n="uploadSsTitle">Upload Screenshot(s)</div>
+          <label class="secondary-btn" style="display:inline-block; text-align:center; width:auto; cursor:pointer;" data-i18n="addSsBtn">
+            📷 Add Screenshot
+            <input type="file" accept="image/*" style="display:none;" onchange="handleScreenshotUpload(event)" />
+          </label>
+          <span id="ssFileName" style="font-size:12px; color:var(--teal); margin-left:8px;"></span>
+          <img id="ssPreviewImg" style="display:none; width:100%; max-height:240px; object-fit:contain; border-radius:10px; margin-top:8px;" alt="Screenshot Preview" />
+        </div>
+        <button type="button" class="confirm-btn" onclick="submitOrderDirectToAdmin()" data-i18n="confirmOrderBtn">Confirm Order</button>
+      </div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="view-history" class="hidden">
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">‹ Back</button>
+        <div class="sub-title" id="historyPageTitle" data-i18n="historyTitle">Order History</div>
+      </div>
+      <div class="section-block" id="orderHistoryContainer"></div>
+    </section>
+
+    <!-- GIVEAWAY VIEW -->
+    <section id="view-giveaway" class="hidden">
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">‹ Back</button>
+        <div class="sub-title" data-i18n="giveawayTitle">Giveaway Seasons</div>
+      </div>
+      <div class="section-block" id="giveawayContainer"></div>
+    </section>
+
+    <!-- NOTIFICATIONS VIEW -->
+    <section id="view-notifications" class="hidden">
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">‹ Back</button>
+        <div class="sub-title" data-i18n="inboxTitle">Notifications</div>
+      </div>
+      <div class="section-block" id="inboxContainer"></div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" class="hidden">
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">‹ Back</button>
+        <div class="sub-title" data-i18n="myAccount">My Account</div>
+      </div>
+      <div class="section-block">
+        <div class="detail-box" style="margin-bottom:12px; display:flex; align-items:center; gap:12px;">
+          <div class="avatar-circle" id="profileAvatarLetter">G</div>
+          <div>
+            <div style="font-size:15px; font-weight:800;" id="profileDisplayName">Guest</div>
+            <div style="font-size:12px; color:var(--muted);" id="profileAccountTag" data-i18n="notLoggedIn">Not Logged In</div>
+          </div>
+        </div>
+
+        <div class="detail-box hidden" id="activeSessionBox" style="margin-bottom:12px;">
+          <div style="font-size:13.5px; font-weight:800;" data-i18n="activeSessionTitle">Active Account Session</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;" data-i18n="activeSessionDesc">အကောင့်ဝင်ထားပြီးသား ဖြစ်သည့်အတွက် Password ခဏခဏ ရိုက်စရာမလိုပါ။</div>
+          <div style="font-size:12.5px; margin-top:8px;"><strong data-i18n="phoneLbl">Phone</strong>: <span id="activeSessionPhoneText">-</span></div>
+        </div>
+
+        <div class="detail-box" id="authFormsCard" style="margin-bottom:12px;">
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <button type="button" class="chip-btn active" id="tabLogin" onclick="applyAuthTabUI('login')" data-i18n="signIn">Sign In</button>
+            <button type="button" class="chip-btn" id="tabRegister" onclick="applyAuthTabUI('register')" data-i18n="createAccount">Create Account</button>
+          </div>
+
+          <div id="authLoginPanel">
+            <input type="tel" id="loginPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" data-i18n-placeholder="phLoginPhone" />
+            <input type="password" id="loginPassInput" class="app-input" placeholder="Password ရိုက်ထည့်ပါ" data-i18n-placeholder="phLoginPass" />
+            <button type="button" class="confirm-btn" onclick="loginWithPassword()" data-i18n="signIn">Sign In</button>
+            <button type="button" class="secondary-btn" style="margin-top:8px;" onclick="openForgotModal()" data-i18n="forgotPassBtn">Forgot Password? (Admin Code ဖြင့် ပြန်ပြင်မည်)</button>
+          </div>
+
+          <div id="authRegisterPanel" class="hidden">
+            <input type="text" id="regNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" data-i18n-placeholder="phRegName" />
+            <input type="tel" id="regPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" data-i18n-placeholder="phRegPhone" />
+            <input type="password" id="regPassInput" class="app-input" placeholder="ကိုယ်ပိုင် Password (အနည်းဆုံး 4 လုံး)" data-i18n-placeholder="phRegPass" />
+            <input type="password" id="regPassConfirmInput" class="app-input" placeholder="Password ထပ်မံရိုက်ထည့်ပါ" data-i18n-placeholder="phRegPassConfirm" />
+            <button type="button" class="confirm-btn" onclick="registerAccount()" data-i18n="createAccount">Create Account</button>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-row" onclick="openSubView('history')">
+            <div class="menu-left"><span>🧾</span><span data-i18n="menuHistory">My Order History</span></div>
+            <span>›</span>
+          </div>
+          <div class="menu-row" onclick="openSubView('giveaway')">
+            <div class="menu-left"><span>🎁</span><span data-i18n="menuGiveaway">Giveaway Area</span></div>
+            <span>›</span>
+          </div>
+          <div class="menu-row" onclick="toggleLang()">
+            <div class="menu-left"><span>🌐</span><span data-i18n="menuLang">Language (MM / EN)</span></div>
+            <span id="menuLangValue">MM</span>
+          </div>
+          <div class="menu-row" onclick="toggleThemeMode()">
+            <div class="menu-left"><span>🌓</span><span data-i18n="menuTheme">Dark / Light Mode</span></div>
+            <span>›</span>
+          </div>
+          <div class="menu-row" onclick="openSupportModal()">
+            <div class="menu-left"><span>💬</span><span data-i18n="adminContact">Admin Contact (@safezonegamingofficial)</span></div>
+            <span>›</span>
+          </div>
+          <div class="menu-row" onclick="shareApplication()">
+            <div class="menu-left"><span>📤</span><span data-i18n="shareApp">Application Share</span></div>
+            <span>›</span>
+          </div>
+          <div class="menu-row" onclick="openSocialLink('tg')">
+            <div class="menu-left"><span>✈️</span><span data-i18n="tgChannel">Telegram Channel</span></div>
+            <span>›</span>
+          </div>
+          <div class="menu-row" onclick="openSocialLink('fb')">
+            <div class="menu-left"><span>📘</span><span data-i18n="fbPage">Facebook Page</span></div>
+            <span>›</span>
+          </div>
+          <div class="menu-row" onclick="openSocialLink('tt')">
+            <div class="menu-left"><span>🎵</span><span data-i18n="tiktokLbl">TikTok</span></div>
+            <span>›</span>
+          </div>
+          <div class="menu-row hidden" id="logoutMenuRow" onclick="logoutDirectly()">
+            <div class="menu-left"><span>🚪</span><span data-i18n="menuLogout">Sign Out</span></div>
+            <span>›</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div class="menu-row hidden" id="logoutMenuRow" onclick="logoutDirectly()">
-    <div class="menu-left">
-      <span class="menu-logo-badge logo-logout">🚪</span>
-      <span data-i18n="menuLogout">Sign Out</span>
-    </div>
-    <span class="menu-arrow">›</span>
-  </div>
-
-  <!-- ==================== MODALS & SHEETS ==================== -->
+  <!-- MODALS & SHEETS -->
   <div id="giveawayRulesModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'giveawayRulesModal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title" id="gwModalTitle" data-i18n="gwRulesTitle">Giveaway Rules</div>
-      <img id="gwModalImg" class="giveaway-img hidden" alt="Giveaway Banner" />
+      <img id="gwModalImg" class="hidden" alt="Giveaway Banner" />
       <div class="detail-box" style="margin-bottom: 12px;">
         <div class="info-box-title" data-i18n="gwScheduleTitle">Schedule &amp; Status</div>
         <div id="gwModalSchedule" style="font-size:12.5px; color:var(--teal); font-weight:700;"></div>
@@ -80,10 +1021,10 @@
         <span id="sheetTotalMmk" style="color:var(--gold); font-size:17px;">0 MMK</span>
       </div>
 
-      <div class="player-card" id="playerInfoCard">
-        <div class="player-head">
+      <div class="player-card" id="playerInfoCard" style="margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <span style="font-size:13.5px; font-weight:800;" data-i18n="playerInfoTitle">Player Information</span>
-          <button type="button" class="how-find-link" onclick="openHowToFindId()" data-i18n="howFindId">How to find ID?</button>
+          <button type="button" class="chip-btn" onclick="openHowToFindId()" data-i18n="howFindId">How to find ID?</button>
         </div>
 
         <div id="sheetMlbbInputs">
@@ -770,7 +1711,7 @@
 
       const badge = document.getElementById("pkgGameLogoBadge");
       if (badge) {
-        badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />';
+        badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" style="width:42px;height:42px;border-radius:10px;object-fit:cover;" />';
       }
 
       renderCategoryPills();
@@ -1080,7 +2021,7 @@
         return `
           <div class="pkg-item ${isSel ? "selected" : ""}" onclick="selectPackageCard(${idx})">
             <div class="pkg-check">✓</div>
-            <div class="pkg-icon">${icon}</div>
+            <div style="font-size:20px;">${icon}</div>
             <div class="pkg-title">${item.package}</div>
             <div class="pkg-mmk">${formatMmk(item.mmk)}</div>
           </div>
@@ -1348,7 +2289,7 @@
           ? "st-done"
           : (o.status === "Rejected" ? "st-rejected" : "st-pending");
         return `
-          <div class="order-card">
+          <div class="order-card" style="margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong>#${o.id} · ${o.game}</strong>
               <span class="status-tag ${stClass}">${o.status}</span>

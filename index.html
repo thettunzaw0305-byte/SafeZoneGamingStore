@@ -8,12 +8,16 @@
   <meta name="theme-color" content="#120b1e" />
 <script>
   window.addEventListener("error", function (e) {
-    alert("JS Error: " + e.message + " (Line: " + e.lineno + ")");
+    var msg = e.message || (e.error && e.error.message) || "Script error";
+    var stack = (e.error && e.error.stack) ? "\n" + e.error.stack.slice(0, 200) : "";
+    alert("MSG: " + msg + "\nLine: " + (e.lineno || 0) + stack);
   });
   window.addEventListener("unhandledrejection", function (e) {
-    alert("Promise Error: " + (e.reason && e.reason.message ? e.reason.message : e.reason));
+    var r = e.reason;
+    alert("PROMISE: " + (r && (r.message || r.stack) ? (r.message || r.stack).slice(0, 200) : String(r)));
   });
 </script>
+  
 
   <style>
     :root {

@@ -3013,10 +3013,18 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
             saveMyOrders(updatedList, phone);
           }
 
-          const historyBox = document.getElementById("orderHistoryContainer");
-          if (historyBox && historyBox.offsetParent !== null && typeof renderOrderHistory === "function") {
+                  if (changed) {
+          if (typeof allOrdersStore !== "undefined" && allOrdersStore && typeof allOrdersStore === "object") {
+            allOrdersStore[phone] = updatedList;
+          }
+          if (typeof saveMyOrders === "function") {
+            saveMyOrders(updatedList, phone);
+          }
+          if (typeof renderOrderHistory === "function") {
             renderOrderHistory();
           }
+        
+      
         }
       } catch (err) {
         // network error ignore

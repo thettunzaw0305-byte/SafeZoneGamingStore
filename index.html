@@ -6,18 +6,6 @@
   <title>SafeZone Gaming Store</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#120b1e" />
-<script>
-  window.addEventListener("error", function (e) {
-    var msg = e.message || (e.error && e.error.message) || "Script error";
-    var stack = (e.error && e.error.stack) ? "\n" + e.error.stack.slice(0, 200) : "";
-    alert("MSG: " + msg + "\nLine: " + (e.lineno || 0) + stack);
-  });
-  window.addEventListener("unhandledrejection", function (e) {
-    var r = e.reason;
-    alert("PROMISE: " + (r && (r.message || r.stack) ? (r.message || r.stack).slice(0, 200) : String(r)));
-  });
-</script>
-  
 
   <style>
     :root {
@@ -2311,13 +2299,12 @@
         document.getElementById("logoutMenuRow").classList.toggle("hidden", !isLoggedIn);
       }
     }
-
-    function hideAllViews() {
-      document.querySelectorAll("[id^='view-']").forEach((el) => {
-        el.classList.add("hidden");
-      });
-    }
-
+function hideAllViews() {
+  document.querySelectorAll("[id^='view-']").forEach((el) => {
+    el.classList.add("hidden");
+  });
+}
+    
     function showView(viewId) {
       hideAllViews();
       const target = document.getElementById(viewId);
@@ -2332,15 +2319,16 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openSubView(name) {
-      showView("view-" + name);
-      if (name === "history") renderOrderHistory();
-      if (name === "giveaway") renderGiveawayArea();
-      if (name === "notifications") renderInboxArea();
-      if (name === "profile") syncCustomerUI();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
+function openSubView(name) {
+  showView("view-" + name);
+  if (name === "history") renderOrderHistory();
+  if (name === "giveaway") renderGiveawayArea();
+  if (name === "notifications") renderInboxArea();
+  if (name === "profile") syncCustomerUI();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+    
+    
     function openPubgServersView() {
       currentGame = "PUBG";
       selectedPkg = null;

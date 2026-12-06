@@ -3048,7 +3048,10 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
             </div>
             <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
             <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}
+                        ${o.rejectReason ? `<div style="font-size:12px; color:#ff6b8b; margin-top:4px;">Reason: ${o.rejectReason}</div>` : ""}
+                        
+            </div>
           </div>
         `;
       }).join("") + `</div>`;

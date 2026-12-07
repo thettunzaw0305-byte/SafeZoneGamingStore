@@ -2903,72 +2903,76 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
     }
 
     async function submitOrderDirectToAdmin() {
-      if (!screenshotDataUrl) {
-        showToast(lang === "EN" ? "Please upload your payment screenshot first" : "ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
-        return;
-      }
-
-      const user = getLoggedInUser();
-      const total = selectedPkg.mmk * orderQty;
-      const ign = document.getElementById("inpIgn").value.trim() || "-";
-      const idText = currentGame === "MLBB"
-        ? `${document.getElementById("inpUserId").value.trim()} (${document.getElementById("inpZoneId").value.trim()})`
-        : document.getElementById("inpPubgId").value.trim();
-
-      const nowTs = Date.now();
-      const orderObj = {
-        id: "SZ" + nowTs.toString().slice(-6),
-        ownerPhone: user ? user.phone : "",
-        buyer: user ? `${user.name} (${user.phone})` : "Guest",
-        game: currentGame,
-        server: currentServer,
-        acct: idText,
-        ign,
-        pkg: selectedPkg.package,
-        qty: orderQty,
-        total,
-        pay: paymentMethod,
-        screenshot: screenshotDataUrl,
-        status: "Pending",
-        createdAt: nowTs,
-        updatedAt: nowTs,
-        time: new Date().toLocaleString()
-      };
-
-      if (orderObj.ownerPhone) {
-        const list = getMyOrders(orderObj.ownerPhone);
-        list.unshift(orderObj);
-        saveMyOrders(list, orderObj.ownerPhone);
-      }
-if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-  try {
-    const res = await fetch(`${FIREBASE_DB_URL}/orders/${orderObj.id}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(orderObj)
-    });
-    if (!res.ok) {
-      const errText = await res.text();
-      console.error("Firebase order PUT failed:", res.status, errText);
-      showToast(lang === "EN" ? `Firebase error (${res.status})` : `Firebase မတက်ပါ (${res.status})`);
-    }
-  } catch (e) {
-    console.error("Firebase order network error:", e);
-    showToast(lang === "EN" ? "Network error sending order" : "Order ပို့ရာတွင် Network error ဖြစ်သည်");
+  if (!screenshotDataUrl) {
+    showToast(lang === "EN" ? "Please upload your payment screenshot first" : "ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
+    return;
   }
-}
-      
 
-      
-      screenshotDataUrl = "";
-      const img = document.getElementById("ssPreviewImg");
-      if (img) img.style.display = "none";
-      const fn = document.getElementById("ssFileName");
-      if (fn) fn.textContent = "";
+  const user = getLoggedInUser();
+  const total = (selectedPkg?.mmk || 0) * (orderQty || 1);
+  const ign = document.getElementById("inpIgn")?.value.trim() || "-";
+  const idText = currentGame === "MLBB"
+    ? `${document.getElementById("inpUserId")?.value.trim() || ""} (${document.getElementById("inpZoneId")?.value.trim() || ""})`
+    : (document.getElementById("inpPubgId")?.value.trim() || "");
 
-      showToast(lang === "MM" ? "Order တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။" : "Order submitted to Admin!");
-      openSubView("history");
+  const nowTs = Date.now();
+  const orderObj = {
+    id: "SZ" + nowTs.toString().slice(-6),
+    ownerPhone: user ? user.phone : "",
+    buyer: user ? `${user.name} (${user.phone})` : "Guest",
+    game: currentGame,
+    server: currentServer,
+    acct: idText,
+    ign,
+    pkg: selectedPkg?.package || "",
+    qty: orderQty || 1,
+    total,
+    pay: paymentMethod,
+    status: "Pending",
+    createdAt: nowTs,
+    updatedAt: nowTs,
+    time: new Date().toLocaleString()
+  };
+
+  if (orderObj.ownerPhone) {
+    const list = getMyOrders(orderObj.ownerPhone);
+    list.unshift(orderObj);
+    saveMyOrders(list, orderObj.ownerPhone);
+  }
+
+  if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/orders/${orderObj.id}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderObj),
+        signal: controller.signal
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        console.error("Firebase order PUT failed:", res.status, errText);
+        showToast(lang === "EN" ? `Firebase error (${res.status})` : `Firebase မတက်ပါ (${res.status})`);
+      }
+    } catch (e) {
+      console.error("Firebase order network error:", e);
+      showToast(lang === "EN" ? "Saved locally (Firebase timeout/error)" : "Local မှာ သိမ်းပြီးပါပြီ (Firebase မချိတ်မိပါ)");
+    } finally {
+      clearTimeout(timer);
     }
+  }
+
+  screenshotDataUrl = "";
+  const img = document.getElementById("ssPreviewImg");
+  if (img) img.style.display = "none";
+  const fn = document.getElementById("ssFileName");
+  if (fn) fn.textContent = "";
+
+  showToast(lang === "MM" ? "Order တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။" : "Order submitted to Admin!");
+  openSubView("history");
+    }
+    
 
     function renderOrderHistory() {
       const box = document.getElementById("orderHistoryContainer");

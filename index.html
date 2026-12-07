@@ -1751,7 +1751,6 @@
   </div>
 
   <script>
-
     const FIREBASE_DB_URL = "https://safezone-store-default-rtdb.asia-southeast1.firebasedatabase.app";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
     const TG_USERNAME = window.TG_USERNAME || "safezonegamingofficial";
@@ -2700,6 +2699,9 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
     items = srvItems;
           }
       
+      
+      
+
       const uniqueMap = new Map();
       items.forEach(it => {
         const k = `${it.package.trim().toLowerCase()}::${it.mmk}`;
@@ -3370,40 +3372,6 @@ async function renderGiveawayArea() {
   }).join("") + `</div>`;
 }
   
-window.__szLatestGiveaways = window.__szLatestGiveaways || [];
-window.__szLatestInbox = window.__szLatestInbox || [];
-  
-
-function escapeHtmlSafe(val) {
-  return String(val ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function renderDynamicRecordFields(item) {
-  if (!item || typeof item !== "object") {
-    return `<div style="font-size:13px; margin-top:4px;">${escapeHtmlSafe(item)}</div>`;
-  }
-  const skipKeys = new Set(["_k", "_sourcePath", "id", "giveawayId", "notiId", "seen", "read"]);
-  const entries = Object.entries(item).filter(([k, v]) => {
-    if (skipKeys.has(k)) return false;
-    if (v === null || v === undefined || v === "") return false;
-    return true;
-  });
-
-  if (!entries.length) {
-    return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${escapeHtmlSafe(item.id || item._k || "-")}</div>`;
-  }
-
-  return entries.map(([k, v]) => {
-    const label = escapeHtmlSafe(k);
-    const valStr = typeof v === "object" ? escapeHtmlSafe(JSON.stringify(v)) : escapeHtmlSafe(v);
-    return `<div style="font-size:12px; color:var(--muted); margin-top:4px;"><strong style="color:var(--text, #fff);">${label}:</strong> ${valStr}</div>`;
-  }).join("");
-}
-
 async function fetchJsonWithTimeout(url, ms = 2500) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ms);
@@ -3420,7 +3388,7 @@ async function fetchJsonWithTimeout(url, ms = 2500) {
 
 async function loadAllInboxAndMaintenanceItems() {
   let combined = [];
-  if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL && typeof extractItemsList === "function") {
+  if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
     const paths = ["notifications", "maintenance", "serverMaintenance", "alerts"];
     const results = await Promise.all(
       paths.map(p => fetchJsonWithTimeout(`${FIREBASE_DB_URL}/${p}.json`, 2500))
@@ -3435,77 +3403,31 @@ async function loadAllInboxAndMaintenanceItems() {
     });
   }
 
-  if (!combined.length && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications) && typeof extractItemsList === "function") {
+  if (!combined.length && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications)) {
     combined = extractItemsList(adminNotifications);
   }
   return combined;
-}
-
-async function renderGiveawayArea() {
-  const box = document.getElementById("giveawayContainer");
-  if (!box) return;
-
-  if (window.__szLatestGiveaways.length && typeof readSeenIds === "function" && typeof writeSeenIds === "function" && typeof getGiveawayItemId === "function" && typeof setNotiBadge === "function") {
-    const seen = new Set(readSeenIds("giveaways"));
-    window.__szLatestGiveaways.forEach((item, idx) => seen.add(getGiveawayItemId(item, idx)));
-    writeSeenIds("giveaways", Array.from(seen));
-    setNotiBadge("giveawayNotiBadge", 0);
-  } else {
-    box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">⏳</div><div>Loading...</div></div>`;
-  }
-
-  let items = [];
-  try {
-    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-      const data = await fetchJsonWithTimeout(`${FIREBASE_DB_URL}/giveaways.json`, 2500);
-      if (data && typeof extractItemsList === "function") items = extractItemsList(data);
-    }
-  } catch (e) {}
-
-  if (!items.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways) && typeof extractItemsList === "function") {
-    items = extractItemsList(adminGiveaways);
-  }
-
-  window.__szLatestGiveaways = items;
-  if (typeof markAllGiveawaysSeen === "function") markAllGiveawaysSeen();
-
-  if (!items.length) {
-    box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🎁</div><div>${typeof getText === "function" ? getText("noGiveaways") : "လက်ဆောင် မရှိသေးပါ"}</div></div>`;
-    return;
-  }
-
-  box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
-    const title = item.title || item.name || item.prize || item.reward || `Giveaway #${idx + 1}`;
-    const desc = item.desc || item.description || item.detail || item.message || item.text || "";
-    return `
-      <div class="order-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>🎁 ${escapeHtmlSafe(title)}</strong>
-          <span class="status-tag st-done">ACTIVE</span>
-        </div>
-        ${desc ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${escapeHtmlSafe(desc)}</div>` : ""}
-        ${renderDynamicRecordFields(item)}
-      </div>
-    `;
-  }).join("") + `</div>`;
 }
 
 async function renderInboxArea() {
   const box = document.getElementById("inboxContainer");
   if (!box) return;
 
-  if (window.__szLatestInbox.length && typeof readSeenIds === "function" && typeof writeSeenIds === "function" && typeof getInboxItemId === "function" && typeof setNotiBadge === "function") {
-    const seen = new Set(readSeenIds("inbox"));
-    window.__szLatestInbox.forEach((item, idx) => seen.add(getInboxItemId(item, idx)));
-    writeSeenIds("inbox", Array.from(seen));
+  // အရင် ရှိပြီးသား item တွေရှိရင် ခေါင်းလောင်းကြီးနဲ့ မစောင့်ဘဲ တန်းပြမယ်
+  if (__latestInboxItems.length) {
+    __latestInboxItems.forEach((item, idx) => {
+      const seen = new Set(readSeenIds("inbox"));
+      seen.add(getInboxItemId(item, idx));
+      writeSeenIds("inbox", Array.from(seen));
+    });
     setNotiBadge("inboxNotiBadge", 0);
   } else {
     box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">🔔</div><div>Loading...</div></div>`;
   }
 
   const items = await loadAllInboxAndMaintenanceItems();
-  window.__szLatestInbox = items;
-  if (typeof markAllInboxSeen === "function") markAllInboxSeen();
+  __latestInboxItems = items;
+  markAllInboxSeen();
 
   if (!items.length) {
     box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🔔</div><div>${typeof getText === "function" ? getText("noNotifications") : "အသိပေးချက် မရှိသေးပါ"}</div></div>`;
@@ -3532,8 +3454,9 @@ async function renderInboxArea() {
       </div>
     `;
   }).join("") + `</div>`;
-      }
-                                                                                                             
+}
+    
+    
 
     function toggleLang() {
       lang = lang === "MM" ? "EN" : "MM";
@@ -3710,11 +3633,9 @@ async function renderInboxArea() {
         history.pushState({ view: "view-home" }, "");
       }
     });
-   
-
+    
+    
     
   </script>
-  
-  
 </body>
 </html>

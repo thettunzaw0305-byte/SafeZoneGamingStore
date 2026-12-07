@@ -2978,21 +2978,31 @@ function renderOrderHistory() {
   const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
 
   if (!user) {
-    document.getElementById("historyPageTitle").textContent = lang === "EN"
-      ? "Order History · Sign In Required"
-      : "Order History · Sign In လိုအပ်ပါသည်";
-    box.innerHTML = `
-      <div class="empty-state">
-        <div style="font-size:38px; margin-bottom:10px;">🔒</div>
-        <div style="margin-bottom:14px;">${getText("signInRequiredMsg")}</div>
-        <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">${getText("goAuthBtn")}</button>
-      </div>
-    `;
+    const titleEl = document.getElementById("historyPageTitle");
+    if (titleEl) {
+      titleEl.textContent = lang === "EN"
+        ? "Order History · Sign In Required"
+        : "Order History · Sign In လိုအပ်ပါသည်";
+    }
+    if (box) {
+      box.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:38px; margin-bottom:10px;">🔒</div>
+          <div style="margin-bottom:14px;">${getText("signInRequiredMsg")}</div>
+          <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">${getText("goAuthBtn")}</button>
+        </div>
+      `;
+    }
     return;
   }
 
   const myOrders = typeof getMyOrders === "function" ? getMyOrders(user.phone) : [];
-  document.getElementById("historyPageTitle").textContent = `${getText("historyTitle")} · ${user.phone}`;
+  const titleEl = document.getElementById("historyPageTitle");
+  if (titleEl) {
+    titleEl.textContent = `${getText("historyTitle")} · ${user.phone}`;
+  }
+
+  if (!box) return;
 
   if (!myOrders.length) {
     box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>${getText("noOrders")}</div></div>`;
@@ -3022,7 +3032,7 @@ function renderOrderHistory() {
   }).join("") + `</div>`;
 }
 
-    let __szOrderSyncTimer = null;
+let __szOrderSyncTimer = null;
 
 async function syncMyOrderStatusesFromFirebase() {
   const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
@@ -3079,40 +3089,8 @@ document.addEventListener("DOMContentLoaded", () => {
     __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
   }
 });
-        
     
-  
-      
-      
-      const myOrders = getMyOrders();
-      document.getElementById("historyPageTitle").textContent = `${getText("historyTitle")} · ${user.phone}`;
-
-      if (!myOrders.length) {
-        box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>${getText("noOrders")}</div></div>`;
-        return;
-      }
-
-      box.innerHTML = `<div class="customer-locked-list">` + myOrders.map(o => {
-        const stClass = o.status === "Confirmed"
-          ? "st-done"
-          : (o.status === "Rejected" ? "st-rejected" : "st-pending");
-        return `
-          <div class="order-card">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>#${o.id} · ${o.game}</strong>
-              <span class="status-tag ${stClass}">${o.status}</span>
-            </div>
-            <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
-            <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}
-                        ${o.rejectReason ? `<div style="font-size:12px; color:#ff6b8b; margin-top:4px;">Reason: ${o.rejectReason}</div>` : ""}
-                        
-            </div>
-          </div>
-        `;
-      }).join("") + `</div>`;
-    }
-
+    
     function renderGiveawayArea() {
       const box = document.getElementById("giveawayContainer");
       if (!box) return;

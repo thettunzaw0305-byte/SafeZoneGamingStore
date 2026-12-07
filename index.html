@@ -3180,30 +3180,15 @@ function markAllGiveawaysSeen() {
   setNotiBadge("giveawayNotiBadge", 0);
 }
 
-function getInboxUniqueKey(item, idx = 0) {
-  const baseId = String(
-    (item && (item.id || item.notiId || item._k)) ||
-    `${(item && item._sourcePath) || "inbox"}_${idx}`
-  );
-  const stamp = String(
-    (item && (item.updatedAt || item.createdAt || item.title || item.body || item.message)) || ""
-  );
-  return `${baseId}::${stamp}`;
-}
-
-// အသိပေး (Notifications / Inbox) ဝင်ကြည့်ပြီးချိန် ဖျက်ရန်
+// အသိပေး (Notifications / Inbox) ဝင်ကြည့်ပြီးချိန် ခေါ်ရန်
 function markAllInboxSeen() {
-  if (typeof readSeenIds !== "function" || typeof writeSeenIds !== "function") return;
-  const list = Array.isArray(window.__szLatestInbox) ? window.__szLatestInbox : [];
   const seen = new Set(readSeenIds("inbox"));
-  list.forEach((item, idx) => {
-    seen.add(getInboxUniqueKey(item, idx));
-    if (typeof getInboxItemId === "function") seen.add(getInboxItemId(item, idx));
+  __latestInboxItems.forEach((item, idx) => {
+    seen.add(getInboxItemId(item, idx));
   });
   writeSeenIds("inbox", Array.from(seen));
-  if (typeof setNotiBadge === "function") setNotiBadge("inboxNotiBadge", 0);
+  setNotiBadge("inboxNotiBadge", 0);
 }
-    
 
 async function refreshCustomerTopBadges() {
   const phone = getNotiUserKey();
@@ -3241,19 +3226,24 @@ async function refreshCustomerTopBadges() {
   const seenGw = new Set(readSeenIds("giveaways"));
   const unreadGwCount = gwItems.filter((item, idx) => !seenGw.has(getGiveawayItemId(item, idx))).length;
   setNotiBadge("giveawayNotiBadge", unreadGwCount);
-  // 3) အသိပေး: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ notification / maintenance အသစ်များသာ
-  if (typeof window.loadAllInboxAndMaintenanceItems === "function") {
-    const inbItems = await window.loadAllInboxAndMaintenanceItems();
-    window.__szLatestInbox = Array.isArray(inbItems) ? inbItems : [];
-    const seenInb = new Set(readSeenIds("inbox"));
-    const unreadInbCount = window.__szLatestInbox.filter((item, idx) => {
-      const k1 = getInboxUniqueKey(item, idx);
-      const k2 = typeof getInboxItemId === "function" ? getInboxItemId(item, idx) : k1;
-      return !seenInb.has(k1) || !seenInb.has(k2);
-    }).length;
-    setNotiBadge("inboxNotiBadge", unreadInbCount);
+
+  // 3) အသိပေး: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ notification အသစ်များသာ
+  let inbItems = [];
+  try {
+    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+      const res = await fetch(`${FIREBASE_DB_URL}/notifications.json`);
+      if (res.ok) inbItems = extractItemsList(await res.json());
+    }
+  } catch (e) {}
+  if (!inbItems.length && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications)) {
+    inbItems = extractItemsList(adminNotifications);
   }
-  
+  __latestInboxItems = inbItems;
+  const seenInb = new Set(readSeenIds("inbox"));
+  const unreadInbCount = inbItems.filter((item, idx) => !seenInb.has(getInboxItemId(item, idx))).length;
+  setNotiBadge("inboxNotiBadge", unreadInbCount);
+}
+
 // ဝင်ကြည့်ပြီးတာနဲ့ badge ပျောက်သွားအောင် openSubView ကို အလိုအလျောက် ချိတ်ပေးခြင်း
 function attachSubViewSeenHooks() {
   if (typeof openSubView === "function" && !openSubView.__szNotiHooked) {
@@ -3350,66 +3340,30 @@ if (typeof window.fetchJsonWithTimeout !== "function") {
   };
 }
 
-function normalizeInboxPayload(raw, sourcePath) {
-  if (!raw) return [];
-  if (typeof extractItemsList === "function") {
-    const parsed = extractItemsList(raw);
-    if (Array.isArray(parsed) && parsed.length) {
-      return parsed.map((item, idx) => ({
-        ...item,
-        _sourcePath: item._sourcePath || sourcePath,
-        id: item.id || item.notiId || `${sourcePath}_${item._k || idx}`
-      }));
+if (typeof window.loadAllInboxAndMaintenanceItems !== "function") {
+  window.loadAllInboxAndMaintenanceItems = async function () {
+    let combined = [];
+    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL && typeof extractItemsList === "function") {
+      const paths = ["notifications", "maintenance", "serverMaintenance", "alerts"];
+      const results = await Promise.all(
+        paths.map(p => window.fetchJsonWithTimeout(`${FIREBASE_DB_URL}/${p}.json`, 2500))
+      );
+      results.forEach((data, pIdx) => {
+        const list = extractItemsList(data).map((item, i) => ({
+          ...item,
+          _sourcePath: paths[pIdx],
+          id: item.id || item.notiId || `${paths[pIdx]}_${item._k || i}`
+        }));
+        combined = combined.concat(list);
+      });
     }
-  }
-  if (Array.isArray(raw)) {
-    return raw
-      .map((item, idx) => {
-        if (!item) return null;
-        if (typeof item === "string") {
-          return { _sourcePath: sourcePath, id: `${sourcePath}_${idx}`, title: item, message: item };
-        }
-        return { ...item, _sourcePath: item._sourcePath || sourcePath, id: item.id || item.notiId || `${sourcePath}_${idx}` };
-      })
-      .filter(Boolean);
-  }
-  if (typeof raw === "object") {
-    if (Array.isArray(raw.items)) return normalizeInboxPayload(raw.items, sourcePath);
-    return Object.entries(raw)
-      .map(([k, v], idx) => {
-        if (!v) return null;
-        if (typeof v === "string") {
-          return { _sourcePath: sourcePath, _k: k, id: `${sourcePath}_${k || idx}`, title: v, message: v };
-        }
-        return { ...v, _sourcePath: v._sourcePath || sourcePath, _k: k, id: v.id || v.notiId || `${sourcePath}_${k || idx}` };
-      })
-      .filter(Boolean);
-  }
-  return [];
+
+    if (!combined.length && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications) && typeof extractItemsList === "function") {
+      combined = extractItemsList(adminNotifications);
+    }
+    return combined;
+  };
 }
-
-window.loadAllInboxAndMaintenanceItems = async function () {
-  let combined = [];
-
-  if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-    const baseUrl = String(FIREBASE_DB_URL).replace(/\/+$/, "");
-    const paths = ["inboxNotices", "notifications", "maintenance", "serverMaintenance", "alerts", "inbox"];
-    const results = await Promise.all(
-      paths.map(p => window.fetchJsonWithTimeout(`${baseUrl}/${p}.json`, 2500))
-    );
-    results.forEach((data, pIdx) => {
-      const list = normalizeInboxPayload(data, paths[pIdx]);
-      if (list.length) combined = combined.concat(list);
-    });
-  }
-
-  if (!combined.length && typeof adminNotifications !== "undefined" && adminNotifications) {
-    combined = normalizeInboxPayload(adminNotifications, "adminNotifications");
-  }
-
-  return combined;
-};
-    
 
 async function renderGiveawayArea() {
   const box = document.getElementById("giveawayContainer");
@@ -3503,23 +3457,24 @@ async function renderInboxArea() {
     `;
     return;
     }
-    box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
-    const combinedText = `${item.title || ""} ${item.body || ""} ${item.message || ""} ${item.type || ""} ${item.tag || ""}`.toLowerCase();
+  
+
+  box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
     const isMaint =
       item._sourcePath === "maintenance" ||
       item._sourcePath === "serverMaintenance" ||
-      combinedText.includes("maint");
+      String(item.type || item.category || "").toLowerCase().includes("maint");
     const defaultTitle = isMaint ? `Server Maintenance #${idx + 1}` : `Notice #${idx + 1}`;
     const title = item.title || item.subject || item.header || defaultTitle;
-    const msg = item.body || item.message || item.text || item.desc || item.description || item.reason || "";
-    const tagText = item.tag || (isMaint ? "MAINTENANCE" : "NEW");
+    const msg = item.message || item.body || item.text || item.desc || item.description || item.reason || "";
+    const tagText = isMaint ? "MAINTENANCE" : "NEW";
     const tagClass = isMaint ? "st-rejected" : "st-pending";
 
     return `
       <div class="order-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <strong>${isMaint ? "🛠️" : "🔔"} ${window.escapeHtmlSafe(title)}</strong>
-          <span class="status-tag ${tagClass}">${window.escapeHtmlSafe(tagText)}</span>
+          <span class="status-tag ${tagClass}">${tagText}</span>
         </div>
         ${msg ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${window.escapeHtmlSafe(msg)}</div>` : ""}
         ${window.renderDynamicRecordFields(item)}
@@ -3527,8 +3482,6 @@ async function renderInboxArea() {
     `;
   }).join("") + `</div>`;
 }
-
-
 
     
     

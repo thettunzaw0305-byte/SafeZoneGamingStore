@@ -3089,6 +3089,7 @@ document.addEventListener("DOMContentLoaded", () => {
     __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
   }
 });
+
 function setNotiBadge(elId, count) {
   const el = document.getElementById(elId);
   if (!el) return;
@@ -3104,99 +3105,163 @@ function setNotiBadge(elId, count) {
   }
 }
 
-function getSeenOrderStatusMap(phone) {
+function getNotiUserKey() {
+  const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
+  return user?.phone || (typeof activeSessionPhone !== "undefined" && activeSessionPhone) || "guest";
+}
+
+function readSeenIds(bucket) {
   try {
-    return JSON.parse(localStorage.getItem("sz_seen_order_status_" + phone) || "{}");
+    const raw = JSON.parse(localStorage.getItem(`sz_seen_${bucket}_${getNotiUserKey()}`) || "[]");
+    return Array.isArray(raw) ? raw : [];
   } catch (e) {
-    return {};
+    return [];
   }
 }
 
-function saveSeenOrderStatusMap(phone, map) {
+function writeSeenIds(bucket, ids) {
   try {
-    localStorage.setItem("sz_seen_order_status_" + phone, JSON.stringify(map || {}));
+    const unique = Array.from(new Set((ids || []).map(String)));
+    localStorage.setItem(`sz_seen_${bucket}_${getNotiUserKey()}`, JSON.stringify(unique));
   } catch (e) {}
 }
 
+let __latestGiveawayItems = [];
+let __latestInboxItems = [];
+
+function extractItemsList(data) {
+  if (!data) return [];
+  if (Array.isArray(data)) {
+    return data.map((val, idx) => (val && typeof val === "object" ? { _k: String(idx), ...val } : null)).filter(Boolean);
+  }
+  if (typeof data === "object") {
+    return Object.entries(data)
+      .map(([k, val]) => (val && typeof val === "object" ? { _k: String(k), ...val } : null))
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function getGiveawayItemId(item, i) {
+  return String(item?.id || item?.giveawayId || item?._k || `gw_${i}`);
+}
+
+function getInboxItemId(item, i) {
+  return String(item?.id || item?.notiId || item?._k || `inb_${i}`);
+}
+
+// မှတ်တမ်း (Order History) ဝင်ကြည့်ပြီးချိန် ခေါ်ရန်
 function markAllCurrentOrderStatusesSeen() {
-  const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
-  const phone = user?.phone || (typeof activeSessionPhone !== "undefined" ? activeSessionPhone : "");
-  if (!phone || typeof getMyOrders !== "function") {
+  const phone = getNotiUserKey();
+  if (!phone || phone === "guest" || typeof getMyOrders !== "function") {
     setNotiBadge("historyNotiBadge", 0);
     return;
   }
   const list = getMyOrders(phone) || [];
-  const seenMap = getSeenOrderStatusMap(phone);
+  const seen = new Set(readSeenIds("orders"));
   list.forEach(o => {
     const st = String(o.status || "Pending");
     const low = st.toLowerCase();
     if (low === "confirmed" || low === "rejected") {
-      seenMap[o.id] = `${st}|${o.rejectReason || o.reason || ""}`;
+      seen.add(`${o.id}|${st}|${o.rejectReason || o.reason || ""}`);
     }
   });
-  saveSeenOrderStatusMap(phone, seenMap);
+  writeSeenIds("orders", Array.from(seen));
   setNotiBadge("historyNotiBadge", 0);
 }
 
-async function refreshCustomerTopBadges() {
-  const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
-  const phone = user?.phone || (typeof activeSessionPhone !== "undefined" ? activeSessionPhone : "");
+// လက်ဆောင် (Giveaway) ဝင်ကြည့်ပြီးချိန် ခေါ်ရန်
+function markAllGiveawaysSeen() {
+  const seen = new Set(readSeenIds("giveaways"));
+  __latestGiveawayItems.forEach((item, idx) => {
+    seen.add(getGiveawayItemId(item, idx));
+  });
+  writeSeenIds("giveaways", Array.from(seen));
+  setNotiBadge("giveawayNotiBadge", 0);
+}
 
-  // 1) မှတ်တမ်း (Order History): Confirmed / Rejected ဖြစ်ပြီး မကြည့်ရသေးတဲ့ order အရေအတွက်
-  if (phone && typeof getMyOrders === "function") {
+// အသိပေး (Notifications / Inbox) ဝင်ကြည့်ပြီးချိန် ခေါ်ရန်
+function markAllInboxSeen() {
+  const seen = new Set(readSeenIds("inbox"));
+  __latestInboxItems.forEach((item, idx) => {
+    seen.add(getInboxItemId(item, idx));
+  });
+  writeSeenIds("inbox", Array.from(seen));
+  setNotiBadge("inboxNotiBadge", 0);
+}
+
+async function refreshCustomerTopBadges() {
+  const phone = getNotiUserKey();
+
+  // 1) မှတ်တမ်း: မကြည့်ရသေးတဲ့ Confirmed / Rejected status အသစ်များသာ
+  if (phone && phone !== "guest" && typeof getMyOrders === "function") {
     const myList = getMyOrders(phone) || [];
-    const seenMap = getSeenOrderStatusMap(phone);
-    let unreadCount = 0;
+    const seenOrders = new Set(readSeenIds("orders"));
+    let unreadOrderCount = 0;
     myList.forEach(o => {
       const st = String(o.status || "Pending");
       const low = st.toLowerCase();
       if (low === "confirmed" || low === "rejected") {
-        const sig = `${st}|${o.rejectReason || o.reason || ""}`;
-        if (seenMap[o.id] !== sig) unreadCount++;
+        const sig = `${o.id}|${st}|${o.rejectReason || o.reason || ""}`;
+        if (!seenOrders.has(sig)) unreadOrderCount++;
       }
     });
-    setNotiBadge("historyNotiBadge", unreadCount);
+    setNotiBadge("historyNotiBadge", unreadOrderCount);
   } else {
     setNotiBadge("historyNotiBadge", 0);
   }
 
-  // 2) လက်ဆောင် (Giveaway)
-  let giveawayCount = 0;
+  // 2) လက်ဆောင်: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ giveaway အသစ်များသာ
+  let gwItems = [];
   try {
     if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
       const res = await fetch(`${FIREBASE_DB_URL}/giveaways.json`);
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) giveawayCount = data.filter(Boolean).length;
-        else if (data && typeof data === "object") giveawayCount = Object.values(data).filter(Boolean).length;
-      }
+      if (res.ok) gwItems = extractItemsList(await res.json());
     }
   } catch (e) {}
-  if (!giveawayCount && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways)) {
-    giveawayCount = adminGiveaways.length;
+  if (!gwItems.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways)) {
+    gwItems = extractItemsList(adminGiveaways);
   }
-  setNotiBadge("giveawayNotiBadge", giveawayCount);
+  __latestGiveawayItems = gwItems;
+  const seenGw = new Set(readSeenIds("giveaways"));
+  const unreadGwCount = gwItems.filter((item, idx) => !seenGw.has(getGiveawayItemId(item, idx))).length;
+  setNotiBadge("giveawayNotiBadge", unreadGwCount);
 
-  // 3) အသိပေး (Notifications)
-  let inboxCount = 0;
+  // 3) အသိပေး: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ notification အသစ်များသာ
+  let inbItems = [];
   try {
     if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
       const res = await fetch(`${FIREBASE_DB_URL}/notifications.json`);
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) inboxCount = data.filter(Boolean).length;
-        else if (data && typeof data === "object") inboxCount = Object.values(data).filter(Boolean).length;
-      }
+      if (res.ok) inbItems = extractItemsList(await res.json());
     }
   } catch (e) {}
-  if (!inboxCount && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications)) {
-    inboxCount = adminNotifications.length;
+  if (!inbItems.length && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications)) {
+    inbItems = extractItemsList(adminNotifications);
   }
-  setNotiBadge("inboxNotiBadge", inboxCount);
+  __latestInboxItems = inbItems;
+  const seenInb = new Set(readSeenIds("inbox"));
+  const unreadInbCount = inbItems.filter((item, idx) => !seenInb.has(getInboxItemId(item, idx))).length;
+  setNotiBadge("inboxNotiBadge", unreadInbCount);
 }
+
+// ဝင်ကြည့်ပြီးတာနဲ့ badge ပျောက်သွားအောင် openSubView ကို အလိုအလျောက် ချိတ်ပေးခြင်း
+(function attachSubViewSeenHooks() {
+  if (typeof openSubView === "function" && !openSubView.__szNotiHooked) {
+    const origOpenSubView = openSubView;
+    openSubView = function(viewName, ...args) {
+      const res = origOpenSubView.apply(this, [viewName, ...args]);
+      if (viewName === "history") markAllCurrentOrderStatusesSeen();
+      if (viewName === "giveaway") markAllGiveawaysSeen();
+      if (viewName === "notifications" || viewName === "inbox") markAllInboxSeen();
+      return res;
+    };
+    openSubView.__szNotiHooked = true;
+  }
+})();
 
 setInterval(refreshCustomerTopBadges, 3000);
 document.addEventListener("DOMContentLoaded", refreshCustomerTopBadges);
+        
       
     
     function renderGiveawayArea() {

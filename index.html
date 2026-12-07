@@ -3089,6 +3089,67 @@ document.addEventListener("DOMContentLoaded", () => {
     __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
   }
 });
+    async function refreshCustomerTopBadges() {
+  const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
+  const phone = user?.phone || (typeof activeSessionPhone !== "undefined" ? activeSessionPhone : "");
+
+  // 1) မှတ်တမ်း (Order History): Confirmed / Rejected ဖြစ်ပြီး မကြည့်ရသေးတဲ့ order အရေအတွက်
+  if (phone && typeof getMyOrders === "function") {
+    const myList = getMyOrders(phone) || [];
+    const seenMap = getSeenOrderStatusMap(phone);
+    let unreadCount = 0;
+    myList.forEach(o => {
+      const st = String(o.status || "Pending");
+      const low = st.toLowerCase();
+      if (low === "confirmed" || low === "rejected") {
+        const sig = `${st}|${o.rejectReason || o.reason || ""}`;
+        if (seenMap[o.id] !== sig) unreadCount++;
+      }
+    });
+    setNotiBadge("historyNotiBadge", unreadCount);
+  } else {
+    setNotiBadge("historyNotiBadge", 0);
+  }
+
+  // 2) လက်ဆောင် (Giveaway): Admin တင်ထားတဲ့ giveaway အရေအတွက်အလိုက်
+  let giveawayCount = 0;
+  try {
+    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+      const res = await fetch(`${FIREBASE_DB_URL}/giveaways.json`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          giveawayCount = data.filter(Boolean).length;
+        } else if (data && typeof data === "object") {
+          giveawayCount = Object.values(data).filter(Boolean).length;
+        }
+      }
+    } else if (typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways)) {
+      giveawayCount = adminGiveaways.length;
+    }
+  } catch (e) {}
+  setNotiBadge("giveawayNotiBadge", giveawayCount);
+
+  // 3) အသိပေး (Notifications / Alert): Firebase notifications / inbox ရှိရင် အရေအတွက်အလိုက်
+  let inboxCount = 0;
+  try {
+    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+      const res = await fetch(`${FIREBASE_DB_URL}/notifications.json`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          inboxCount = data.filter(Boolean).length;
+        } else if (data && typeof data === "object") {
+          inboxCount = Object.values(data).filter(Boolean).length;
+        }
+      }
+    } else if (typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications)) {
+      inboxCount = adminNotifications.length;
+    }
+  } catch (e) {}
+  setNotiBadge("inboxNotiBadge", inboxCount);
+    }
+    
     
     
     function renderGiveawayArea() {

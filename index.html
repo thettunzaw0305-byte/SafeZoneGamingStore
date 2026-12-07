@@ -3245,7 +3245,7 @@ async function refreshCustomerTopBadges() {
 }
 
 // ဝင်ကြည့်ပြီးတာနဲ့ badge ပျောက်သွားအောင် openSubView ကို အလိုအလျောက် ချိတ်ပေးခြင်း
-(function attachSubViewSeenHooks() {
+function attachSubViewSeenHooks() {
   if (typeof openSubView === "function" && !openSubView.__szNotiHooked) {
     const origOpenSubView = openSubView;
     openSubView = function(viewName, ...args) {
@@ -3257,12 +3257,37 @@ async function refreshCustomerTopBadges() {
     };
     openSubView.__szNotiHooked = true;
   }
-})();
+}
 
-setInterval(refreshCustomerTopBadges, 3000);
-document.addEventListener("DOMContentLoaded", refreshCustomerTopBadges);
-        
-      
+// Button onclick တွေမှာ openSubView ခေါ်နေရင်လည်း ဝင်ကြည့်ပြီးတာနဲ့ badge ပျောက်စေရန်
+document.addEventListener("click", (e) => {
+  const target = e.target.closest("[onclick]");
+  if (!target) return;
+  const oc = target.getAttribute("onclick") || "";
+  if (oc.includes("'history'") || oc.includes('"history"')) {
+    setTimeout(markAllCurrentOrderStatusesSeen, 100);
+  } else if (oc.includes("'giveaway'") || oc.includes('"giveaway"')) {
+    setTimeout(markAllGiveawaysSeen, 100);
+  } else if (oc.includes("'notifications'") || oc.includes('"notifications"') || oc.includes("'inbox'") || oc.includes('"inbox"')) {
+    setTimeout(markAllInboxSeen, 100);
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  attachSubViewSeenHooks();
+  refreshCustomerTopBadges();
+});
+
+window.addEventListener("load", () => {
+  attachSubViewSeenHooks();
+  refreshCustomerTopBadges();
+});
+
+setInterval(() => {
+  attachSubViewSeenHooks();
+  refreshCustomerTopBadges();
+}, 3000);
+    
     
     function renderGiveawayArea() {
       const box = document.getElementById("giveawayContainer");

@@ -2177,6 +2177,14 @@
         createdAt: Date.now()
       };
       localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
+      if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+  fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(phone)}.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(usersDb[phone])
+  }).catch(() => {});
+      }
+      
 
       activeSessionPhone = phone;
       localStorage.setItem("sz_active_session_phone", phone);
@@ -2932,17 +2940,26 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
         list.unshift(orderObj);
         saveMyOrders(list, orderObj.ownerPhone);
       }
+if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+  try {
+    const res = await fetch(`${FIREBASE_DB_URL}/orders/${orderObj.id}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(orderObj)
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error("Firebase order PUT failed:", res.status, errText);
+      showToast(lang === "EN" ? `Firebase error (${res.status})` : `Firebase မတက်ပါ (${res.status})`);
+    }
+  } catch (e) {
+    console.error("Firebase order network error:", e);
+    showToast(lang === "EN" ? "Network error sending order" : "Order ပို့ရာတွင် Network error ဖြစ်သည်");
+  }
+}
+      
 
-      if (FIREBASE_DB_URL) {
-        try {
-          await fetch(`${FIREBASE_DB_URL}/orders/${orderObj.id}.json`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(orderObj)
-          });
-        } catch (e) {}
-      }
-
+      
       screenshotDataUrl = "";
       const img = document.getElementById("ssPreviewImg");
       if (img) img.style.display = "none";

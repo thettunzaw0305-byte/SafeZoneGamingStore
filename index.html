@@ -4,121 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SafeZone Gaming Store</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#120b1e" />
-
   <style>
     :root {
-      --bg: #120b1e;
-      --bg-grad-1: #160c26;
-      --bg-grad-2: #0e0818;
-      --card: #221638;
-      --card-2: #2b1c47;
-      --topbar-bg: rgba(20, 11, 35, 0.92);
-      --bottom-bar-bg: #24153d;
-      --input-bg: #140b24;
+      --bg-grad: linear-gradient(180deg, #1b0b30 0%, #10071e 100%);
+      --card: #1c102d;
+      --card-2: #26163d;
+      --input-bg: #12091f;
       --line: rgba(192, 132, 252, 0.22);
-      --purple: #9333ea;
-      --purple-bright: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.18);
+      --text: #f8fafc;
+      --muted: #b5a6cc;
+      --accent: #a855f7;
+      --accent-2: #7e22ce;
+      --accent-soft: rgba(168, 85, 247, 0.16);
       --gold: #facc15;
       --teal: #2dd4bf;
       --green: #22c55e;
-      --red: #f43f5e;
-      --text: #f8fafc;
-      --muted: #b7a9cc;
-      --ticker-text: #ede9fe;
+      --red: #fb7185;
+      --buy-grad: linear-gradient(135deg, #2563eb, #1d4ed8);
     }
 
     body.light-mode {
-      --bg: #f4f1fa;
-      --bg-grad-1: #f7f4fc;
-      --bg-grad-2: #ece6f7;
+      --bg-grad: linear-gradient(180deg, #f3e8ff 0%, #faf5ff 100%);
       --card: #ffffff;
-      --card-2: #f3eefc;
-      --topbar-bg: rgba(255, 255, 255, 0.94);
-      --bottom-bar-bg: #ffffff;
-      --input-bg: #f5f2fb;
-      --line: rgba(126, 34, 206, 0.18);
-      --purple: #7e22ce;
-      --purple-bright: #9333ea;
-      --purple-soft: rgba(147, 51, 234, 0.12);
-      --gold: #b45309;
-      --teal: #0f766e;
-      --green: #15803d;
-      --red: #be123c;
-      --text: #181028;
-      --muted: #5b4d78;
-      --ticker-text: #24153d;
+      --card-2: #f5f0ff;
+      --input-bg: #f3eefc;
+      --line: rgba(126, 34, 206, 0.16);
+      --text: #180d29;
+      --muted: #64557d;
+      --accent: #7e22ce;
+      --accent-2: #6b21a8;
+      --accent-soft: rgba(126, 34, 206, 0.12);
+      --gold: #ca8a04;
+      --teal: #0d9488;
+      --green: #16a34a;
+      --red: #e11d48;
+      --buy-grad: linear-gradient(135deg, #2563eb, #1d4ed8);
     }
 
-    /* DYNAMIC GAME BACKGROUND THEMES */
     body.game-theme-mlbb {
-      --bg: #091329;
-      --bg-grad-1: #0c1d3d;
-      --bg-grad-2: #070d1d;
-      --card: #12264f;
-      --card-2: #193366;
-      --line: rgba(56, 189, 248, 0.3);
-      --purple: #2563eb;
-      --purple-bright: #38bdf8;
-      --purple-soft: rgba(56, 189, 248, 0.16);
+      --accent: #38bdf8;
+      --accent-2: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.16);
     }
 
     body.game-theme-pubg {
-      --bg: #1d1208;
-      --bg-grad-1: #2b1909;
-      --bg-grad-2: #120b05;
-      --card: #331e0c;
-      --card-2: #422710;
-      --line: rgba(251, 191, 36, 0.32);
-      --purple: #d97706;
-      --purple-bright: #fbbf24;
-      --purple-soft: rgba(251, 191, 36, 0.16);
-    }
-
-    .game-bg-watermark {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    body.game-theme-mlbb .game-bg-watermark,
-    body.game-theme-pubg .game-bg-watermark {
-      opacity: 0.28;
-    }
-
-    body.game-theme-mlbb,
-    body.game-theme-pubg {
-      background: transparent !important;
-    }
-
-    body.game-theme-mlbb::before,
-    body.game-theme-pubg::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    body.game-theme-mlbb::before {
-      background: linear-gradient(180deg, rgba(12, 29, 61, 0.78), rgba(7, 13, 29, 0.88));
-    }
-
-    body.game-theme-pubg::before {
-      background: linear-gradient(180deg, rgba(43, 25, 9, 0.78), rgba(18, 11, 5, 0.88));
-    }
-
-    body.game-theme-mlbb .page,
-    body.game-theme-pubg .page {
-      background: transparent !important;
+      --accent: #fbbf24;
+      --accent-2: #d97706;
+      --accent-soft: rgba(251, 191, 36, 0.16);
     }
 
     * {
@@ -129,1047 +61,579 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html,
-    body {
+    html, body {
       overscroll-behavior-y: none;
-      overscroll-behavior: none;
     }
 
     body {
-      background: linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+      background: var(--bg-grad);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 92px;
-      overflow-x: hidden;
-      transition: background 0.25s ease, color 0.2s ease;
+      padding-bottom: 48px;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .app-shell {
-      max-width: 540px;
-      margin: 0 auto;
-      min-height: 100vh;
-      position: relative;
-      z-index: 1;
-    }
-
-    .top-header {
-      padding: 14px 16px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--topbar-bg);
+      background: rgba(18, 9, 31, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-    }
-
-    .user-greet {
+      padding: 11px 14px;
       display: flex;
       align-items: center;
-      gap: 9px;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    body.light-mode .topbar {
+      background: rgba(250, 245, 255, 0.92);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px 4px 5px;
       cursor: pointer;
-      min-width: 0;
+      max-width: 155px;
     }
 
     .avatar-circle {
-      width: 38px;
-      height: 38px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f97316, #ea580c);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      font-weight: 800;
-      font-size: 15px;
+      font-size: 12px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid rgba(192, 132, 252, 0.45);
       flex-shrink: 0;
     }
 
-    .greet-sub { font-size: 11px; color: var(--muted); line-height: 1.1; }
-    .greet-name {
-      font-size: 14px;
+    .user-chip-name {
+      font-size: 12px;
       font-weight: 800;
-      color: var(--text);
-      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 92px;
     }
 
-    .quick-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .q-btn {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 6px 6px;
-      min-width: 45px;
-      color: var(--text);
+    .top-actions {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
+      gap: 6px;
+    }
+
+    .icon-pill {
       position: relative;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .q-btn.has-noti {
-      border-color: var(--red);
-      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
-    }
-
-    .q-btn span.ico { font-size: 15px; line-height: 1; }
-    .q-btn span.lbl { font-size: 9.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
-
-    .noti-badge {
+    .noti-dot {
       position: absolute;
-      top: -5px;
+      top: -4px;
       right: -3px;
       min-width: 16px;
       height: 16px;
-      padding: 0 4px;
       border-radius: 999px;
       background: var(--red);
       color: #fff;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      line-height: 1;
+      padding: 0 4px;
     }
 
-    .menu-noti-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 800;
-      background: rgba(244, 63, 94, 0.16);
-      color: var(--red);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-    }
-
-    .sub-topbar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: var(--topbar-bg);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 35;
-    }
-
-    .back-btn {
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 20px;
-      cursor: pointer;
-      padding: 4px 8px 4px 0;
-    }
-
-    .game-logo-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .game-logo-mlbb { background: linear-gradient(135deg, #2563eb, #0284c7); }
-    .game-logo-pubg { background: linear-gradient(135deg, #d97706, #b45309); }
-
-    .sub-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
-
-    .no-copy-zone {
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      -webkit-touch-callout: none;
-    }
-
-    .ticker-wrap { padding: 4px 16px 8px; }
-
-    .ticker-box {
+    .ticker-bar {
       background: var(--card-2);
+      border-bottom: 1px solid var(--line);
+      padding: 7px 14px;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .section-card {
+      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 8px 12px;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-head {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
       gap: 8px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .news-slider-box {
+      position: relative;
+      border-radius: 15px;
       overflow: hidden;
-      font-size: 12px;
-      color: var(--ticker-text);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      min-height: 112px;
     }
 
-    .ticker-viewport { flex: 1; overflow: hidden; position: relative; white-space: nowrap; }
-
-    .ticker-marquee {
-      display: inline-block;
-      white-space: nowrap;
-      padding-left: 100%;
-      animation: tickerScroll 18s linear infinite;
-      will-change: transform;
-    }
-
-    @keyframes tickerScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-100%); }
-    }
-
-    .update-news-wrap { padding: 0 16px 12px; }
-
-    .update-news-card {
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      touch-action: pan-y;
-    }
-
-    .update-news-visual {
-      min-height: 132px;
-      padding: 12px 14px;
+    .news-vis {
+      padding: 14px 42px;
+      min-height: 112px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      color: #fff;
-      position: relative;
-      background-size: cover;
-      background-position: center;
-      transition: background 0.35s ease;
+      justify-content: center;
     }
 
-    .news-vis-1 { background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 60%, #1e1b4b 100%); }
-    .news-vis-2 { background: linear-gradient(135deg, #b45309 0%, #9a3412 60%, #1c1917 100%); }
-    .news-vis-3 { background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 65%, #120b1e 100%); }
+    .news-vis-1 { background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.24)); }
+    .news-vis-2 { background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(244, 63, 94, 0.2)); }
+    .news-vis-3 { background: linear-gradient(135deg, rgba(45, 212, 191, 0.24), rgba(59, 130, 246, 0.22)); }
 
-    .news-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .news-chip {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #facc15;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 9px;
+    .news-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
       border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--gold);
+      margin-bottom: 6px;
     }
 
-    .slide-nav-btns { display: flex; align-items: center; gap: 5px; }
+    .news-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
 
-    .slide-arrow-btn {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
+    .news-desc {
       font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .news-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(18, 9, 31, 0.72);
+      color: #fff;
+      font-size: 15px;
       font-weight: 900;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .news-art-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-
-    .news-img-thumb {
-      width: 72px;
-      height: 54px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      flex-shrink: 0;
-      background: rgba(15, 23, 42, 0.45);
-    }
-
-    .news-art-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.38);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      flex-shrink: 0;
     }
 
-    .news-heading { font-size: 14px; font-weight: 800; line-height: 1.3; }
-    .news-sub { font-size: 11.5px; opacity: 0.9; margin-top: 3px; line-height: 1.35; }
+    .news-prev { left: 8px; }
+    .news-next { right: 8px; }
 
-    .infinite-stream-track {
-      height: 3px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .infinite-stream-glow {
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      animation: streamSlide 2.6s linear infinite;
-    }
-
-    @keyframes streamSlide {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(320%); }
-    }
-
-    .sec-head {
-      padding: 4px 16px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .sec-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
-    .sync-status { font-size: 11px; color: var(--teal); font-weight: 700; }
-
-    .games-grid {
-      padding: 0 16px 14px;
+    .game-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
     .game-card {
-      background: var(--card);
-      border: 1.5px solid var(--line);
+      background: var(--card-2);
+      border: 1px solid var(--line);
       border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .game-card:active {
+      transform: scale(0.98);
+    }
+
+    .game-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .game-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .count-chip {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .game-name {
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    .game-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .server-tile {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
     }
 
-    .game-art {
-      height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      position: relative;
-      background-size: cover;
-      background-position: center;
+    .server-tile.active {
+      border-color: var(--accent);
     }
 
-    .art-mlbb { background: linear-gradient(135deg, #1d4ed8, #0f172a); }
-    .art-pubg { background: linear-gradient(135deg, #b45309, #1c1917); }
+    .server-banner {
+      position: relative;
+      height: 64px;
+      background: var(--input-bg);
+    }
 
-    .game-count-chip {
+    .server-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .server-flag-tag {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(15, 23, 42, 0.78);
-      color: #facc15;
+      top: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
       font-size: 10px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    
-    .game-foot {
-      padding: 10px;
-      text-align: center;
-      font-size: 13px;
+
+    .server-label, .server-tile-foot {
+      padding: 9px 10px;
+      font-size: 12px;
       font-weight: 800;
-      color: var(--text);
     }
-
-    .info-box {
-      margin: 0 16px 14px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .info-box-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .server-grid {
-  padding: 0 16px 18px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.server-tile {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.2s ease;
-}
-
-.server-tile:active {
-  transform: scale(0.98);
-}
-
-.server-tile.active {
-  border-color: var(--purple-bright);
-  box-shadow: 0 0 0 1px var(--purple-bright);
-}
-
-.server-banner {
-  position: relative;
-  height: 92px;
-  width: 100%;
-  overflow: hidden;
-  background: var(--card-2);
-}
-
-.server-banner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.server-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(18, 11, 30, 0.08) 0%, rgba(18, 11, 30, 0.32) 100%);
-  pointer-events: none;
-}
-
-.server-flag-tag {
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 7px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #ffffff;
-  background: rgba(15, 23, 42, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(4px);
-}
-
-.server-label {
-  padding: 9px 10px;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--text);
-  background: var(--card);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.game-logo-badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  overflow: hidden;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.game-logo-badge img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-    
-    
-    .pubg-tile {
-  display: flex;
-  flex-direction: column;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  background: #141824;
-  cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.pubg-tile:active {
-  transform: scale(0.97);
-}
-
-.pubg-tile .server-tile-top {
-  position: relative;
-  height: 82px;
-  display: block;
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.7) 100%),
-    url("./PUBG.bg.jpg") center / cover no-repeat !important;
-}
-
-.pubg-tile .server-emoji {
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  line-height: 1;
-  background: rgba(15, 23, 42, 0.75);
-  padding: 3px 7px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  pointer-events: none;
-}
-
-.pubg-tile .country-code {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.4px;
-  color: #ffffff;
-}
-
-.pubg-tile .server-tile-foot {
-  padding: 10px 8px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 600;
-  color: #f8fafc;
-  background: #111827;
-}
-
-    
 
     .cat-pills {
-      padding: 0 16px 12px;
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      scrollbar-width: none;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
     }
 
-    .cat-pills::-webkit-scrollbar { display: none; }
-
     .cat-pill {
-      background: var(--card);
+      background: var(--card-2);
       border: 1px solid var(--line);
       color: var(--muted);
-      padding: 6px 12px;
       border-radius: 999px;
+      padding: 6px 12px;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
     }
 
     .cat-pill.active {
-      background: var(--purple-soft);
-      border-color: var(--purple-bright);
+      background: var(--accent-soft);
+      border-color: var(--accent);
       color: var(--text);
     }
 
     .pkg-grid {
-      padding: 0 16px 16px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
     .pkg-item {
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      border-radius: 15px;
-      padding: 10px 8px;
-      text-align: center;
-      cursor: pointer;
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 112px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
     }
 
     .pkg-item.selected {
-      border-color: var(--purple-bright);
-      background: var(--purple-soft);
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .pkg-check {
+      display: none;
       position: absolute;
-      top: 6px;
-      left: 6px;
+      top: 8px;
+      right: 8px;
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: var(--green);
+      background: var(--accent);
       color: #fff;
       font-size: 11px;
       font-weight: 900;
-      display: none;
       align-items: center;
       justify-content: center;
     }
 
-    .pkg-item.selected .pkg-check { display: flex; }
-    .pkg-icon { font-size: 20px; }
-    .pkg-title { font-size: 11.5px; font-weight: 700; color: var(--text); line-height: 1.3; margin: 4px 0; }
-    .pkg-mmk { font-size: 12px; font-weight: 800; color: var(--gold); }
-
-    .package-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 40;
-      background: var(--bottom-bar-bg);
-      border-top: 1px solid var(--line);
-      padding: 10px 16px;
-    }
-
-    .package-bar-inner {
-      max-width: 540px;
-      margin: 0 auto;
+    .pkg-item.selected .pkg-check {
       display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
-    .chat-circle-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--card);
-      font-size: 18px;
-      cursor: pointer;
-      flex-shrink: 0;
+    .pkg-icon {
+      font-size: 20px;
+      margin-bottom: 6px;
     }
 
-    .buy-main-btn {
-      flex: 1;
-      height: 44px;
-      border-radius: 999px;
+    .pkg-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .pkg-mmk {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .buy-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
       border: none;
+      border-radius: 14px;
       background: var(--card-2);
       color: var(--muted);
       font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .buy-btn.ready {
+      background: var(--buy-grad);
+      color: #fff;
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .back-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .buy-main-btn.ready {
-      background: linear-gradient(135deg, var(--purple), #7e22ce);
+    .sub-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      text-align: center;
+      flex: 1;
+    }
+
+    .lbl {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .inp {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .inp:focus {
+      border-color: var(--accent);
+    }
+
+    .confirm-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .pay-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pay-tile {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .pay-tile.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .qr-box {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .qr-box img {
+      max-width: 180px;
+      border-radius: 10px;
+      margin: 8px auto;
+      display: block;
+    }
+
+    .order-card {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .status-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .st-pending { background: rgba(250, 204, 21, 0.18); color: var(--gold); }
+    .st-done { background: rgba(34, 197, 94, 0.18); color: var(--green); }
+    .st-rejected { background: rgba(251, 113, 133, 0.18); color: var(--red); }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 13px;
     }
 
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.65);
-      z-index: 80;
+      z-index: 60;
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
 
-    .sheet-backdrop.open { display: flex; }
+    .sheet-backdrop.open {
+      display: flex;
+    }
 
     .sheet-panel {
       width: 100%;
       max-width: 540px;
-      background: var(--card);
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      padding: 14px 16px 26px;
       max-height: 88vh;
       overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-
-    .sheet-handle {
-      width: 38px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.45);
-      margin: 0 auto 10px;
-    }
-
-    .sheet-title { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
-
-    .summary-box, .total-row, .player-card {
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .summary-box, .total-row, .player-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .qty-box { display: flex; align-items: center; gap: 10px; }
-
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
       background: var(--card);
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .how-find-link {
-      background: none;
-      border: none;
-      color: var(--purple-bright);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .id-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
-
-    .app-input {
-      width: 100%;
-      background: var(--input-bg);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 13px;
-      margin-top: 8px;
-      outline: none;
-    }
-
-    .verify-preview {
-      padding: 8px 10px;
-      font-size: 12px;
-      color: var(--green);
-      margin-top: 6px;
-    }
-
-    .confirm-btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, var(--purple), #7e22ce);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .secondary-btn {
-      width: 100%;
-      padding: 11px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 8px;
-    }
-
-    .auth-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-
-    .auth-tab {
-      padding: 9px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--card-2);
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .auth-tab.active {
-      background: var(--purple-soft);
-      border-color: var(--purple-bright);
-      color: var(--text);
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--purple-bright);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: underline;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-
-    .checkout-wrap { padding: 14px 16px 110px; }
-
-    .pay-methods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0 14px; }
-
-    .pay-tile {
-      background: var(--card);
-      border: 2px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .pay-tile.active {
-      border-color: var(--purple-bright);
-      background: var(--purple-soft);
-    }
-
-    .pay-badge {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-weight: 900;
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
-
-    .kbz-badge { background: #0284c7; color: #fff; }
-    .wave-badge { background: #facc15; color: #0f172a; }
-
-    .qr-box {
-      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
-      border-radius: 16px;
       padding: 16px;
-      text-align: center;
-      color: #fff;
-      margin-bottom: 12px;
-    }
-
-    .qr-box.wave-qr { background: linear-gradient(180deg, #ca8a04 0%, #854d0e 100%); }
-
-    .qr-frame {
-      width: 140px;
-      height: 140px;
-      background: #fff;
-      color: #0f172a;
-      margin: 10px auto;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 8px;
-    }
-
-    .detail-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .copy-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--line);
-    }
-
-    .mini-copy {
-      background: var(--purple-soft);
-      border: 1px solid var(--purple-bright);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .upload-box {
-      background: var(--card);
-      border: 1.5px dashed var(--purple-bright);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .upload-btn {
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-block;
-    }
-
-    .ss-preview {
-      max-width: 100%;
-      max-height: 180px;
-      border-radius: 12px;
-      margin-top: 10px;
-      display: none;
-    }
-
-    .list-page { padding: 14px 16px 40px; }
-
-    .customer-locked-list {
-      user-select: none;
-      -webkit-user-select: none;
-      pointer-events: none;
-    }
-
-    .order-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .status-tag {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .st-pending { background: rgba(250, 204, 21, 0.16); color: var(--gold); }
-    .st-done { background: rgba(34, 197, 94, 0.18); color: var(--green); }
-    .st-rejected { background: rgba(244, 63, 94, 0.18); color: var(--red); }
-
-    .giveaway-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      cursor: pointer;
-    }
-
-    .giveaway-banner {
-      padding: 16px;
-      background: linear-gradient(135deg, #6d28d9, #1e1b4b);
-      position: relative;
-      color: #fff;
-    }
-
-    .giveaway-img {
-      width: 100%;
-      max-height: 165px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
-
-    .menu-row {
-      padding: 11px 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .menu-row + .menu-row { border-top: 1px solid var(--line); }
-
-    .menu-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .menu-logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .logo-history { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
-    .logo-giveaway { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
-    .logo-lang { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
-    .logo-theme { background: rgba(250, 204, 21, 0.18); color: #facc15; }
-    .logo-tg { background: rgba(14, 165, 233, 0.18); color: #38bdf8; }
-    .logo-fb { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
-    .logo-tt { background: rgba(45, 212, 191, 0.18); color: #2dd4bf; }
-    .logo-share { background: rgba(34, 197, 238, 0.18); color: #22d3ee; }
-    .logo-logout { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
-
-    .menu-arrow { color: var(--muted); font-size: 16px; font-weight: 700; }
-
-    .theme-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      background: var(--purple-soft);
-      color: var(--purple-bright);
-      border: 1px solid var(--line);
     }
 
     .toast {
@@ -1177,843 +641,450 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-100px);
-      background: #7e22ce;
+      background: var(--accent-2);
       color: #fff;
       padding: 9px 18px;
       border-radius: 999px;
       font-size: 12.5px;
-      font-weight: 700;
-      z-index: 120;
-      transition: transform 0.25s ease;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 800;
+      z-index: 100;
+      transition: transform 0.22s ease;
     }
 
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
 
-    /* ALWAYS AT END OF STYLE SO NOTHING OVERRIDES IT */
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
-  <div class="game-bg-watermark" id="gameBgWatermark"></div>
-  <div id="toast" class="toast">Copied!</div>
+  <div id="toast" class="toast">Ready</div>
 
-  <div class="app-shell">
-    <!-- ==================== VIEW 1: HOME ==================== -->
+  <header class="topbar">
+    <div class="user-chip" onclick="openSubView('profile')">
+      <div class="avatar-circle" id="avatarLetter">G</div>
+      <div class="user-chip-name" id="headerUserName">Guest</div>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="icon-pill" onclick="openSubView('history')">
+        🧾 <span id="historyNotiBadge" class="noti-dot hidden">0</span>
+      </button>
+      <button type="button" class="icon-pill" onclick="openSubView('giveaway')">
+        🎁 <span id="giveawayNotiBadge" class="noti-dot hidden">0</span>
+      </button>
+      <button type="button" class="icon-pill" onclick="openSubView('notifications')">
+        🔔 <span id="inboxNotiBadge" class="noti-dot hidden">0</span>
+      </button>
+      <button type="button" class="icon-pill" onclick="toggleLang()">
+        <span id="langBadge">MM / EN</span>
+      </button>
+      <button type="button" class="icon-pill" onclick="toggleThemeMode()">
+        <span id="themeModeBadge">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="ticker-bar">
+    <span id="tickerText">SafeZone Gaming Store · MLBB Diamonds & PUBG UC Top-Up</span>
+  </div>
+
+  <div class="wrap">
+    <!-- HOME VIEW -->
     <div id="view-home">
-      <header class="top-header">
-        <div class="user-greet" onclick="openSubView('profile')">
-          <div class="avatar-circle" id="avatarLetter">G</div>
-          <div>
-            <div class="greet-sub" data-i18n="hello">မင်္ဂလာပါ၊</div>
-            <div class="greet-name" id="headerUserName">Guest</div>
-          </div>
+      <div class="section-card">
+        <div class="section-head">
+          <div class="section-title" data-i18n="newsTitle">Game Updates</div>
+          <div class="section-sub" id="sheetSyncLabel">MMK Ready</div>
         </div>
-
-        <div class="quick-actions">
-          <button type="button" class="q-btn" id="historyTopBtn" onclick="openSubView('history')">
-            <span class="noti-badge hidden" id="historyNotiBadge">0</span>
-            <span class="ico">🧾</span>
-            <span class="lbl" data-i18n="history">မှတ်တမ်း</span>
-          </button>
-          <button type="button" class="q-btn" id="giveawayTopBtn" onclick="openSubView('giveaway')">
-            <span class="noti-badge hidden" id="giveawayNotiBadge">0</span>
-            <span class="ico">🎁</span>
-            <span class="lbl" data-i18n="giveaway">လက်ဆောင်</span>
-          </button>
-          <button type="button" class="q-btn" onclick="toggleLang()">
-            <span class="ico">🌐</span>
-            <span class="lbl" id="langBadge">MM / EN</span>
-          </button>
-          <button type="button" class="q-btn" id="inboxTopBtn" onclick="openSubView('notifications')">
-            <span class="noti-badge hidden" id="inboxNotiBadge">0</span>
-            <span class="ico">🔔</span>
-            <span class="lbl" data-i18n="inbox">အသိပေး</span>
-          </button>
-        </div>
-      </header>
-
-      <div class="ticker-wrap no-copy-zone" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;">
-        <div class="ticker-box">
-          <span>📢</span>
-          <div class="ticker-viewport">
-            <div class="ticker-marquee" id="tickerText">
-              SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ MLBB Diamonds &amp; PUBG UC များကို MMK ဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။
-            </div>
+        <div class="news-slider-box"
+             onclick="onUpdateNewsTap()"
+             onmouseenter="pauseNewsForRead(true)"
+             onmouseleave="pauseNewsForRead(false)"
+             ontouchstart="onNewsTouchStart(event)"
+             ontouchend="onNewsTouchEnd(event)">
+          <div id="updateNewsVisual" class="news-vis news-vis-1">
+            <span class="news-badge" id="newsBadge">UPDATE</span>
+            <img id="newsImgThumb" class="hidden" alt="News" />
+            <div id="newsIcon" style="font-size:20px; margin-bottom:4px;">🎮</div>
+            <div class="news-title" id="newsTitle">Fast Top-Up</div>
+            <div class="news-desc" id="newsDesc">Instant delivery for MLBB & PUBG.</div>
           </div>
+          <button type="button" class="news-nav-btn news-prev" onclick="prevNewsSlide(event)">‹</button>
+          <button type="button" class="news-nav-btn news-next" onclick="nextNewsSlide(event)">›</button>
         </div>
       </div>
 
-      <section class="update-news-wrap no-copy-zone" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;">
-        <div class="update-news-card" id="updateNewsCard"
-          ontouchstart="onNewsTouchStart(event)"
-          ontouchend="onNewsTouchEnd(event)"
-          onpointerdown="pauseNewsForRead(true)"
-          onpointerup="pauseNewsForRead(false)"
-          onpointercancel="pauseNewsForRead(false)">
-          <div class="update-news-visual news-vis-1" id="updateNewsVisual">
-            <div class="news-top-row">
-              <span class="news-chip" id="newsBadge">GAME UPDATE NEWS</span>
-              <div class="slide-nav-btns">
-                <button type="button" class="slide-arrow-btn" onclick="prevNewsSlide(event)" aria-label="Previous">‹</button>
-                <button type="button" class="slide-arrow-btn" onclick="nextNewsSlide(event)" aria-label="Next">›</button>
-              </div>
+      <div class="section-card">
+        <div class="section-head">
+          <div class="section-title" data-i18n="selectGameTitle">Select Game</div>
+        </div>
+        <div class="game-grid">
+          <div class="game-card" onclick="openGamePage('MLBB')">
+            <div class="game-card-top">
+              <div class="game-icon-box">💎</div>
+              <span class="count-chip" id="mlbbPkgCount">ML</span>
             </div>
-            <div class="news-art-row" onclick="onUpdateNewsTap()">
-              <img id="newsImgThumb" class="news-img-thumb hidden" alt="Update Image" />
-              <div class="news-art-icon" id="newsIcon">💎</div>
-              <div>
-                <div class="news-heading" id="newsTitle">MLBB Weekly Pass &amp; Skin Patch</div>
-                <div class="news-sub" id="newsDesc">လက်ရှိ Event &amp; Patch Update များအတွက် MMK Package များ အသင့်ရှိပါသည်။</div>
-              </div>
+            <div class="game-name" data-i18n="gameMlbb">Mobile Legends</div>
+            <div class="game-sub">Diamonds & Weekly Pass</div>
+          </div>
+
+          <div class="game-card" onclick="openGamePage('PUBG')">
+            <div class="game-card-top">
+              <div class="game-icon-box">🪙</div>
+              <span class="count-chip" id="pubgPkgCount">UC</span>
             </div>
-          </div>
-          <div class="infinite-stream-track" aria-hidden="true">
-            <div class="infinite-stream-glow"></div>
+            <div class="game-name" data-i18n="gamePubg">PUBG Mobile</div>
+            <div class="game-sub">UC & Royale Pass</div>
           </div>
         </div>
-      </section>
-
-            <div class="sec-head">
-        <div class="sec-title" data-i18n="popularGames">ရေပန်းစား ဂိမ်းများ</div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <div class="sync-status" id="sheetSyncLabel" data-i18n="syncingMmk">MMK ဈေးနှုန်း အသင့်ရှိပါပြီ ✓</div>
-          <button type="button" id="refreshPricesBtn" class="mini-copy" onclick="manualRefreshPrices()" title="Refresh MMK">↻</button>
-        </div>
-      </div>
-
-            <section class="games-grid">
-        <div class="game-card" onclick="openGamePage('MLBB')">
-          <div class="game-art art-mlbb" id="mlbbHomeArt">
-            <img src="./MLBB.jpg" alt="Mobile Legends" style="width:100%; height:100%; object-fit:cover; display:block;" />
-            <span class="game-count-chip" id="mlbbPkgCount">0</span>
-          </div>
-          <div class="game-foot" data-i18n="gameMlbb">Mobile Legends</div>
-        </div>
-        <div class="game-card" onclick="openPubgServersView()">
-          <div class="game-art art-pubg" id="pubgHomeArt">
-            <img src="./PUBG.jpg" alt="PUBG Mobile" style="width:100%; height:100%; object-fit:cover; display:block;" />
-            <span class="game-count-chip" id="pubgPkgCount">0</span>
-          </div>
-          <div class="game-foot" data-i18n="gamePubg">PUBG Mobile</div>
-        </div>
-            </section>
-      
-
-      
-      <div class="info-box">
-        <div class="info-box-title" data-i18n="quickGuideTitle">အသုံးပြုနည်း လမ်းညွှန်</div>
-        <div data-i18n="guide1">၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။</div>
-        <div data-i18n="guide2">၂။ Buy နှိပ်၍ User ID / Zone ID / Player ID / IGN ကို စစ်ဆေးပါ။</div>
-        <div data-i18n="guide3">၃။ KBZPay / WavePay ဖြင့် လွှဲပြီး Screenshot တင်ကာ Order အတည်ပြုပါ။</div>
       </div>
     </div>
-          <div id="view-mlbb-servers" class="hidden">
-        <div class="sub-topbar">
-          <button type="button" class="back-btn" onclick="goHome()">←</button>
-          <span id="mlbbGameLogoBadge" class="game-logo-badge game-logo-mlbb"><img src="./SZGSLogo.png" alt="SafeZone Gaming Store" /> </span>
-          <div class="sub-title" data-i18n="gameMlbb">Mobile Legends</div>
-        </div>
 
-        <div class="info-box">
-          <div class="info-box-title" data-i18n="aboutCategory">About Category</div>
-          <div data-i18n="mlbbAbout1">Mobile Legends Diamonds များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
-          <div data-i18n="mlbbAbout2">Game ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
-          <div data-i18n="mlbbAbout3">ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
-        </div>
+    <!-- MLBB SERVERS VIEW -->
+    <div id="view-mlbb-servers" class="hidden">
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">← Back</button>
+        <div class="sub-title">MLBB Server</div>
+        <div style="width:52px;"></div>
+      </div>
+      <div class="section-card">
+        <div id="mlbbServerGrid" class="server-grid"></div>
+      </div>
+    </div>
 
-        <div class="server-grid" id="mlbbServerGrid"></div>
-          </div>
-    
-    <!-- ==================== VIEW 2B: PUBG SERVER SELECT ==================== -->
+    <!-- PUBG SERVERS VIEW -->
     <div id="view-pubg-servers" class="hidden">
-      <div class="sub-topbar">
-        <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <span id="pubgGameLogoBadge" class="game-logo-badge game-logo-pubg"><img src="./SZGSLogo.png" alt="SafeZone Gaming Store Logo"></span>
-        
-        <div class="sub-title" data-i18n="gamePubg">PUBG Mobile</div>
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">← Back</button>
+        <div class="sub-title">PUBG Server</div>
+        <div style="width:52px;"></div>
       </div>
-
-      <div class="info-box">
-        <div class="info-box-title" data-i18n="aboutCategory">About Category</div>
-        <div data-i18n="pubgAbout1">PUBG Mobile UC များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။</div>
-        <div data-i18n="pubgAbout2">Player ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။</div>
-        <div data-i18n="pubgAbout3">ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။</div>
-      </div>
-
-      <div class="server-grid" id="pubgServerGrid">
-                <div class="server-tile pubg-tile" onclick="selectPubgServer('Global Server')">
-          <div class="server-tile-top">
-            <span class="server-emoji">🌐 <span class="country-code">GLB</span></span>
+      <div class="section-card">
+        <div class="server-grid">
+          <div class="server-tile" onclick="selectPubgServer('Global Server')">
+            <div class="server-tile-foot">🌐 Global UC</div>
           </div>
-          <div class="server-tile-foot" data-i18n="srvGlobal">Global Server</div>
-        </div>
-
-        <div class="server-tile pubg-tile" onclick="selectPubgServer('Taiwan Server')">
-          <div class="server-tile-top">
-            <span class="server-emoji">🇹🇼 <span class="country-code">TW</span></span>
+          <div class="server-tile" onclick="selectPubgServer('PUBG WOW Coin')">
+            <div class="server-tile-foot">🪙 WOW Coin</div>
           </div>
-          <div class="server-tile-foot" data-i18n="srvTaiwan">Taiwan Server</div>
-        </div>
-                <div class="server-tile pubg-tile" onclick="selectPubgServer('PUBG WOW Coin')">
-          <div class="server-tile-top">
-            <span class="server-emoji">🪙</span><span class="country-code">WOW</span>
+          <div class="server-tile" onclick="selectPubgServer('PUBG Pass')">
+            <div class="server-tile-foot">🎟️ Royale Pass</div>
           </div>
-          <div class="server-tile-text">WOW Coin</div>
         </div>
-
-        <div class="server-tile pubg-tile" onclick="selectPubgServer('PUBG Pass')">
-          <div class="server-tile-top">
-            <span class="server-emoji">🎟️</span><span class="country-code">PASS</span>
-          </div>
-          <div class="server-tile-text">PUBG Pass</div>
-        </div>
-        
-        
       </div>
     </div>
 
-    <!-- ==================== VIEW 3: PACKAGE GRID (MMK ONLY) ==================== -->
+    <!-- PACKAGES VIEW -->
     <div id="view-packages" class="hidden">
-      <div class="sub-topbar">
-        <button type="button" class="back-btn" onclick="backFromPackages()">←</button>
-        <span class="game-logo-badge game-logo-mlbb" id="pkgGameLogoBadge"> <img src="./SZGSLogo.png" alt="SafeZone Gaming Store" /> </span>
-        <div class="sub-title" id="pkgScreenTitle" data-i18n="selectPackageTitle">Select Package(s)</div>
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="backFromPackages()">← Back</button>
+        <div class="sub-title" id="pkgScreenTitle">Packages</div>
+        <button type="button" class="back-btn" id="refreshPricesBtn" onclick="manualRefreshPrices()">↻</button>
       </div>
 
-      <div class="info-box" id="pkgCategoryBanner" style="margin-bottom: 10px;">
-        <div class="info-box-title" id="pkgBannerSub">MMK Price List</div>
-        <div id="pkgBannerDesc" data-i18n="mmkOnlyDesc">MMK တစ်မျိုးတည်းဖြင့် ဝယ်ယူနိုင်သော Package များ ဖြစ်ပါသည်။</div>
-      </div>
-
-      <div class="cat-pills" id="catPillsRow"></div>
-
-      <div class="sec-head">
-        <div class="sec-title" data-i18n="selectPackageSec">Select Package(s) · MMK</div>
-      </div>
-
-      <div class="pkg-grid" id="mmkPackageGrid"></div>
-
-      <div class="package-bar">
-        <div class="package-bar-inner">
-          <button type="button" class="chat-circle-btn" onclick="openSupportModal()" title="Chat">💬</button>
-          <button type="button" id="buyBtn" class="buy-main-btn" onclick="openOrderSummarySheet()" data-i18n="buyBtn">Buy</button>
+      <div class="section-card">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <div id="pkgGameLogoBadge" style="width:36px; height:36px; border-radius:10px; overflow:hidden;"></div>
+          <div class="section-sub" id="pkgBannerSub">MMK</div>
         </div>
+
+        <div id="catPillsRow" class="cat-pills"></div>
+        <div id="mmkPackageGrid" class="pkg-grid"></div>
+        <button type="button" id="buyBtn" class="buy-btn" onclick="openOrderSummarySheet()">Buy Now</button>
       </div>
     </div>
 
-    <!-- ==================== VIEW 4: CHECKOUT ==================== -->
+    <!-- CHECKOUT VIEW -->
     <div id="view-checkout" class="hidden">
-      <div class="sub-topbar">
-        <button type="button" class="back-btn" onclick="backToPackagesFromCheckout()">←</button>
-        <div class="sub-title" data-i18n="checkoutTitle">Checkout</div>
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="backToPackagesFromCheckout()">← Back</button>
+        <div class="sub-title">Checkout</div>
+        <div style="width:52px;"></div>
       </div>
 
-      <div class="checkout-wrap">
-        <div class="sec-title" style="padding: 0 0 8px;" data-i18n="orderSummaryTitle">Order Summary</div>
-        <div class="detail-box" id="coOrderSummary"></div>
+      <div class="section-card">
+        <div id="coOrderSummary"></div>
+        <div id="coPlayerInfo" style="margin-top:8px;"></div>
+      </div>
 
-        <div class="sec-title" style="padding: 0 0 8px;" data-i18n="playerInfoTitle">Player Information</div>
-        <div class="detail-box" id="coPlayerInfo"></div>
-
-        <div class="sec-title" style="padding: 0 0 4px;" data-i18n="paymentMethodTitle">Payment Method</div>
-        <p style="font-size: 12px; color: var(--muted); margin-bottom: 8px;" data-i18n="paymentHint">
-          ကျသင့်ငွေကို အတိအကျ လွှဲပေးပြီး ငွေလွှဲပြေစာ Screenshot ကို ထည့်သွင်းပေးပါ။
-        </p>
-
-        <div class="pay-methods-grid">
-          <div class="pay-tile active" id="payTileKBZ" onclick="selectPayMethod('KBZPay')">
-            <div> <img src="./kpay.jpg" alt="KBZPay" style="height:24px; object-fit:contain; border-radius:6px;"> </div>
-            <div style="font-size: 12px; font-weight: 700;">09779877940</div>
-          </div>
-          <div class="pay-tile" id="payTileWave" onclick="selectPayMethod('WavePay')">
-            <div> <img src="./wavepay.jpg" alt="WavePay" style="height:24px; object-fit:contain; border-radius:6px;"> </div>
-            <div style="font-size: 12px; font-weight: 700;">09779877940</div>
-          </div>
+      <div class="section-card">
+        <div class="pay-tiles">
+          <div id="payTileKBZ" class="pay-tile active" onclick="selectPayMethod('KBZPay')">KBZPay</div>
+          <div id="payTileWave" class="pay-tile" onclick="selectPayMethod('WavePay')">WavePay</div>
         </div>
 
-        <div class="qr-box" id="qrBoxCard">
-          <div style="font-size: 13px; font-weight: 800;" id="qrHeading">Scan QR to Pay (KBZPay)</div>
-                  <div class="qr-frame" id="qrVisual" style="height:auto; padding:10px;">
-          <img id="qrImg" src="./kpay.qr.jpg" alt="QR Code" style="max-width:100%; max-height:190px; width:auto; height:auto; border-radius:10px; display:block; margin:0 auto;">
-        </div>
-        <div style="font-size: 15px; margin: 4px 0; font-weight: 700; color: #ffffff;">09779877940</div>
-        <div style="font-size: 12px; font-weight: 700; color: #ffffff;">Thet Tun Zaw</div>
-          </div>
-        
-
-        <div class="detail-box">
-          <div style="font-size: 11px; color: var(--muted);" data-i18n="accountNameLbl">Account Name</div>
-          <div style="font-size: 15px; font-weight: 700; color: #38bdf8; margin-top: 2px;">Thet Tun Zaw </div>
-
-          <div class="copy-line">
-            <div>
-              <div style="font-size: 11px; color: var(--muted);" data-i18n="accountNumberLbl">Account Number</div>
-              <div style="font-size: 15px; font-weight: 900; color: var(--text);">09779877940</div>
-            </div>
-            <button type="button" class="mini-copy" onclick="copyValue('09779877940', getCopyMsg())" data-i18n="copyBtn">📋 Copy</button>
-          </div>
-
-          <div class="info-box-title" style="margin-top: 12px;" data-i18n="payInstructionsTitle">ငွေလွှဲလမ်းညွှန် (Instructions)</div>
-          <div style="font-size: 12px; color: var(--text); line-height: 1.65;" data-i18n="payInstructionsBody">
-            • <strong>09779877940 ( Thet Tun Zaw )</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>
-            • Notes တွင် <strong>Payment</strong> ဟုသာ ထည့်ပေးပါ။<br/>
-            • ငွေလွှဲပြေစာ Screenshot ကို အောက်တွင် တင်ပြီး Order တင်ပေးပါ။
-          </div>
+        <div id="qrBoxCard" class="qr-box">
+          <div id="qrHeading" style="font-size:13px; font-weight:800;">Scan QR to Pay</div>
+          <img id="qrImg" src="./kpay.qr.jpg" alt="Payment QR" />
         </div>
 
-        <div class="upload-box">
-          <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;" data-i18n="uploadSsTitle">Upload Screenshot(s)</div>
-          <label class="upload-btn">
-            <span data-i18n="addSsBtn">📷 Add Screenshot</span>
-            <input type="file" id="ssFileInput" accept="image/*" style="display: none;" onchange="handleScreenshotUpload(event)" />
-          </label>
-          <div id="ssFileName" style="font-size: 11.5px; color: var(--teal); margin-top: 6px;"></div>
-          <img id="ssPreviewImg" class="ss-preview" alt="Receipt Preview" />
-        </div>
+        <label class="lbl">Payment Screenshot</label>
+        <input type="file" accept="image/*" class="inp" onchange="handleScreenshotUpload(event)" />
+        <div id="ssFileName" style="font-size:12px; color:var(--green); margin-bottom:8px;"></div>
+        <img id="ssPreviewImg" style="max-width:160px; border-radius:10px; display:none; margin-bottom:10px;" alt="Screenshot" />
 
-        <button type="button" class="confirm-btn" onclick="submitOrderDirectToAdmin()" data-i18n="confirmOrderBtn">Confirm Order</button>
+        <button type="button" class="confirm-btn" onclick="submitOrderDirectToAdmin()">Submit Order</button>
       </div>
     </div>
 
-    <!-- ==================== VIEW 5: ORDER HISTORY ==================== -->
+    <!-- HISTORY VIEW -->
     <div id="view-history" class="hidden">
-      <div class="sub-topbar">
-        <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <div class="sub-title" id="historyPageTitle" data-i18n="historyTitle">Order History</div>
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">← Home</button>
+        <div class="sub-title" id="historyPageTitle">Order History</div>
+        <div style="width:52px;"></div>
       </div>
-      <div class="list-page" id="orderHistoryContainer" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;"></div>
+      <div class="section-card">
+        <div id="orderHistoryContainer"></div>
+      </div>
     </div>
 
-    <!-- ==================== VIEW 6: GIVEAWAY ==================== -->
+    <!-- GIVEAWAY VIEW -->
     <div id="view-giveaway" class="hidden">
-      <div class="sub-topbar">
-        <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <div class="sub-title" data-i18n="giveawayTitle">Giveaway Seasons</div>
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">← Home</button>
+        <div class="sub-title">Giveaway</div>
+        <div style="width:52px;"></div>
       </div>
-      <div class="list-page no-copy-zone" id="giveawayContainer" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;"></div>
+      <div class="section-card">
+        <div id="giveawayContainer"></div>
+      </div>
     </div>
 
-    <!-- ==================== VIEW 7: NOTIFICATIONS ==================== -->
+    <!-- NOTIFICATIONS / INBOX VIEW -->
     <div id="view-notifications" class="hidden">
-      <div class="sub-topbar">
-        <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <div class="sub-title" data-i18n="inboxTitle">Notifications</div>
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">← Home</button>
+        <div class="sub-title">Notifications</div>
+        <div style="width:52px;"></div>
       </div>
-      <div class="list-page no-copy-zone" id="inboxContainer" oncopy="return false;" oncut="return false;" onselectstart="return false;" oncontextmenu="return false;"></div>
+      <div class="section-card">
+        <div id="inboxContainer"></div>
+      </div>
     </div>
 
-    <!-- ==================== VIEW 8: ACCOUNT & MENU ==================== -->
+    <!-- PROFILE VIEW -->
     <div id="view-profile" class="hidden">
-      <div class="sub-topbar">
-        <button type="button" class="back-btn" onclick="goHome()">←</button>
-        <div class="sub-title" data-i18n="myAccount">My Account</div>
+      <div class="sub-header">
+        <button type="button" class="back-btn" onclick="goHome()">← Home</button>
+        <div class="sub-title">Profile</div>
+        <div style="width:52px;"></div>
       </div>
-      <div class="list-page">
-        <div class="detail-box" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div class="avatar-circle" id="profileAvatarLetter" style="width:52px; height:52px; font-size:20px;">G</div>
-            <div>
-              <div style="font-size:16px; font-weight:800;" id="profileDisplayName">Guest</div>
-              <div style="font-size:12px; color:var(--muted);" id="profileAccountTag" data-i18n="notLoggedIn">Not Logged In</div>
-            </div>
+
+      <div class="section-card">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="avatar-circle" id="profileAvatarLetter" style="width:42px; height:42px; font-size:16px;">G</div>
+          <div>
+            <div id="profileDisplayName" style="font-size:15px; font-weight:900;">Guest</div>
+            <div id="profileAccountTag" style="font-size:12px; color:var(--muted);">Not signed in</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="activeSessionBox" class="section-card hidden">
+        <div style="font-size:13px; margin-bottom:10px;">Phone: <strong id="activeSessionPhoneText">-</strong></div>
+        <button type="button" class="confirm-btn" onclick="logoutDirectly()">Sign Out</button>
+      </div>
+
+      <div id="authFormsCard" class="section-card">
+        <div class="pay-tiles">
+          <div id="tabLogin" class="pay-tile active" onclick="applyAuthTabUI('login')">Sign In</div>
+          <div id="tabRegister" class="pay-tile" onclick="applyAuthTabUI('register')">Create Account</div>
+        </div>
+
+        <div id="authLoginPanel">
+          <label class="lbl">Phone</label>
+          <input type="tel" id="loginPhoneInput" class="inp" placeholder="09..." />
+          <label class="lbl">Password</label>
+          <input type="password" id="loginPassInput" class="inp" placeholder="••••" />
+          <button type="button" class="confirm-btn" onclick="loginWithPassword()">Sign In</button>
+          <div style="margin-top:10px; text-align:center;">
+            <button type="button" class="back-btn" onclick="openForgotModal()">Forgot Password?</button>
           </div>
         </div>
 
-        <div class="detail-box hidden" id="activeSessionBox">
-          <div class="info-box-title" data-i18n="activeSessionTitle">Active Account Session</div>
-          <div style="font-size:13px; color:var(--text); line-height:1.6;">
-            <span data-i18n="activeSessionDesc">အကောင့်ဝင်ထားပြီးသား ဖြစ်သည့်အတွက် Password ခဏခဏ ရိုက်စရာမလိုပါ။</span><br/>
-            <span data-i18n="phoneLbl">Phone</span>: <strong id="activeSessionPhoneText">-</strong>
-          </div>
-        </div>
-
-        <div class="detail-box" id="authFormsCard">
-          <div class="auth-tabs">
-            <button type="button" class="auth-tab active" id="tabLogin" onclick="applyAuthTabUI('login')" data-i18n="signIn">Sign In</button>
-            <button type="button" class="auth-tab" id="tabRegister" onclick="applyAuthTabUI('register')" data-i18n="createAccount">Create Account</button>
-          </div>
-
-          <div id="authLoginPanel">
-            <input type="tel" id="loginPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" data-i18n-placeholder="phLoginPhone" />
-            <input type="password" id="loginPassInput" class="app-input" placeholder="Password ရိုက်ထည့်ပါ" data-i18n-placeholder="phLoginPass" />
-            <button type="button" class="link-btn" onclick="openForgotModal()" data-i18n="forgotPassBtn">Forgot Password? (Admin Code ဖြင့် ပြန်ပြင်မည်)</button>
-            <button type="button" class="confirm-btn" onclick="loginWithPassword()" data-i18n="signIn">Sign In</button>
-          </div>
-
-          <div id="authRegisterPanel" class="hidden">
-            <input type="text" id="regNameInput" class="app-input" placeholder="ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)" data-i18n-placeholder="phRegName" />
-            <input type="tel" id="regPhoneInput" class="app-input" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09779877940)" data-i18n-placeholder="phRegPhone" />
-            <input type="password" id="regPassInput" class="app-input" placeholder="ကိုယ်ပိုင် Password (အနည်းဆုံး 4 လုံး)" data-i18n-placeholder="phRegPass" />
-            <input type="password" id="regPassConfirmInput" class="app-input" placeholder="Password ထပ်မံရိုက်ထည့်ပါ" data-i18n-placeholder="phRegPassConfirm" />
-            <button type="button" class="confirm-btn" onclick="registerAccount()" data-i18n="createAccount">Create Account</button>
-          </div>
-        </div>
-
-        <div class="detail-box">
-          <div class="menu-row" onclick="openSubView('history')">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-history">🧾</span>
-              <span data-i18n="menuHistory">My Order History</span>
-            </div>
-            <span class="menu-noti-pill hidden" id="menuHistoryNoti">0</span>
-            <span class="menu-arrow" id="menuHistoryArrow">›</span>
-          </div>
-
-          <div class="menu-row" onclick="openSubView('giveaway')">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-giveaway">🎁</span>
-              <span data-i18n="menuGiveaway">Giveaway Area</span>
-            </div>
-            <span class="menu-noti-pill hidden" id="menuGiveawayNoti">0</span>
-            <span class="menu-arrow" id="menuGiveawayArrow">›</span>
-          </div>
-
-          <div class="menu-row" onclick="openSubView('notifications')">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-theme">🔔</span>
-              <span data-i18n="inboxTitle">Notifications</span>
-            </div>
-            <span class="menu-noti-pill hidden" id="menuInboxNoti">0</span>
-            <span class="menu-arrow" id="menuInboxArrow">›</span>
-          </div>
-
-          <div class="menu-row" onclick="toggleLang()">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-lang">🌐</span>
-              <span data-i18n="menuLang">Language (MM / EN)</span>
-            </div>
-            <span class="theme-pill" id="menuLangValue">MM</span>
-          </div>
-
-          <div class="menu-row" onclick="toggleThemeMode()">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-theme" id="themeLogoBadge">🌙</span>
-              <span data-i18n="menuTheme">Dark / Light Mode</span>
-            </div>
-            <span class="theme-pill" id="themeModeBadge">Dark</span>
-          </div>
-
-          <div class="menu-row" onclick="openSupportModal()">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-tg">👤</span>
-              <span data-i18n="adminContact">Admin Contact (@safezonegamingofficial)</span>
-            </div>
-            <span class="menu-arrow">›</span>
-          </div>
-
-          <div class="menu-row" onclick="shareApplication()">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-share">📤</span>
-              <span data-i18n="shareApp">Application Share</span>
-            </div>
-            <span class="menu-arrow">›</span>
-          </div>
-
-          <div class="menu-row" onclick="openSocialLink('tg')">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-tg">✈️</span>
-              <span data-i18n="tgChannel">Telegram Channel</span>
-            </div>
-            <span class="menu-arrow">›</span>
-          </div>
-
-          <div class="menu-row" onclick="openSocialLink('fb')">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-fb">📘</span>
-              <span data-i18n="fbPage">Facebook Page</span>
-            </div>
-            <span class="menu-arrow">›</span>
-          </div>
-
-          <div class="menu-row" onclick="openSocialLink('tt')">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-tt">🎵</span>
-              <span data-i18n="tiktokLbl">TikTok</span>
-            </div>
-            <span class="menu-arrow">›</span>
-          </div>
-
-          <div class="menu-row hidden" id="logoutMenuRow" onclick="logoutDirectly()">
-            <div class="menu-left">
-              <span class="menu-logo-badge logo-logout">🚪</span>
-              <span data-i18n="menuLogout">Sign Out</span>
-            </div>
-            <span class="menu-arrow">›</span>
-          </div>
+        <div id="authRegisterPanel" class="hidden">
+          <label class="lbl">Name</label>
+          <input type="text" id="regNameInput" class="inp" placeholder="Your name" />
+          <label class="lbl">Phone</label>
+          <input type="tel" id="regPhoneInput" class="inp" placeholder="09..." />
+          <label class="lbl">Password</label>
+          <input type="password" id="regPassInput" class="inp" placeholder="At least 4 chars" />
+          <label class="lbl">Confirm Password</label>
+          <input type="password" id="regPassConfirmInput" class="inp" placeholder="Repeat password" />
+          <button type="button" class="confirm-btn" onclick="registerAccount()">Create Account</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODALS & SHEETS ==================== -->
-  <div id="giveawayRulesModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'giveawayRulesModal')">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-title" id="gwModalTitle" data-i18n="gwRulesTitle">Giveaway Rules</div>
-      <img id="gwModalImg" class="giveaway-img hidden" alt="Giveaway Banner" />
-      <div class="detail-box" style="margin-bottom: 12px;">
-        <div class="info-box-title" data-i18n="gwScheduleTitle">Schedule &amp; Status</div>
-        <div id="gwModalSchedule" style="font-size:12.5px; color:var(--teal); font-weight:700;"></div>
-      </div>
-      <div class="detail-box" style="margin-bottom: 14px;">
-        <div class="info-box-title" data-i18n="gwRulesTitle">Giveaway Rules</div>
-        <div id="gwModalRules" style="font-size:13px; color:var(--text); line-height:1.7; white-space:pre-line;"></div>
-      </div>
-      <button type="button" class="confirm-btn" onclick="closeModal('giveawayRulesModal')" data-i18n="closeBtn">Close</button>
-    </div>
-  </div>
-
-  <div id="forgotPassModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'forgotPassModal')">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-title" data-i18n="fpTitle">🔑 Forgot Password (Admin Code Reset)</div>
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.55;" data-i18n="fpDesc">
-        အကောင့် မှန်ရဲ့သား Code မကျပါက Admin ထံမှ Recovery Code တောင်းပြီး Password အသစ် ပြန်သတ်မှတ်ပါ။
-      </p>
-      <input type="tel" id="fpPhoneInput" class="app-input" placeholder="အကောင့်ဖွင့်ထားသော ဖုန်းနံပါတ်" data-i18n-placeholder="phFpPhone" />
-      <input type="text" id="fpAdminCodeInput" class="app-input" placeholder="Admin ထံမှ ရရှိသော Recovery Code (ဥပမာ - SZR-1001)" data-i18n-placeholder="phFpCode" />
-      <input type="password" id="fpNewPassInput" class="app-input" placeholder="Password အသစ် (အနည်းဆုံး 4 လုံး)" data-i18n-placeholder="phFpNewPass" />
-      <button type="button" class="secondary-btn" onclick="requestRecoveryCodeFromAdmin()" data-i18n="requestCodeBtn">📩 Admin ထံ Code တောင်းရန် (Telegram)</button>
-      <button type="button" class="confirm-btn" onclick="resetPasswordWithAdminCode()" data-i18n="resetPassBtn">Reset Password</button>
-    </div>
-  </div>
-
+  <!-- ORDER SUMMARY BOTTOM SHEET -->
   <div id="orderSheet" class="sheet-backdrop" onclick="onBackdropClick(event, 'orderSheet')">
     <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-title" data-i18n="orderSummaryTitle">Order Summary</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="sheetPkgName">Package</strong>
+        <button type="button" class="back-btn" onclick="closeModal('orderSheet')">✕</button>
+      </div>
 
-      <div class="summary-box">
-        <div>
-          <div id="sheetPkgName" style="font-size:14px; font-weight:800; color:var(--text);">Package</div>
-          <div id="sheetPkgUnit" style="font-size:12.5px; font-weight:700; color:var(--gold); margin-top:2px;">0 MMK</div>
-        </div>
-        <div class="qty-box">
-          <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
-          <span id="sheetQtyVal" style="font-size:14px; font-weight:800;">1</span>
-          <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span id="sheetPkgUnit" style="color:var(--gold); font-weight:800;">0 MMK</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="back-btn" onclick="changeQty(-1)">-</button>
+          <strong id="sheetQtyVal">1</strong>
+          <button type="button" class="back-btn" onclick="changeQty(1)">+</button>
         </div>
       </div>
 
-      <div class="total-row">
-        <span style="color:var(--muted);" data-i18n="totalLbl">Total</span>
-        <span id="sheetTotalMmk" style="color:var(--gold); font-size:17px;">0 MMK</span>
+      <div style="font-size:13px; margin-bottom:10px;">Total: <strong id="sheetTotalMmk" style="color:var(--gold);">0 MMK</strong></div>
+
+      <label class="lbl">IGN / Player Name</label>
+      <input type="text" id="inpIgn" class="inp" oninput="liveCheckAccount()" placeholder="In-Game Name" />
+
+      <div id="sheetMlbbInputs">
+        <label class="lbl">User ID</label>
+        <input type="text" id="inpUserId" class="inp" oninput="liveCheckAccount()" placeholder="12345678" />
+        <label class="lbl">Zone ID</label>
+        <input type="text" id="inpZoneId" class="inp" oninput="liveCheckAccount()" placeholder="1234" />
       </div>
 
-      <div class="player-card" id="playerInfoCard">
-        <div class="player-head">
-          <span style="font-size:13.5px; font-weight:800;" data-i18n="playerInfoTitle">Player Information</span>
-          <button type="button" class="how-find-link" onclick="openHowToFindId()" data-i18n="howFindId">How to find ID?</button>
-        </div>
-
-        <div id="sheetMlbbInputs">
-          <div class="id-row">
-            <input type="text" id="inpUserId" inputmode="numeric" class="app-input" placeholder="User ID" data-i18n-placeholder="phUserId" oninput="liveCheckAccount()" />
-            <input type="text" id="inpZoneId" inputmode="numeric" class="app-input" placeholder="Zone ID" data-i18n-placeholder="phZoneId" oninput="liveCheckAccount()" />
-          </div>
-        </div>
-
-        <div id="sheetPubgInputs" class="hidden">
-          <input type="text" id="inpPubgId" inputmode="numeric" class="app-input" placeholder="Player ID (Character ID)" data-i18n-placeholder="phPubgId" oninput="liveCheckAccount()" />
-        </div>
-
-        <input type="text" id="inpIgn" class="app-input" placeholder="In-Game Name (IGN)" data-i18n-placeholder="phIgn" oninput="liveCheckAccount()" />
-
-        <div class="verify-preview" id="accountCheckBox">
-          ID / Server / IGN ကို ဖြည့်သွင်းပြီး စစ်ဆေးပါ။
-        </div>
+      <div id="sheetPubgInputs" class="hidden">
+        <label class="lbl">PUBG Player ID</label>
+        <input type="text" id="inpPubgId" class="inp" oninput="liveCheckAccount()" placeholder="5123456789" />
       </div>
 
-      <button type="button" class="confirm-btn" onclick="proceedToCheckout()" data-i18n="confirmBtn">Confirm</button>
+      <div id="playerInfoCard" class="order-card" style="margin-bottom:12px;">
+        <div id="accountCheckBox" style="font-size:12px; color:var(--muted);">Enter ID to verify</div>
+      </div>
+
+      <button type="button" class="confirm-btn" onclick="proceedToCheckout()">Continue</button>
     </div>
   </div>
 
-  <div id="howIdModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'howIdModal')">
+  <!-- FORGOT PASSWORD MODAL -->
+  <div id="forgotPassModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'forgotPassModal')">
     <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-title" data-i18n="howFindId">How to find ID?</div>
-      <div class="detail-box" style="margin-bottom:14px; font-size:13px; line-height:1.65;">
-        <div data-i18n="howMlbbTip"><strong>MLBB:</strong> Profile ကို နှိပ်ပြီး Avatar ဘေးရှိ <code>User ID (Zone ID)</code> ကို ကြည့်ပါ။</div>
-        <div style="margin-top:6px;" data-i18n="howPubgTip"><strong>PUBG Mobile:</strong> Profile ကို နှိပ်ပြီး Name အောက်ရှိ <code>Character ID</code> ကို ကြည့်ပါ။</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>Reset Password</strong>
+        <button type="button" class="back-btn" onclick="closeModal('forgotPassModal')">✕</button>
       </div>
-      <button type="button" class="confirm-btn" onclick="closeModal('howIdModal')" data-i18n="closeBtn">Close</button>
-    </div>
-  </div>
-
-  <div id="supportModal" class="sheet-backdrop" onclick="onBackdropClick(event, 'supportModal')">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-title" data-i18n="supportTitle">Admin Contact</div>
-      <textarea id="supportMsgInput" class="app-input" rows="3" placeholder="မေးမြန်းလိုသည်များ ရေးပါ..." data-i18n-placeholder="phSupportMsg"></textarea>
-      <button type="button" class="confirm-btn" style="margin-top:10px;" onclick="sendSupportToTg()" data-i18n="sendViaTg">Send via Telegram</button>
+      <label class="lbl">Phone</label>
+      <input type="tel" id="fpPhoneInput" class="inp" placeholder="09..." />
+      <button type="button" class="back-btn" style="margin-bottom:10px;" onclick="requestRecoveryCodeFromAdmin()">Request Code via Telegram</button>
+      <label class="lbl">Admin Code</label>
+      <input type="text" id="fpAdminCodeInput" class="inp" placeholder="CODE" />
+      <label class="lbl">New Password</label>
+      <input type="password" id="fpNewPassInput" class="inp" placeholder="New password" />
+      <button type="button" class="confirm-btn" onclick="resetPasswordWithAdminCode()">Update Password</button>
     </div>
   </div>
 
   <script>
     const FIREBASE_DB_URL = "https://safezone-store-default-rtdb.asia-southeast1.firebasedatabase.app";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
-    const TG_USERNAME = window.TG_USERNAME || "safezonegamingofficial";
-    const SOCIAL_LINKS = window.SOCIAL_LINKS || {
-      tg: "https://t.me/safezonegamingofficial",
-      fb: "https://facebook.com",
-      tt: "https://tiktok.com"
+    const TG_USERNAME = "safezone_support";
+    const ADMIN_RECOVERY_CODES = ["SZ8526", "SZ2027"];
+
+    const SOCIAL_LINKS = {
+      telegram: `https://t.me/${TG_USERNAME}`,
+      facebook: "https://facebook.com",
+      tiktok: "https://tiktok.com"
     };
-    const ADMIN_RECOVERY_CODES = window.ADMIN_RECOVERY_CODES || ["SZR-1001", "SZR-1002", "SZR-1003"];
+
     const MLBB_SERVERS = [
-  { id: "MY", code: "MY", flag: "🇲🇾", label: "Malaysia Server", enLabel: "Malaysia Server", img: "./mlbb-view.jpg" },
-  { id: "SG", code: "SG", flag: "🇸🇬", label: "Singapore Server", enLabel: "Singapore Server", img: "./mlbb-view.jpg" },
-  { id: "ID", code: "ID", flag: "🇮🇩", label: "Indonesia Server", enLabel: "Indonesia Server", img: "./mlbb-view.jpg" },
-  { id: "PH", code: "PH", flag: "🇵🇭", label: "Philippines Server", enLabel: "Philippines Server", img: "./mlbb-view.jpg" },
-  { id: "MM", code: "MM", flag: "🇲🇲", label: "Myanmar Server", enLabel: "Myanmar Server", img: "./mlbb-view.jpg" },
-  { id: "GL", code: "GLOBAL", flag: "🌐", label: "Global Server", enLabel: "Global Server", img: "./mlbb-view.jpg" }
-];
-    const DEFAULT_GAME_NEWS = window.DEFAULT_GAME_NEWS || [
+      { id: "MY", code: "MY", flag: "🇲🇾", label: "Malaysia", enLabel: "Malaysia", img: "./SZGSLogo.png" },
+      { id: "SG", code: "SG", flag: "🇸🇬", label: "Singapore", enLabel: "Singapore", img: "./SZGSLogo.png" },
+      { id: "ID", code: "ID", flag: "🇮🇩", label: "Indonesia", enLabel: "Indonesia", img: "./SZGSLogo.png" },
+      { id: "PH", code: "PH", flag: "🇵🇭", label: "Philippines", enLabel: "Philippines", img: "./SZGSLogo.png" },
+      { id: "MM", code: "MM", flag: "🇲🇲", label: "Myanmar", enLabel: "Myanmar", img: "./SZGSLogo.png" },
+      { id: "GL", code: "GL", flag: "🌐", label: "Global", enLabel: "Global", img: "./SZGSLogo.png" }
+    ];
+
+    const FALLBACK_PACKAGES = [
+      { game: "MLBB", server: "Global", package: "Weekly Diamond Pass", mmk: 6500 },
+      { game: "MLBB", server: "Global", package: "86 Diamonds", mmk: 5500 },
+      { game: "PUBG", server: "Global Server", package: "60 UC", mmk: 3800 }
+    ];
+
+    const gameNewsList = [
       {
-        badge: "GAME UPDATE NEWS",
+        badge: "MLBB",
         icon: "💎",
         visClass: "news-vis-1",
         targetGame: "MLBB",
-        mm: { title: "MLBB Weekly Pass & Skin Patch", desc: "လက်ရှိ Event & Patch Update များအတွက် MMK Package များ အသင့်ရှိပါသည်။" },
-        en: { title: "MLBB Weekly Pass & Skin Patch", desc: "MMK packages are ready for current events and patches." }
+        mm: { title: "MLBB Instant Top-Up", desc: "ID & Server မှန်ကန်စွာ ထည့်သွင်းပြီး Diamonds ဝယ်ယူနိုင်ပါသည်။" },
+        en: { title: "MLBB Instant Top-Up", desc: "Fast Diamond & Weekly Pass delivery with verified ID." }
       },
       {
-        badge: "PUBG MOBILE",
-        icon: "🔫",
+        badge: "PUBG",
+        icon: "🪙",
         visClass: "news-vis-2",
         targetGame: "PUBG",
-        mm: { title: "PUBG Global & Taiwan UC", desc: "Global Server နှင့် Taiwan Server အတွက် UC Package များ ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။" },
-        en: { title: "PUBG Global & Taiwan UC", desc: "Choose UC packages for Global and Taiwan servers." }
+        mm: { title: "PUBG UC & Pass", desc: "Global UC, WOW Coin နှင့် Royale Pass များ ဝယ်ယူနိုင်ပါသည်။" },
+        en: { title: "PUBG UC & Pass", desc: "Global UC, WOW Coin, and Royale Pass ready." }
       }
-    ];
-    const FALLBACK_PACKAGES = [
-      { game: "MLBB", server: "Normal Server", package: "Weekly Diamond Pass", mmk: 6500 },
-      { game: "MLBB", server: "Normal Server", package: "86 Diamonds", mmk: 5000 },
-      { game: "MLBB", server: "Normal Server", package: "172 Diamonds", mmk: 10000 },
-      { game: "MLBB", server: "Malaysia Server", package: "Weekly Diamond Pass", mmk: 6500 },
-      { game: "MLBB", server: "Singapore Server", package: "86 Diamonds", mmk: 5000 },
-      { game: "PUBG", server: "Global Server", package: "60 UC", mmk: 3800 },
-      { game: "PUBG", server: "Global Server", package: "325 UC", mmk: 18500 },
-      { game: "PUBG", server: "Global Server", package: "Royale Pass", mmk: 24500 },
-      { game: "PUBG", server: "Taiwan Server", package: "60 UC", mmk: 3900 },
-      { game: "PUBG", server: "Taiwan Server", package: "325 UC", mmk: 19000 }
     ];
 
     const I18N_TEXTS = {
       MM: {
-        hello: "မင်္ဂလာပါ၊",
-        guestName: "Guest",
-        history: "မှတ်တမ်း",
-        giveaway: "လက်ဆောင်",
-        inbox: "အသိပေး",
-        popularGames: "ရေပန်းစား ဂိမ်းများ",
-        syncingMmk: "MMK ဈေးနှုန်း အသင့်ရှိပါပြီ ✓",
+        ticker: "SafeZone Gaming Store · MLBB Diamonds & PUBG UC Top-Up",
+        newsTitle: "ဂိမ်းသတင်းများ",
+        selectGameTitle: "ဂိမ်းရွေးချယ်ရန်",
         gameMlbb: "Mobile Legends",
         gamePubg: "PUBG Mobile",
-        quickGuideTitle: "အသုံးပြုနည်း လမ်းညွှန်",
-        guide1: "၁။ ဂိမ်းတစ်ခုကို နှိပ်ပြီး Server နှင့် MMK Package ကို ရွေးချယ်ပါ။",
-        guide2: "၂။ Buy နှိပ်၍ User ID / Zone ID / Player ID / IGN ကို စစ်ဆေးပါ။",
-        guide3: "၃။ KBZPay / WavePay ဖြင့် လွှဲပြီး Screenshot တင်ကာ Order အတည်ပြုပါ။",
-        aboutCategory: "About Category",
-        mlbbAbout1: "Mobile Legends Diamonds များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
-        mlbbAbout2: "Game ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။",
-        mlbbAbout3: "ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။",
-        pubgAbout1: "PUBG Mobile UC များ မိမိ Account Server အလိုက် ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
-        pubgAbout2: "Player ID ထည့်လိုက်တာနဲ့ Server နှင့် In-Game Name ကို သေချာစစ်ဆေးနိုင်ပါသည်။",
-        pubgAbout3: "ငွေလွှဲပြေစာနှင့်အတူ မှန်ကန်စွာ Order တင်လိုက်ပါ။",
-        srvGlobal: "Global Server",
-        srvTaiwan: "Taiwan Server",
-        selectPackageTitle: "Package ရွေးချယ်ရန်",
-        mmkOnlyDesc: "MMK တစ်မျိုးတည်းဖြင့် ဝယ်ယူနိုင်သော Package များ ဖြစ်ပါသည်။",
-        selectPackageSec: "Package ရွေးချယ်ပါ · MMK",
-        noPkgAvailable: "Package မရှိသေးပါ။",
         buyBtn: "ဝယ်ယူမည်",
-        checkoutTitle: "ငွေပေးချေရန် (Checkout)",
-        orderSummaryTitle: "Order Summary",
-        playerInfoTitle: "Player Information",
-        paymentMethodTitle: "Payment Method",
-        paymentHint: "ကျသင့်ငွေကို အတိအကျ လွှဲပေးပြီး ငွေလွှဲပြေစာ Screenshot ကို ထည့်သွင်းပေးပါ။",
-        accountNameLbl: "Account Name",
-        accountNumberLbl: "Account Number",
-        copyBtn: "📋 Copy",
-        copiedMsg: "နံပါတ် Copy ကူးပြီးပါပြီ",
-        payInstructionsTitle: "ငွေလွှဲလမ်းညွှန် (Instructions)",
-        payInstructionsBody: "• <strong>09779877940 (SafeZone Official)</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>• Notes တွင် <strong>Payment</strong> ဟုသာ ထည့်ပေးပါ။<br/>• ငွေလွှဲပြေစာ Screenshot ကို အောက်တွင် တင်ပြီး Order တင်ပေးပါ။",
-        uploadSsTitle: "Upload Screenshot(s)",
-        addSsBtn: "📷 Add Screenshot",
-        confirmOrderBtn: "Confirm Order",
+        noPkgAvailable: "Package မရှိသေးပါ",
+        guestName: "Guest",
+        notLoggedIn: "အကောင့် မဝင်ရသေးပါ",
+        signInRequiredMsg: "Order History ကြည့်ရန် Sign In ဝင်ပါ။",
+        goAuthBtn: "Sign In ဝင်ရန်",
         historyTitle: "Order History",
-        giveawayTitle: "Giveaway Seasons",
-        inboxTitle: "Notifications",
-        myAccount: "My Account",
-        notLoggedIn: "Not Logged In",
-        activeSessionTitle: "Active Account Session",
-        activeSessionDesc: "အကောင့်ဝင်ထားပြီးသား ဖြစ်သည့်အတွက် Password ခဏခဏ ရိုက်စရာမလိုပါ။",
-        phoneLbl: "Phone",
-        signIn: "Sign In",
-        createAccount: "Create Account",
-        forgotPassBtn: "Forgot Password? (Admin Code ဖြင့် ပြန်ပြင်မည်)",
-        menuHistory: "My Order History",
-        menuGiveaway: "Giveaway Area",
-        menuLang: "Language (MM / EN)",
-        menuTheme: "Dark / Light Mode",
-        adminContact: "Admin Contact (@safezonegamingofficial)",
-        shareApp: "Application Share",
-        tgChannel: "Telegram Channel",
-        fbPage: "Facebook Page",
-        tiktokLbl: "TikTok",
-        menuLogout: "Sign Out",
-        gwRulesTitle: "Giveaway Rules",
-        gwScheduleTitle: "Schedule & Status",
-        closeBtn: "Close",
-        fpTitle: "🔑 Forgot Password (Admin Code Reset)",
-        fpDesc: "အကောင့် မှန်ရဲ့သား Code မကျပါက Admin ထံမှ Recovery Code တောင်းပြီး Password အသစ် ပြန်သတ်မှတ်ပါ။",
-        requestCodeBtn: "📩 Admin ထံ Code တောင်းရန် (Telegram)",
-        resetPassBtn: "Reset Password",
-        totalLbl: "Total",
-        howFindId: "How to find ID?",
-        howMlbbTip: "<strong>MLBB:</strong> Profile ကို နှိပ်ပြီး Avatar ဘေးရှိ <code>User ID (Zone ID)</code> ကို ကြည့်ပါ။",
-        howPubgTip: "<strong>PUBG Mobile:</strong> Profile ကို နှိပ်ပြီး Name အောက်ရှိ <code>Character ID</code> ကို ကြည့်ပါ။",
-        confirmBtn: "Confirm",
-        supportTitle: "Admin Contact",
-        sendViaTg: "Send via Telegram",
-        ticker: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ MLBB Diamonds & PUBG UC များကို MMK ဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။",
-        langSwitched: "မြန်မာဘာသာသို့ ပြောင်းလဲပြီးပါပြီ",
-        phLoginPhone: "ဖုန်းနံပါတ် (ဥပမာ - 09779877940)",
-        phLoginPass: "Password ရိုက်ထည့်ပါ",
-        phRegName: "ဝယ်သူအမည် (ဥပမာ - Ko Kyaw)",
-        phRegPhone: "ဖုန်းနံပါတ် (ဥပမာ - 09779877940)",
-        phRegPass: "ကိုယ်ပိုင် Password (အနည်းဆုံး 4 လုံး)",
-        phRegPassConfirm: "Password ထပ်မံရိုက်ထည့်ပါ",
-        phFpPhone: "အကောင့်ဖွင့်ထားသော ဖုန်းနံပါတ်",
-        phFpCode: "Admin ထံမှ ရရှိသော Recovery Code (ဥပမာ - SZR-1001)",
-        phFpNewPass: "Password အသစ် (အနည်းဆုံး 4 လုံး)",
-        phUserId: "User ID",
-        phZoneId: "Zone ID",
-        phPubgId: "Player ID (Character ID)",
-        phIgn: "In-Game Name (IGN)",
-        phSupportMsg: "မေးမြန်းလိုသည်များ ရေးပါ...",
-        checkPrompt: "ID / Server / IGN ကို ဖြည့်သွင်းပြီး စစ်ဆေးပါ။",
-        mlbbCheckHint: "User ID, Zone ID နှင့် In-Game Name ကို မှန်ကန်စွာ ဖြည့်ပါ။",
-        pubgCheckHint: "PUBG Player ID (ဂဏန်း ၇ လုံးမှ ၁၅ လုံး) ကို မှန်ကန်စွာ ဖြည့်ပါ။",
-        noGiveaway: "လက်ရှိ Giveaway Season မရှိသေးပါ။",
-        noInbox: "အသိပေးစာ အသစ်မရှိသေးပါ။",
-        noOrders: "You have no orders yet.",
-        signInRequiredMsg: "ကိုယ့် Order History ကြည့်ရန် ဖုန်းနံပါတ်နှင့် Password ဖြင့် Sign In ဝင်ပါ။",
-        goAuthBtn: "Go to Sign In / Create"
+        noOrders: "Order မှတ်တမ်း မရှိသေးပါ",
+        noGiveaways: "လက်ဆောင် မရှိသေးပါ",
+        noNotifications: "အသိပေးချက် သို့မဟုတ် Server Maintenance မရှိသေးပါ",
+        copiedMsg: "Copy ကူးပြီးပါပြီ",
+        langSwitched: "ဘာသာစကား ပြောင်းပြီးပါပြီ",
+        syncingMmk: "MMK ဈေးနှုန်း စစ်ဆေးနေသည်...",
+        checkPrompt: "ID နှင့် IGN ဖြည့်ပါ",
+        mlbbCheckHint: "User ID (5-12 ဂဏန်း), Zone ID (3-6 ဂဏန်း) နှင့် IGN ဖြည့်ပါ",
+        pubgCheckHint: "PUBG Player ID (7-15 ဂဏန်း) ဖြည့်ပါ",
+        payInstructionsBody: "QR ဖြင့် ငွေလွှဲပြီး Screenshot ထည့်ပါ။",
+        howMlbbTip: "Profile မှ User ID နှင့် Zone ID ကို ကြည့်ပါ။",
+        howPubgTip: "Profile မှ Character ID ကို ကြည့်ပါ။"
       },
       EN: {
-        hello: "Welcome,",
-        guestName: "Guest",
-        history: "History",
-        giveaway: "Giveaway",
-        inbox: "Alerts",
-        popularGames: "Popular Games",
-        syncingMmk: "MMK Ready ✓",
+        ticker: "SafeZone Gaming Store · MLBB Diamonds & PUBG UC Top-Up",
+        newsTitle: "Game Updates",
+        selectGameTitle: "Select Game",
         gameMlbb: "Mobile Legends",
         gamePubg: "PUBG Mobile",
-        quickGuideTitle: "Quick Guide",
-        guide1: "1. Select a game, server, and MMK package.",
-        guide2: "2. Tap Buy and verify your User ID / Zone ID / Player ID / IGN.",
-        guide3: "3. Pay via KBZPay / WavePay, upload the receipt screenshot, and confirm.",
-        aboutCategory: "About Category",
-        mlbbAbout1: "Choose Mobile Legends Diamonds according to your account server.",
-        mlbbAbout2: "Enter your Game ID to verify your server and In-Game Name.",
-        mlbbAbout3: "Submit your order together with your payment receipt.",
-        pubgAbout1: "Choose PUBG Mobile UC according to your account server.",
-        pubgAbout2: "Enter your Player ID to verify your server and In-Game Name.",
-        pubgAbout3: "Submit your order together with your payment receipt.",
-        srvGlobal: "Global Server",
-        srvTaiwan: "Taiwan Server",
-        selectPackageTitle: "Select Package(s)",
-        mmkOnlyDesc: "Packages available to purchase in MMK.",
-        selectPackageSec: "Select Package(s) · MMK",
-        noPkgAvailable: "No packages available yet.",
-        buyBtn: "Buy",
-        checkoutTitle: "Checkout",
-        orderSummaryTitle: "Order Summary",
-        playerInfoTitle: "Player Information",
-        paymentMethodTitle: "Payment Method",
-        paymentHint: "Transfer the exact total amount and upload your payment screenshot.",
-        accountNameLbl: "Account Name",
-        accountNumberLbl: "Account Number",
-        copyBtn: "📋 Copy",
-        copiedMsg: "Number copied to clipboard",
-        payInstructionsTitle: "Payment Instructions",
-        payInstructionsBody: "• Transfer the exact MMK total to <strong>09779877940 (SafeZone Official)</strong>.<br/>• Put only <strong>Payment</strong> in Notes.<br/>• Upload your transfer screenshot below and confirm your order.",
-        uploadSsTitle: "Upload Screenshot(s)",
-        addSsBtn: "📷 Add Screenshot",
-        confirmOrderBtn: "Confirm Order",
+        buyBtn: "Buy Now",
+        noPkgAvailable: "No packages available",
+        guestName: "Guest",
+        notLoggedIn: "Not signed in",
+        signInRequiredMsg: "Please sign in to view your order history.",
+        goAuthBtn: "Go to Sign In",
         historyTitle: "Order History",
-        giveawayTitle: "Giveaway Seasons",
-        inboxTitle: "Notifications",
-        myAccount: "My Account",
-        notLoggedIn: "Not Logged In",
-        activeSessionTitle: "Active Account Session",
-        activeSessionDesc: "You are already signed in; no need to re-enter your password.",
-        phoneLbl: "Phone",
-        signIn: "Sign In",
-        createAccount: "Create Account",
-        forgotPassBtn: "Forgot Password? (Reset with Admin Code)",
-        menuHistory: "My Order History",
-        menuGiveaway: "Giveaway Area",
-        menuLang: "Language (MM / EN)",
-        menuTheme: "Dark / Light Mode",
-        adminContact: "Admin Contact (@safezonegamingofficial)",
-        shareApp: "Application Share",
-        tgChannel: "Telegram Channel",
-        fbPage: "Facebook Page",
-        tiktokLbl: "TikTok",
-        menuLogout: "Sign Out",
-        gwRulesTitle: "Giveaway Rules",
-        gwScheduleTitle: "Schedule & Status",
-        closeBtn: "Close",
-        fpTitle: "🔑 Forgot Password (Admin Code Reset)",
-        fpDesc: "If you forgot your password or code, request a recovery code from Admin and set a new password.",
-        requestCodeBtn: "📩 Request Code from Admin (Telegram)",
-        resetPassBtn: "Reset Password",
-        totalLbl: "Total",
-        howFindId: "How to find ID?",
-        howMlbbTip: "<strong>MLBB:</strong> Tap Profile and check <code>User ID (Zone ID)</code> next to your avatar.",
-        howPubgTip: "<strong>PUBG Mobile:</strong> Tap Profile and check your <code>Character ID</code> below your name.",
-        confirmBtn: "Confirm",
-        supportTitle: "Admin Contact",
-        sendViaTg: "Send via Telegram",
-        ticker: "Welcome to SafeZone Gaming Store. Buy MLBB Diamonds & PUBG UC securely in MMK.",
-        langSwitched: "Switched to English",
-        phLoginPhone: "Phone number (e.g. 09779877940)",
-        phLoginPass: "Enter your password",
-        phRegName: "Customer name (e.g. Ko Kyaw)",
-        phRegPhone: "Phone number (e.g. 09779877940)",
-        phRegPass: "Create password (min 4 characters)",
-        phRegPassConfirm: "Confirm your password",
-        phFpPhone: "Registered phone number",
-        phFpCode: "Recovery Code from Admin (e.g. SZR-1001)",
-        phFpNewPass: "New password (min 4 characters)",
-        phUserId: "User ID",
-        phZoneId: "Zone ID",
-        phPubgId: "Player ID (Character ID)",
-        phIgn: "In-Game Name (IGN)",
-        phSupportMsg: "Write your message...",
-        checkPrompt: "Fill in ID / Server / IGN to verify.",
-        mlbbCheckHint: "Enter valid User ID, Zone ID, and In-Game Name.",
-        pubgCheckHint: "Enter a valid PUBG Player ID (7 to 15 digits).",
-        noGiveaway: "No active giveaway season.",
-        noInbox: "No new notifications.",
-        noOrders: "You have no orders yet.",
-        signInRequiredMsg: "Please sign in with your phone number and password to view Order History.",
-        goAuthBtn: "Go to Sign In / Create"
+        noOrders: "No orders yet",
+        noGiveaways: "No giveaways available",
+        noNotifications: "No notifications or maintenance notices yet.",
+        copiedMsg: "Copied",
+        langSwitched: "Language switched",
+        syncingMmk: "Syncing MMK prices...",
+        checkPrompt: "Enter ID and IGN to verify",
+        mlbbCheckHint: "Enter User ID (5-12 digits), Zone ID (3-6 digits), and IGN",
+        pubgCheckHint: "Enter PUBG Player ID (7-15 digits)",
+        payInstructionsBody: "Transfer via QR and upload the payment screenshot.",
+        howMlbbTip: "Check your User ID and Zone ID in your in-game profile.",
+        howPubgTip: "Check your Character ID in your in-game profile."
       }
     };
 
     let lang = localStorage.getItem("sz_lang") || "MM";
     let themeMode = localStorage.getItem("sz_theme_mode") || "dark";
-    let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
-    let usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}");
-    let allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_store_v1") || "{}");
-    let usedRecoveryCodes = JSON.parse(localStorage.getItem("sz_used_recovery_codes_v1") || "[]");
-    let adminGiveaways = [];
-    let allItems = [...FALLBACK_PACKAGES];
     let currentGame = "MLBB";
     let currentServer = "";
     let currentCatFilter = "ALL";
@@ -2021,31 +1092,41 @@
     let orderQty = 1;
     let paymentMethod = "KBZPay";
     let screenshotDataUrl = "";
-    let gameNewsList = [...DEFAULT_GAME_NEWS];
+    let allItems = [...FALLBACK_PACKAGES];
     let currentNewsIdx = 0;
     let newsTouchStartX = 0;
     let newsReadingPause = false;
     let newsAutoTimer = null;
     let ptrStartY = 0;
-        
+    let __szOrderSyncTimer = null;
+
+    let usersDb = {};
+    let activeSessionPhone = localStorage.getItem("sz_active_session_phone") || "";
+    let usedRecoveryCodes = [];
+    let allOrdersStore = {};
+
+    try { usersDb = JSON.parse(localStorage.getItem("sz_users_db_v1") || "{}") || {}; } catch (e) { usersDb = {}; }
+    try { usedRecoveryCodes = JSON.parse(localStorage.getItem("sz_used_recovery_codes_v1") || "[]") || []; } catch (e) { usedRecoveryCodes = []; }
+    try { allOrdersStore = JSON.parse(localStorage.getItem("sz_orders_store_v1") || "{}") || {}; } catch (e) { allOrdersStore = {}; }
+
     function initPreventPullToRefresh() {
       document.addEventListener("touchstart", function (e) {
         if (e.touches && e.touches.length === 1) {
           ptrStartY = e.touches[0].clientY;
         }
       }, { passive: true });
-
-      document.addEventListener("touchmove", function (e) {
-        if (!e.touches || e.touches.length !== 1) return;
-        const currentY = e.touches[0].clientY;
-        const pullingDown = currentY > ptrStartY;
-        const insideScrollableSheet = e.target && e.target.closest ? e.target.closest(".sheet-panel") : null;
-        if (insideScrollableSheet) return;
-        if (pullingDown && window.scrollY <= 0) {
-          e.preventDefault();
-        }
-      }, { passive: false });
     }
+
+    document.addEventListener("touchmove", function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      const currentY = e.touches[0].clientY;
+      const pullingDown = currentY > ptrStartY;
+      const insideScrollableSheet = e.target && e.target.closest ? e.target.closest(".sheet-panel") : null;
+      if (insideScrollableSheet) return;
+      if (pullingDown && window.scrollY <= 0) {
+        e.preventDefault();
+      }
+    }, { passive: false });
 
     function getText(key) {
       const dict = I18N_TEXTS[lang] || I18N_TEXTS.MM;
@@ -2178,13 +1259,12 @@
       };
       localStorage.setItem("sz_users_db_v1", JSON.stringify(usersDb));
       if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-  fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(phone)}.json`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(usersDb[phone])
-  }).catch(() => {});
+        fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(phone)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(usersDb[phone])
+        }).catch(() => {});
       }
-      
 
       activeSessionPhone = phone;
       localStorage.setItem("sz_active_session_phone", phone);
@@ -2194,11 +1274,7 @@
       syncCustomerUI();
       showToast(lang === "EN" ? "Account created and signed in!" : "အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
     }
-       if (document.getElementById("sheetSyncLabel")) {
-        document.getElementById("sheetSyncLabel").textContent = getText("syncingMmk");
-        }
-    
-    
+
     function loginWithPassword() {
       const phone = normalizePhone(document.getElementById("loginPhoneInput").value.trim());
       const pass = document.getElementById("loginPassInput").value;
@@ -2323,12 +1399,11 @@
         target.classList.remove("hidden");
       }
     }
-    function getCurrentViewName() {
-  const v = Array.from(document.querySelectorAll("[id^='view-']")).find(el => !el.classList.contains("hidden"));
-  return v ? v.id : "view-home";
-}
 
-    
+    function getCurrentViewName() {
+      const v = Array.from(document.querySelectorAll("[id^='view-']")).find(el => !el.classList.contains("hidden"));
+      return v ? v.id : "view-home";
+    }
 
     function goHome() {
       showView("view-home");
@@ -2338,14 +1413,22 @@
 
     function openSubView(name) {
       showView("view-" + name);
-      if (name === "history") renderOrderHistory();
-      if (name === "giveaway") renderGiveawayArea();
-      if (name === "notifications") renderInboxArea();
+      if (name === "history") {
+        renderOrderHistory();
+        markAllCurrentOrderStatusesSeen();
+      }
+      if (name === "giveaway") {
+        renderGiveawayArea();
+        markAllGiveawaysSeen();
+      }
+      if (name === "notifications" || name === "inbox") {
+        renderInboxArea();
+        markAllInboxSeen();
+      }
       if (name === "profile") syncCustomerUI();
+      history.pushState({ view: getCurrentViewName() }, "");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    history.pushState({ view: getCurrentViewName() }, "");
-
 
     function openPubgServersView() {
       currentGame = "PUBG";
@@ -2378,7 +1461,6 @@
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
- history.pushState({ view: getCurrentViewName() }, "");
 
     function backFromPackages() {
       if (currentGame === "MLBB") {
@@ -2405,14 +1487,12 @@
       document.getElementById("pkgBannerSub").textContent = `${game} (${server}) · MMK`;
 
       const badge = document.getElementById("pkgGameLogoBadge");
-if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />'; }
-      
+      if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" style="width:100%;height:100%;object-fit:cover;" />'; }
+
       renderCategoryPills();
       renderMmkPackages();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    history.pushState({ view: getCurrentViewName() }, "");
-
 
     function applyGameTheme(game) {
       document.body.classList.remove("game-theme-mlbb", "game-theme-pubg");
@@ -2421,27 +1501,28 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
     }
 
     function renderMlbbServers() {
-  const grid = document.getElementById("mlbbServerGrid");
-  if (!grid) return;
-  grid.innerHTML = MLBB_SERVERS.map(s => {
-    const title = lang === "EN" && s.enLabel ? s.enLabel : s.label;
-    return `
-      <div class="server-tile ${s.id === currentServer ? "active" : ""}" onclick="selectMlbbServer('${s.id}')">
-        <div class="server-banner">
-          <img src="${s.img}" alt="${title}" />
-          <span class="server-flag-tag">${s.flag} ${s.code}</span>
-        </div>
-        <div class="server-label">${title}</div>
-      </div>
-    `;
-  }).join("");
+      const grid = document.getElementById("mlbbServerGrid");
+      if (!grid) return;
+      grid.innerHTML = MLBB_SERVERS.map(s => {
+        const title = lang === "EN" && s.enLabel ? s.enLabel : s.label;
+        return `
+          <div class="server-tile ${s.id === currentServer ? "active" : ""}" onclick="selectMlbbServer('${s.id}')">
+            <div class="server-banner">
+              <img src="${s.img}" alt="${title}" />
+              <span class="server-flag-tag">${s.flag} ${s.code}</span>
+            </div>
+            <div class="server-label">${title}</div>
+          </div>
+        `;
+      }).join("");
     }
+
     function selectMlbbServer(srvId) {
-  currentServer = srvId;
-  openPackageView("MLBB", srvId, `${getText("gameMlbb")} · ${srvId}`);
-  window.scrollTo(0, 0);
+      currentServer = srvId;
+      openPackageView("MLBB", srvId, `${getText("gameMlbb")} · ${srvId}`);
+      window.scrollTo(0, 0);
     }
-    
+
     function parseCSVLine(line) {
       const result = [];
       let cur = "";
@@ -2510,8 +1591,7 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
         const cols = parseCSVLine(lines[i]);
         const rawGame = gIdx >= 0 ? (cols[gIdx] || "") : "";
         const game = rawGame.toUpperCase().includes("PUBG") ? "PUBG" : "MLBB";
-      const server = (sIdx >= 0 && cols[sIdx]) ? String(cols[sIdx]).trim() : (game === "MLBB" ? "Normal Server" : "Global Server");
-        
+        const server = (sIdx >= 0 && cols[sIdx]) ? String(cols[sIdx]).trim() : (game === "MLBB" ? "Normal Server" : "Global Server");
         const pkg = pIdx >= 0 ? (cols[pIdx] || "") : "";
 
         let mmk = 0;
@@ -2537,7 +1617,7 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       return out;
     }
 
-        const MMK_CACHE_KEY = "sz_mmk_sheet_cache_v1";
+    const MMK_CACHE_KEY = "sz_mmk_sheet_cache_v1";
 
     function updatePackageCountBadges() {
       const mlbbCount = allItems.filter(i => i.game === "MLBB").length;
@@ -2547,13 +1627,14 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       if (mChip) mChip.textContent = mlbbCount || "ML";
       if (pChip) pChip.textContent = pubgCount || "UC";
     }
+
     async function manualRefreshPrices() {
       const btn = document.getElementById("refreshPricesBtn");
       const syncEl = document.getElementById("sheetSyncLabel");
       if (btn) btn.disabled = true;
       if (syncEl) {
         syncEl.textContent = lang === "EN" ? "Refreshing MMK..." : "MMK ပြန်စစ်နေသည်...";
-      }   
+      }
       try {
         await loadSheetPrices();
         showToast(lang === "EN" ? "MMK prices updated" : "MMK ဈေးနှုန်း ပြန်စစ်ပြီးပါပြီ");
@@ -2562,11 +1643,9 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       }
     }
 
-    
     async function loadSheetPrices() {
       const syncEl = document.getElementById("sheetSyncLabel");
 
-      // 1. Load cached MMK prices immediately so UI doesn't wait
       try {
         const cachedRaw = localStorage.getItem(MMK_CACHE_KEY);
         if (cachedRaw) {
@@ -2581,7 +1660,6 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
         }
       } catch (e) {}
 
-      // 2. Fetch live sheet with a 4-second timeout
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 4000);
 
@@ -2633,8 +1711,6 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       }
     }
 
-    
-
     function renderCategoryPills() {
       const pills = currentGame === "MLBB"
         ? ["ALL", "Weekly", "2x Diamond", "Pass / Pack"]
@@ -2674,33 +1750,29 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
       if (!grid) return;
       let items = allItems.filter(i => i.game === currentGame);
 
-          if (currentGame === "MLBB") {
-    const mlbbServerMap = {
-      "MY": "malaysia",
-      "SG": "singapore",
-      "ID": "indo",
-      "PH": "philippines",
-      "MM": "myanmar",
-      "GL": "global"
-    };
-    const key = String(currentServer || "").trim().toUpperCase();
-    const target = mlbbServerMap[key] || key.toLowerCase();
-    items = items.filter(i => String(i.server || "").toLowerCase().includes(target));
-    } else {
-    const srvNorm = String(currentServer || "").trim().toLowerCase();
-    const srvItems = items.filter(i => {
-      const iSrv = String(i.server || "").trim().toLowerCase();
-      if (!srvNorm) return true;
-      if (srvNorm.includes("wow")) return iSrv.includes("wow");
-      if (srvNorm.includes("pass")) return iSrv.includes("pass");
-      if (srvNorm.includes("global")) return iSrv.includes("global");
-      return iSrv.includes(srvNorm);
-    });
-    items = srvItems;
-          }
-      
-      
-      
+      if (currentGame === "MLBB") {
+        const mlbbServerMap = {
+          "MY": "malaysia",
+          "SG": "singapore",
+          "ID": "indo",
+          "PH": "philippines",
+          "MM": "myanmar",
+          "GL": "global"
+        };
+        const key = String(currentServer || "").trim().toUpperCase();
+        const target = mlbbServerMap[key] || key.toLowerCase();
+        items = items.filter(i => String(i.server || "").toLowerCase().includes(target));
+      } else {
+        const srvNorm = String(currentServer || "").trim().toLowerCase();
+        items = items.filter(i => {
+          const iSrv = String(i.server || "").trim().toLowerCase();
+          if (!srvNorm) return true;
+          if (srvNorm.includes("wow")) return iSrv.includes("wow");
+          if (srvNorm.includes("pass")) return iSrv.includes("pass");
+          if (srvNorm.includes("global")) return iSrv.includes("global");
+          return iSrv.includes(srvNorm);
+        });
+      }
 
       const uniqueMap = new Map();
       items.forEach(it => {
@@ -2782,28 +1854,29 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
     }
 
     function liveCheckAccount() {
-      const ign = document.getElementById("inpIgn").value.trim();
+      const ignEl = document.getElementById("inpIgn");
       const box = document.getElementById("accountCheckBox");
       const card = document.getElementById("playerInfoCard");
-      if (!box || !card) return;
+      if (!ignEl || !box || !card) return;
+      const ign = ignEl.value.trim();
 
       if (currentGame === "MLBB") {
         const uid = document.getElementById("inpUserId").value.trim();
         const zid = document.getElementById("inpZoneId").value.trim();
         if (/^\d{5,12}$/.test(uid) && /^\d{3,6}$/.test(zid) && ign) {
-          card.classList.add("verified");
+          card.style.borderColor = "var(--green)";
           box.innerHTML = `✓ <strong>${ign}</strong> (${currentServer}) · ID: ${uid} (${zid})`;
         } else {
-          card.classList.remove("verified");
+          card.style.borderColor = "var(--line)";
           box.textContent = uid || zid || ign ? getText("mlbbCheckHint") : getText("checkPrompt");
         }
       } else {
         const pid = document.getElementById("inpPubgId").value.trim();
         if (/^\d{7,15}$/.test(pid)) {
-          card.classList.add("verified");
+          card.style.borderColor = "var(--green)";
           box.innerHTML = `✓ <strong>${ign || "PUBG Player"}</strong> (${currentServer}) · Player ID: ${pid}`;
         } else {
-          card.classList.remove("verified");
+          card.style.borderColor = "var(--line)";
           box.textContent = pid || ign ? getText("pubgCheckHint") : getText("checkPrompt");
         }
       }
@@ -2858,18 +1931,21 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
 
     function selectPayMethod(method) {
       paymentMethod = method;
-      document.getElementById("payTileKBZ").classList.toggle("active", method === "KBZPay");
-      document.getElementById("payTileWave").classList.toggle("active", method === "WavePay");
-      const qrBox = document.getElementById("qrBoxCard");
-      qrBox.classList.toggle("wave-qr", method === "WavePay");
-        const qrImg = document.getElementById("qrImg");
-  if (qrImg) {
-    qrImg.src = method === "WavePay" ? "./wavepay.qr.jpg" : "./kpay.qr.jpg";
-    qrImg.alt = `${method} QR`;
-  }
-    document.getElementById("qrHeading").textContent = lang === "EN"
-        ? `Scan QR to Pay (${method})`
-        : `QR Scan ဖတ်၍ ငွေလွှဲပါ (${method})`;
+      const kbz = document.getElementById("payTileKBZ");
+      const wave = document.getElementById("payTileWave");
+      const qrImg = document.getElementById("qrImg");
+      const qrHeading = document.getElementById("qrHeading");
+      if (kbz) kbz.classList.toggle("active", method === "KBZPay");
+      if (wave) wave.classList.toggle("active", method === "WavePay");
+      if (qrImg) {
+        qrImg.src = method === "WavePay" ? "./wavepay.qr.jpg" : "./kpay.qr.jpg";
+        qrImg.alt = `${method} QR`;
+      }
+      if (qrHeading) {
+        qrHeading.textContent = lang === "EN"
+          ? `Scan QR to Pay (${method})`
+          : `QR Scan ဖတ်၍ ငွေလွှဲပါ (${method})`;
+      }
     }
 
     function handleScreenshotUpload(e) {
@@ -2903,636 +1979,614 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
     }
 
     async function submitOrderDirectToAdmin() {
-  if (!screenshotDataUrl) {
-    showToast(lang === "EN" ? "Please upload your payment screenshot first" : "ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
-    return;
-  }
+      if (!screenshotDataUrl) {
+        showToast(lang === "EN" ? "Please upload your payment screenshot first" : "ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
+        return;
+      }
 
-  const user = getLoggedInUser();
-  const total = (selectedPkg?.mmk || 0) * (orderQty || 1);
-  const ign = document.getElementById("inpIgn")?.value.trim() || "-";
-  const idText = currentGame === "MLBB"
-    ? `${document.getElementById("inpUserId")?.value.trim() || ""} (${document.getElementById("inpZoneId")?.value.trim() || ""})`
-    : (document.getElementById("inpPubgId")?.value.trim() || "");
+      const user = getLoggedInUser();
+      const total = (selectedPkg?.mmk || 0) * (orderQty || 1);
+      const ign = document.getElementById("inpIgn")?.value.trim() || "-";
+      const idText = currentGame === "MLBB"
+        ? `${document.getElementById("inpUserId")?.value.trim() || ""} (${document.getElementById("inpZoneId")?.value.trim() || ""})`
+        : (document.getElementById("inpPubgId")?.value.trim() || "");
 
-  const nowTs = Date.now();
-  const orderObj = {
-    id: "SZ" + nowTs.toString().slice(-6),
-    ownerPhone: user ? user.phone : "",
-    buyer: user ? `${user.name} (${user.phone})` : "Guest",
-    game: currentGame,
-    server: currentServer,
-    acct: idText,
-    ign,
-    pkg: selectedPkg?.package || "",
-    qty: orderQty || 1,
-    total,
-    pay: paymentMethod,
-    status: "Pending",
-    createdAt: nowTs,
-    updatedAt: nowTs,
-    time: new Date().toLocaleString()
-  };
+      const nowTs = Date.now();
+      const orderObj = {
+        id: "SZ" + nowTs.toString().slice(-6),
+        ownerPhone: user ? user.phone : "",
+        buyer: user ? `${user.name} (${user.phone})` : "Guest",
+        game: currentGame,
+        server: currentServer,
+        acct: idText,
+        ign,
+        pkg: selectedPkg?.package || "",
+        qty: orderQty || 1,
+        total,
+        pay: paymentMethod,
+        status: "Pending",
+        createdAt: nowTs,
+        updatedAt: nowTs,
+        time: new Date().toLocaleString()
+      };
 
-  if (orderObj.ownerPhone) {
-    const list = getMyOrders(orderObj.ownerPhone);
-    list.unshift(orderObj);
-    saveMyOrders(list, orderObj.ownerPhone);
-  }
+      if (orderObj.ownerPhone) {
+        const list = getMyOrders(orderObj.ownerPhone);
+        list.unshift(orderObj);
+        saveMyOrders(list, orderObj.ownerPhone);
+      }
 
-  if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    try {
-      const res = await fetch(`${FIREBASE_DB_URL}/orders/${orderObj.id}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(orderObj),
-        signal: controller.signal
+      if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/orders/${orderObj.id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(orderObj),
+            signal: controller.signal
+          });
+          if (!res.ok) {
+            const errText = await res.text();
+            console.error("Firebase order PUT failed:", res.status, errText);
+            showToast(lang === "EN" ? `Firebase error (${res.status})` : `Firebase မတက်ပါ (${res.status})`);
+          }
+        } catch (e) {
+          console.error("Firebase order network error:", e);
+          showToast(lang === "EN" ? "Saved locally (Firebase timeout/error)" : "Local မှာ သိမ်းပြီးပါပြီ (Firebase မချိတ်မိပါ)");
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      screenshotDataUrl = "";
+      const img = document.getElementById("ssPreviewImg");
+      if (img) img.style.display = "none";
+      const fn = document.getElementById("ssFileName");
+      if (fn) fn.textContent = "";
+
+      showToast(lang === "MM" ? "Order တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။" : "Order submitted to Admin!");
+      openSubView("history");
+    }
+
+    function renderOrderHistory() {
+      const box = document.getElementById("orderHistoryContainer");
+      const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
+
+      if (!user) {
+        const titleEl = document.getElementById("historyPageTitle");
+        if (titleEl) {
+          titleEl.textContent = lang === "EN"
+            ? "Order History · Sign In Required"
+            : "Order History · Sign In လိုအပ်ပါသည်";
+        }
+        if (box) {
+          box.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:38px; margin-bottom:10px;">🔒</div>
+              <div style="margin-bottom:14px;">${getText("signInRequiredMsg")}</div>
+              <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">${getText("goAuthBtn")}</button>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      const myOrders = typeof getMyOrders === "function" ? getMyOrders(user.phone) : [];
+      const titleEl = document.getElementById("historyPageTitle");
+      if (titleEl) {
+        titleEl.textContent = `${getText("historyTitle")} · ${user.phone}`;
+      }
+
+      if (!box) return;
+
+      if (!myOrders.length) {
+        box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>${getText("noOrders")}</div></div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="customer-locked-list">` + myOrders.map(o => {
+        const rawStatus = String(o.status || "Pending");
+        const lowerStatus = rawStatus.toLowerCase();
+        const stClass = lowerStatus === "confirmed"
+          ? "st-done"
+          : (lowerStatus === "rejected" ? "st-rejected" : "st-pending");
+        const reasonText = o.rejectReason || o.reason || "";
+
+        return `
+          <div class="order-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>#${o.id} · ${o.game}</strong>
+              <span class="status-tag ${stClass}">${rawStatus}</span>
+            </div>
+            <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
+            ${reasonText ? `<div style="font-size:12px; color:#ff6b8b; margin-top:4px;">Reason: ${reasonText}</div>` : ""}
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    async function syncMyOrderStatusesFromFirebase() {
+      const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
+      const phone = user?.phone || (typeof activeSessionPhone !== "undefined" ? activeSessionPhone : "");
+      if (!phone || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
+
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/orders.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const fbOrders = await res.json();
+        if (!fbOrders || typeof fbOrders !== "object") return;
+
+        let changed = false;
+        const currentList = typeof getMyOrders === "function" ? getMyOrders(phone) : [];
+        if (!Array.isArray(currentList) || !currentList.length) return;
+
+        const updatedList = currentList.map(item => {
+          const remote = fbOrders[item.id];
+          if (!remote) return item;
+
+          const nextStatus = remote.status || item.status || "Pending";
+          const nextReason = remote.rejectReason || remote.reason || "";
+          if (item.status !== nextStatus || (item.rejectReason || "") !== nextReason) {
+            changed = true;
+            return {
+              ...item,
+              status: nextStatus,
+              rejectReason: nextReason,
+              updatedAt: remote.updatedAt || Date.now()
+            };
+          }
+          return item;
+        });
+
+        if (changed) {
+          if (typeof allOrdersStore !== "undefined" && allOrdersStore && typeof allOrdersStore === "object") {
+            allOrdersStore[phone] = updatedList;
+          }
+          if (typeof saveMyOrders === "function") {
+            saveMyOrders(updatedList, phone);
+          }
+          if (typeof renderOrderHistory === "function") {
+            renderOrderHistory();
+          }
+        }
+      } catch (err) {
+        // network error ignore
+      }
+    }
+
+    function setNotiBadge(elId, count) {
+      const n = Number(count) || 0;
+      const textVal = n > 99 ? "99+" : String(n);
+      const targets = [elId];
+      if (elId === "inboxNotiBadge") targets.push("menuInboxNoti");
+      if (elId === "historyNotiBadge") targets.push("menuHistoryNoti");
+      if (elId === "giveawayNotiBadge") targets.push("menuGiveawayNoti");
+
+      targets.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (n > 0) {
+          el.textContent = textVal;
+          el.classList.remove("hidden");
+          el.style.setProperty("display", "inline-flex", "important");
+        } else {
+          el.textContent = "0";
+          el.classList.add("hidden");
+          el.style.setProperty("display", "none", "important");
+        }
       });
-      if (!res.ok) {
-        const errText = await res.text();
-        console.error("Firebase order PUT failed:", res.status, errText);
-        showToast(lang === "EN" ? `Firebase error (${res.status})` : `Firebase မတက်ပါ (${res.status})`);
-      }
-    } catch (e) {
-      console.error("Firebase order network error:", e);
-      showToast(lang === "EN" ? "Saved locally (Firebase timeout/error)" : "Local မှာ သိမ်းပြီးပါပြီ (Firebase မချိတ်မိပါ)");
-    } finally {
-      clearTimeout(timer);
     }
-  }
 
-  screenshotDataUrl = "";
-  const img = document.getElementById("ssPreviewImg");
-  if (img) img.style.display = "none";
-  const fn = document.getElementById("ssFileName");
-  if (fn) fn.textContent = "";
-
-  showToast(lang === "MM" ? "Order တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။" : "Order submitted to Admin!");
-  openSubView("history");
+    function getNotiUserKey() {
+      const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
+      return user?.phone || (typeof activeSessionPhone !== "undefined" && activeSessionPhone) || "guest";
     }
-    
-function renderOrderHistory() {
-  const box = document.getElementById("orderHistoryContainer");
-  const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
 
-  if (!user) {
-    const titleEl = document.getElementById("historyPageTitle");
-    if (titleEl) {
-      titleEl.textContent = lang === "EN"
-        ? "Order History · Sign In Required"
-        : "Order History · Sign In လိုအပ်ပါသည်";
-    }
-    if (box) {
-      box.innerHTML = `
-        <div class="empty-state">
-          <div style="font-size:38px; margin-bottom:10px;">🔒</div>
-          <div style="margin-bottom:14px;">${getText("signInRequiredMsg")}</div>
-          <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">${getText("goAuthBtn")}</button>
-        </div>
-      `;
-    }
-    return;
-  }
-
-  const myOrders = typeof getMyOrders === "function" ? getMyOrders(user.phone) : [];
-  const titleEl = document.getElementById("historyPageTitle");
-  if (titleEl) {
-    titleEl.textContent = `${getText("historyTitle")} · ${user.phone}`;
-  }
-
-  if (!box) return;
-
-  if (!myOrders.length) {
-    box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>${getText("noOrders")}</div></div>`;
-    return;
-  }
-
-  box.innerHTML = `<div class="customer-locked-list">` + myOrders.map(o => {
-    const rawStatus = String(o.status || "Pending");
-    const lowerStatus = rawStatus.toLowerCase();
-    const stClass = lowerStatus === "confirmed"
-      ? "st-done"
-      : (lowerStatus === "rejected" ? "st-rejected" : "st-pending");
-    const reasonText = o.rejectReason || o.reason || "";
-
-    return `
-      <div class="order-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>#${o.id} · ${o.game}</strong>
-          <span class="status-tag ${stClass}">${rawStatus}</span>
-        </div>
-        <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
-        <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
-        <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
-        ${reasonText ? `<div style="font-size:12px; color:#ff6b8b; margin-top:4px;">Reason: ${reasonText}</div>` : ""}
-      </div>
-    `;
-  }).join("") + `</div>`;
-}
-
-let __szOrderSyncTimer = null;
-
-async function syncMyOrderStatusesFromFirebase() {
-  const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
-  const phone = user?.phone || (typeof activeSessionPhone !== "undefined" ? activeSessionPhone : "");
-  if (!phone || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
-
-  try {
-    const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
-    if (!res.ok) return;
-    const fbOrders = await res.json();
-    if (!fbOrders || typeof fbOrders !== "object") return;
-
-    let changed = false;
-    const currentList = typeof getMyOrders === "function" ? getMyOrders(phone) : [];
-    if (!Array.isArray(currentList) || !currentList.length) return;
-
-    const updatedList = currentList.map(item => {
-      const remote = fbOrders[item.id];
-      if (!remote) return item;
-
-      const nextStatus = remote.status || item.status || "Pending";
-      const nextReason = remote.rejectReason || remote.reason || "";
-      if (item.status !== nextStatus || (item.rejectReason || "") !== nextReason) {
-        changed = true;
-        return {
-          ...item,
-          status: nextStatus,
-          rejectReason: nextReason,
-          updatedAt: remote.updatedAt || Date.now()
-        };
-      }
-      return item;
-    });
-
-    if (changed) {
-      if (typeof allOrdersStore !== "undefined" && allOrdersStore && typeof allOrdersStore === "object") {
-        allOrdersStore[phone] = updatedList;
-      }
-      if (typeof saveMyOrders === "function") {
-        saveMyOrders(updatedList, phone);
-      }
-      if (typeof renderOrderHistory === "function") {
-        renderOrderHistory();
+    function readSeenIds(bucket) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(`sz_seen_${bucket}_${getNotiUserKey()}`) || "[]");
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        return [];
       }
     }
-  } catch (err) {
-    // network error ignore
-  }
-}
 
-document.addEventListener("DOMContentLoaded", () => {
-  syncMyOrderStatusesFromFirebase();
-  if (!__szOrderSyncTimer) {
-    __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
-  }
-});
-
-function setNotiBadge(elId, count) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  const n = Number(count) || 0;
-  if (n > 0) {
-    el.textContent = n > 99 ? "99+" : String(n);
-    el.classList.remove("hidden");
-    el.style.setProperty("display", "inline-flex", "important");
-  } else {
-    el.textContent = "0";
-    el.classList.add("hidden");
-    el.style.setProperty("display", "none", "important");
-  }
-}
-
-function getNotiUserKey() {
-  const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
-  return user?.phone || (typeof activeSessionPhone !== "undefined" && activeSessionPhone) || "guest";
-}
-
-function readSeenIds(bucket) {
-  try {
-    const raw = JSON.parse(localStorage.getItem(`sz_seen_${bucket}_${getNotiUserKey()}`) || "[]");
-    return Array.isArray(raw) ? raw : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function writeSeenIds(bucket, ids) {
-  try {
-    const unique = Array.from(new Set((ids || []).map(String)));
-    localStorage.setItem(`sz_seen_${bucket}_${getNotiUserKey()}`, JSON.stringify(unique));
-  } catch (e) {}
-}
-
-let __latestGiveawayItems = [];
-let __latestInboxItems = [];
-
-function extractItemsList(data) {
-  if (!data) return [];
-  if (Array.isArray(data)) {
-    return data.map((val, idx) => (val && typeof val === "object" ? { _k: String(idx), ...val } : null)).filter(Boolean);
-  }
-  if (typeof data === "object") {
-    return Object.entries(data)
-      .map(([k, val]) => (val && typeof val === "object" ? { _k: String(k), ...val } : null))
-      .filter(Boolean);
-  }
-  return [];
-}
-
-function getGiveawayItemId(item, i) {
-  return String(item?.id || item?.giveawayId || item?._k || `gw_${i}`);
-}
-
-function getInboxItemId(item, i) {
-  return String(item?.id || item?.notiId || item?._k || `inb_${i}`);
-}
-
-// မှတ်တမ်း (Order History) ဝင်ကြည့်ပြီးချိန် ခေါ်ရန်
-function markAllCurrentOrderStatusesSeen() {
-  const phone = getNotiUserKey();
-  if (!phone || phone === "guest" || typeof getMyOrders !== "function") {
-    setNotiBadge("historyNotiBadge", 0);
-    return;
-  }
-  const list = getMyOrders(phone) || [];
-  const seen = new Set(readSeenIds("orders"));
-  list.forEach(o => {
-    const st = String(o.status || "Pending");
-    const low = st.toLowerCase();
-    if (low === "confirmed" || low === "rejected") {
-      seen.add(`${o.id}|${st}|${o.rejectReason || o.reason || ""}`);
+    function writeSeenIds(bucket, ids) {
+      try {
+        const unique = Array.from(new Set((ids || []).map(String)));
+        localStorage.setItem(`sz_seen_${bucket}_${getNotiUserKey()}`, JSON.stringify(unique));
+      } catch (e) {}
     }
-  });
-  writeSeenIds("orders", Array.from(seen));
-  setNotiBadge("historyNotiBadge", 0);
-}
 
-// လက်ဆောင် (Giveaway) ဝင်ကြည့်ပြီးချိန် ခေါ်ရန်
-function markAllGiveawaysSeen() {
-  const seen = new Set(readSeenIds("giveaways"));
-  __latestGiveawayItems.forEach((item, idx) => {
-    seen.add(getGiveawayItemId(item, idx));
-  });
-  writeSeenIds("giveaways", Array.from(seen));
-  setNotiBadge("giveawayNotiBadge", 0);
-}
-
-function getInboxUniqueKey(item, idx = 0) {
-  const baseId = String(
-    (item && (item.id || item.notiId || item._k)) ||
-    `${(item && item._sourcePath) || "inbox"}_${idx}`
-  );
-  const stamp = String(
-    (item && (item.updatedAt || item.createdAt || item.title || item.body || item.message)) || ""
-  );
-  return `${baseId}::${stamp}`;
-}
-
-// အသိပေး (Notifications / Inbox) ဝင်ကြည့်ပြီးချိန် ဖျက်ရန်
-function markAllInboxSeen() {
-  if (typeof readSeenIds !== "function" || typeof writeSeenIds !== "function") return;
-  const list = Array.isArray(window.__szLatestInbox) ? window.__szLatestInbox : [];
-  const seen = new Set(readSeenIds("inbox"));
-  list.forEach((item, idx) => {
-    seen.add(getInboxUniqueKey(item, idx));
-    if (typeof getInboxItemId === "function") seen.add(getInboxItemId(item, idx));
-  });
-  writeSeenIds("inbox", Array.from(seen));
-  if (typeof setNotiBadge === "function") setNotiBadge("inboxNotiBadge", 0);
-}
-    
-
-async function refreshCustomerTopBadges() {
-  const phone = getNotiUserKey();
-
-  // 1) မှတ်တမ်း: မကြည့်ရသေးတဲ့ Confirmed / Rejected status အသစ်များသာ
-  if (phone && phone !== "guest" && typeof getMyOrders === "function") {
-    const myList = getMyOrders(phone) || [];
-    const seenOrders = new Set(readSeenIds("orders"));
-    let unreadOrderCount = 0;
-    myList.forEach(o => {
-      const st = String(o.status || "Pending");
-      const low = st.toLowerCase();
-      if (low === "confirmed" || low === "rejected") {
-        const sig = `${o.id}|${st}|${o.rejectReason || o.reason || ""}`;
-        if (!seenOrders.has(sig)) unreadOrderCount++;
-      }
-    });
-    setNotiBadge("historyNotiBadge", unreadOrderCount);
-  } else {
-    setNotiBadge("historyNotiBadge", 0);
-  }
-
-  // 2) လက်ဆောင်: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ giveaway အသစ်များသာ
-  let gwItems = [];
-  try {
-    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-      const res = await fetch(`${FIREBASE_DB_URL}/giveaways.json`);
-      if (res.ok) gwItems = extractItemsList(await res.json());
-    }
-  } catch (e) {}
-  if (!gwItems.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways)) {
-    gwItems = extractItemsList(adminGiveaways);
-  }
-  __latestGiveawayItems = gwItems;
-  const seenGw = new Set(readSeenIds("giveaways"));
-  const unreadGwCount = gwItems.filter((item, idx) => !seenGw.has(getGiveawayItemId(item, idx))).length;
-  setNotiBadge("giveawayNotiBadge", unreadGwCount);
-  // 3) အသိပေး: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ notification / maintenance အသစ်များသာ
-  if (typeof window.loadAllInboxAndMaintenanceItems === "function") {
-    const inbItems = await window.loadAllInboxAndMaintenanceItems();
-    window.__szLatestInbox = Array.isArray(inbItems) ? inbItems : [];
-    const seenInb = new Set(readSeenIds("inbox"));
-    const unreadInbCount = window.__szLatestInbox.filter((item, idx) => {
-      const k1 = getInboxUniqueKey(item, idx);
-      const k2 = typeof getInboxItemId === "function" ? getInboxItemId(item, idx) : k1;
-      return !seenInb.has(k1) && !seenInb.has(k2);
-    }).length;
-    setNotiBadge("inboxNotiBadge", unreadInbCount);
-  }
-  
-// ဝင်ကြည့်ပြီးတာနဲ့ badge ပျောက်သွားအောင် openSubView ကို အလိုအလျောက် ချိတ်ပေးခြင်း
-function attachSubViewSeenHooks() {
-  if (typeof openSubView === "function" && !openSubView.__szNotiHooked) {
-    const origOpenSubView = openSubView;
-    openSubView = function(viewName, ...args) {
-      const res = origOpenSubView.apply(this, [viewName, ...args]);
-      if (viewName === "history") markAllCurrentOrderStatusesSeen();
-      if (viewName === "giveaway") markAllGiveawaysSeen();
-      if (viewName === "notifications" || viewName === "inbox") markAllInboxSeen();
-      return res;
-    };
-    openSubView.__szNotiHooked = true;
-  }
-}
-
-// Button onclick တွေမှာ openSubView ခေါ်နေရင်လည်း ဝင်ကြည့်ပြီးတာနဲ့ badge ပျောက်စေရန်
-document.addEventListener("click", (e) => {
-  const target = e.target.closest("[onclick]");
-  if (!target) return;
-  const oc = target.getAttribute("onclick") || "";
-  if (oc.includes("'history'") || oc.includes('"history"')) {
-    setTimeout(markAllCurrentOrderStatusesSeen, 100);
-  } else if (oc.includes("'giveaway'") || oc.includes('"giveaway"')) {
-    setTimeout(markAllGiveawaysSeen, 100);
-  } else if (oc.includes("'notifications'") || oc.includes('"notifications"') || oc.includes("'inbox'") || oc.includes('"inbox"')) {
-    setTimeout(markAllInboxSeen, 100);
-  }
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  attachSubViewSeenHooks();
-  refreshCustomerTopBadges();
-});
-
-window.addEventListener("load", () => {
-  attachSubViewSeenHooks();
-  refreshCustomerTopBadges();
-});
-
-setInterval(() => {
-  attachSubViewSeenHooks();
-  refreshCustomerTopBadges();
-}, 3000);
+    let __latestGiveawayItems = [];
     window.__szLatestGiveaways = window.__szLatestGiveaways || [];
-window.__szLatestInbox = window.__szLatestInbox || [];
+    window.__szLatestInbox = window.__szLatestInbox || [];
 
-if (typeof window.escapeHtmlSafe !== "function") {
-  window.escapeHtmlSafe = function (val) {
-    return String(val ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  };
-}
-
-if (typeof window.renderDynamicRecordFields !== "function") {
-  window.renderDynamicRecordFields = function (item) {
-    if (!item || typeof item !== "object") {
-      return `<div style="font-size:13px; margin-top:4px;">${window.escapeHtmlSafe(item)}</div>`;
+    function extractItemsList(data) {
+      if (!data) return [];
+      if (Array.isArray(data)) {
+        return data.map((val, idx) => (val && typeof val === "object" ? { _k: String(idx), ...val } : null)).filter(Boolean);
+      }
+      if (typeof data === "object") {
+        return Object.entries(data)
+          .map(([k, val]) => (val && typeof val === "object" ? { _k: String(k), ...val } : null))
+          .filter(Boolean);
+      }
+      return [];
     }
-    const skipKeys = new Set(["_k", "_sourcePath", "id", "giveawayId", "notiId", "seen", "read"]);
-    const entries = Object.entries(item).filter(([k, v]) => {
-      if (skipKeys.has(k)) return false;
-      if (v === null || v === undefined || v === "") return false;
-      return true;
+
+    function getGiveawayItemId(item, i) {
+      return String(item?.id || item?.giveawayId || item?._k || `gw_${i}`);
+    }
+
+    function getInboxItemId(item, i) {
+      return String(item?.id || item?.notiId || item?._k || `inb_${i}`);
+    }
+
+    function getInboxUniqueKey(item, idx = 0) {
+      const baseId = String(
+        (item && (item.id || item.notiId || item._k)) ||
+        `${(item && item._sourcePath) || "inbox"}_${idx}`
+      );
+      const stamp = String(
+        (item && (item.updatedAt || item.createdAt || item.title || item.body || item.message)) || ""
+      );
+      return `${baseId}::${stamp}`;
+    }
+
+    function markAllCurrentOrderStatusesSeen() {
+      const phone = getNotiUserKey();
+      if (!phone || phone === "guest" || typeof getMyOrders !== "function") {
+        setNotiBadge("historyNotiBadge", 0);
+        return;
+      }
+      const list = getMyOrders(phone) || [];
+      const seen = new Set(readSeenIds("orders"));
+      list.forEach(o => {
+        const st = String(o.status || "Pending");
+        const low = st.toLowerCase();
+        if (low === "confirmed" || low === "rejected") {
+          seen.add(`${o.id}|${st}|${o.rejectReason || o.reason || ""}`);
+        }
+      });
+      writeSeenIds("orders", Array.from(seen));
+      setNotiBadge("historyNotiBadge", 0);
+    }
+
+    function markAllGiveawaysSeen() {
+      const seen = new Set(readSeenIds("giveaways"));
+      const list = Array.isArray(window.__szLatestGiveaways) && window.__szLatestGiveaways.length
+        ? window.__szLatestGiveaways
+        : __latestGiveawayItems;
+      list.forEach((item, idx) => {
+        seen.add(getGiveawayItemId(item, idx));
+      });
+      writeSeenIds("giveaways", Array.from(seen));
+      setNotiBadge("giveawayNotiBadge", 0);
+    }
+
+    function markAllInboxSeen() {
+      const list = Array.isArray(window.__szLatestInbox) ? window.__szLatestInbox : [];
+      const seen = new Set(readSeenIds("inbox"));
+      list.forEach((item, idx) => {
+        seen.add(getInboxUniqueKey(item, idx));
+        seen.add(getInboxItemId(item, idx));
+      });
+      writeSeenIds("inbox", Array.from(seen));
+      setNotiBadge("inboxNotiBadge", 0);
+    }
+
+    if (typeof window.escapeHtmlSafe !== "function") {
+      window.escapeHtmlSafe = function (val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      };
+    }
+
+    if (typeof window.renderDynamicRecordFields !== "function") {
+      window.renderDynamicRecordFields = function (item) {
+        if (!item || typeof item !== "object") {
+          return `<div style="font-size:13px; margin-top:4px;">${window.escapeHtmlSafe(item)}</div>`;
+        }
+        const skipKeys = new Set(["_k", "_sourcePath", "id", "giveawayId", "notiId", "seen", "read", "title", "subject", "header", "body", "message", "text", "desc", "description", "tag"]);
+        const entries = Object.entries(item).filter(([k, v]) => {
+          if (skipKeys.has(k)) return false;
+          if (v === null || v === undefined || v === "") return false;
+          return true;
+        });
+
+        if (!entries.length) return "";
+
+        return entries.map(([k, v]) => {
+          const label = window.escapeHtmlSafe(k);
+          const valStr = typeof v === "object" ? window.escapeHtmlSafe(JSON.stringify(v)) : window.escapeHtmlSafe(v);
+          return `<div style="font-size:12px; color:var(--muted); margin-top:4px;"><strong style="color:var(--text, #fff);">${label}:</strong> ${valStr}</div>`;
+        }).join("");
+      };
+    }
+
+    if (typeof window.fetchJsonWithTimeout !== "function") {
+      window.fetchJsonWithTimeout = async function (url, ms = 2500) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), ms);
+        try {
+          const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`, {
+            cache: "no-store",
+            signal: controller.signal
+          });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (e) {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      };
+    }
+
+    function normalizeInboxPayload(raw, sourcePath) {
+      if (!raw) return [];
+      if (typeof extractItemsList === "function") {
+        const parsed = extractItemsList(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          return parsed.map((item, idx) => ({
+            ...item,
+            _sourcePath: item._sourcePath || sourcePath,
+            id: item.id || item.notiId || `${sourcePath}_${item._k || idx}`
+          }));
+        }
+      }
+      if (Array.isArray(raw)) {
+        return raw
+          .map((item, idx) => {
+            if (!item) return null;
+            if (typeof item === "string") {
+              return { _sourcePath: sourcePath, id: `${sourcePath}_${idx}`, title: item, message: item };
+            }
+            return { ...item, _sourcePath: item._sourcePath || sourcePath, id: item.id || item.notiId || `${sourcePath}_${idx}` };
+          })
+          .filter(Boolean);
+      }
+      if (typeof raw === "object") {
+        if (Array.isArray(raw.items)) return normalizeInboxPayload(raw.items, sourcePath);
+        return Object.entries(raw)
+          .map(([k, v], idx) => {
+            if (!v) return null;
+            if (typeof v === "string") {
+              return { _sourcePath: sourcePath, _k: k, id: `${sourcePath}_${k || idx}`, title: v, message: v };
+            }
+            return { ...v, _sourcePath: v._sourcePath || sourcePath, _k: k, id: v.id || v.notiId || `${sourcePath}_${k || idx}` };
+          })
+          .filter(Boolean);
+      }
+      return [];
+    }
+
+    window.loadAllInboxAndMaintenanceItems = async function () {
+      let combined = [];
+
+      if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+        const baseUrl = String(FIREBASE_DB_URL).replace(/\/+$/, "");
+        const paths = ["inboxNotices", "notifications", "maintenance", "serverMaintenance", "alerts", "inbox"];
+        const results = await Promise.all(
+          paths.map(p => window.fetchJsonWithTimeout(`${baseUrl}/${p}.json`, 2500))
+        );
+        results.forEach((data, pIdx) => {
+          const list = normalizeInboxPayload(data, paths[pIdx]);
+          if (list.length) combined = combined.concat(list);
+        });
+
+        const annData = await window.fetchJsonWithTimeout(`${baseUrl}/announcements.json`, 2500);
+        if (annData && typeof annData === "object") {
+          if (annData.ticker) {
+            const tickerEl = document.getElementById("tickerText");
+            if (tickerEl) tickerEl.textContent = annData.ticker;
+          }
+          if (annData.noticeTitle || annData.noticeBody) {
+            combined.unshift({
+              id: "announcement_service_notice",
+              _sourcePath: "announcements",
+              title: annData.noticeTitle || "⚡ Service Notice",
+              body: annData.noticeBody || "",
+              tag: "NOTICE",
+              updatedAt: annData.updatedAt || 0
+            });
+          }
+        }
+      }
+
+      if (!combined.length && typeof adminNotifications !== "undefined" && adminNotifications) {
+        combined = normalizeInboxPayload(adminNotifications, "adminNotifications");
+      }
+
+      return combined;
+    };
+
+    async function refreshCustomerTopBadges() {
+      const phone = getNotiUserKey();
+
+      if (phone && phone !== "guest" && typeof getMyOrders === "function") {
+        const myList = getMyOrders(phone) || [];
+        const seenOrders = new Set(readSeenIds("orders"));
+        let unreadOrderCount = 0;
+        myList.forEach(o => {
+          const st = String(o.status || "Pending");
+          const low = st.toLowerCase();
+          if (low === "confirmed" || low === "rejected") {
+            const sig = `${o.id}|${st}|${o.rejectReason || o.reason || ""}`;
+            if (!seenOrders.has(sig)) unreadOrderCount++;
+          }
+        });
+        setNotiBadge("historyNotiBadge", unreadOrderCount);
+      } else {
+        setNotiBadge("historyNotiBadge", 0);
+      }
+
+      let gwItems = [];
+      try {
+        if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+          const data = await window.fetchJsonWithTimeout(`${FIREBASE_DB_URL}/giveaways.json`, 2500);
+          if (data && typeof extractItemsList === "function") gwItems = extractItemsList(data);
+        }
+      } catch (e) {}
+      if (!gwItems.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways)) {
+        gwItems = extractItemsList(adminGiveaways);
+      }
+      __latestGiveawayItems = gwItems;
+      window.__szLatestGiveaways = gwItems;
+      const seenGw = new Set(readSeenIds("giveaways"));
+      const unreadGwCount = gwItems.filter((item, idx) => !seenGw.has(getGiveawayItemId(item, idx))).length;
+      setNotiBadge("giveawayNotiBadge", unreadGwCount);
+
+      if (typeof window.loadAllInboxAndMaintenanceItems === "function") {
+        const inbItems = await window.loadAllInboxAndMaintenanceItems();
+        window.__szLatestInbox = Array.isArray(inbItems) ? inbItems : [];
+        const inboxViewEl = document.getElementById("view-notifications") || document.getElementById("view-inbox");
+        const isViewingInbox = inboxViewEl && !inboxViewEl.classList.contains("hidden");
+        if (isViewingInbox) {
+          markAllInboxSeen();
+        } else {
+          const seenInb = new Set(readSeenIds("inbox"));
+          const unreadInbCount = window.__szLatestInbox.filter((item, idx) => {
+            const k1 = getInboxUniqueKey(item, idx);
+            const k2 = getInboxItemId(item, idx);
+            return !seenInb.has(k1) && !seenInb.has(k2);
+          }).length;
+          setNotiBadge("inboxNotiBadge", unreadInbCount);
+        }
+      }
+    }
+
+    function attachSubViewSeenHooks() {
+      if (typeof openSubView === "function" && !openSubView.__szNotiHooked) {
+        const origOpenSubView = openSubView;
+        openSubView = function (viewName, ...args) {
+          const res = origOpenSubView.apply(this, [viewName, ...args]);
+          if (viewName === "history") markAllCurrentOrderStatusesSeen();
+          if (viewName === "giveaway") markAllGiveawaysSeen();
+          if (viewName === "notifications" || viewName === "inbox") markAllInboxSeen();
+          return res;
+        };
+        openSubView.__szNotiHooked = true;
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("[onclick]");
+      if (!target) return;
+      const oc = target.getAttribute("onclick") || "";
+      if (oc.includes("'history'") || oc.includes('"history"')) {
+        setTimeout(markAllCurrentOrderStatusesSeen, 100);
+      } else if (oc.includes("'giveaway'") || oc.includes('"giveaway"')) {
+        setTimeout(markAllGiveawaysSeen, 100);
+      } else if (oc.includes("'notifications'") || oc.includes('"notifications"') || oc.includes("'inbox'") || oc.includes('"inbox"')) {
+        setTimeout(markAllInboxSeen, 100);
+      }
     });
 
-    if (!entries.length) {
-      return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${window.escapeHtmlSafe(item.id || item._k || "-")}</div>`;
-    }
+    async function renderGiveawayArea() {
+      const box = document.getElementById("giveawayContainer");
+      if (!box) return;
 
-    return entries.map(([k, v]) => {
-      const label = window.escapeHtmlSafe(k);
-      const valStr = typeof v === "object" ? window.escapeHtmlSafe(JSON.stringify(v)) : window.escapeHtmlSafe(v);
-      return `<div style="font-size:12px; color:var(--muted); margin-top:4px;"><strong style="color:var(--text, #fff);">${label}:</strong> ${valStr}</div>`;
-    }).join("");
-  };
-}
+      if (!window.__szLatestGiveaways.length) {
+        box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">⏳</div><div>Loading...</div></div>`;
+      }
 
-if (typeof window.fetchJsonWithTimeout !== "function") {
-  window.fetchJsonWithTimeout = async function (url, ms = 2500) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), ms);
-    try {
-      const res = await fetch(url, { signal: controller.signal });
-      if (!res.ok) return null;
-      return await res.json();
-    } catch (e) {
-      return null;
-    } finally {
-      clearTimeout(timer);
-    }
-  };
-}
-
-function normalizeInboxPayload(raw, sourcePath) {
-  if (!raw) return [];
-  if (typeof extractItemsList === "function") {
-    const parsed = extractItemsList(raw);
-    if (Array.isArray(parsed) && parsed.length) {
-      return parsed.map((item, idx) => ({
-        ...item,
-        _sourcePath: item._sourcePath || sourcePath,
-        id: item.id || item.notiId || `${sourcePath}_${item._k || idx}`
-      }));
-    }
-  }
-  if (Array.isArray(raw)) {
-    return raw
-      .map((item, idx) => {
-        if (!item) return null;
-        if (typeof item === "string") {
-          return { _sourcePath: sourcePath, id: `${sourcePath}_${idx}`, title: item, message: item };
+      let items = [];
+      try {
+        if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+          const data = await window.fetchJsonWithTimeout(`${FIREBASE_DB_URL}/giveaways.json`, 2500);
+          if (data && typeof extractItemsList === "function") items = extractItemsList(data);
         }
-        return { ...item, _sourcePath: item._sourcePath || sourcePath, id: item.id || item.notiId || `${sourcePath}_${idx}` };
-      })
-      .filter(Boolean);
-  }
-  if (typeof raw === "object") {
-    if (Array.isArray(raw.items)) return normalizeInboxPayload(raw.items, sourcePath);
-    return Object.entries(raw)
-      .map(([k, v], idx) => {
-        if (!v) return null;
-        if (typeof v === "string") {
-          return { _sourcePath: sourcePath, _k: k, id: `${sourcePath}_${k || idx}`, title: v, message: v };
-        }
-        return { ...v, _sourcePath: v._sourcePath || sourcePath, _k: k, id: v.id || v.notiId || `${sourcePath}_${k || idx}` };
-      })
-      .filter(Boolean);
-  }
-  return [];
-}
+      } catch (e) {}
 
-window.loadAllInboxAndMaintenanceItems = async function () {
-  let combined = [];
+      if (!items.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways) && typeof extractItemsList === "function") {
+        items = extractItemsList(adminGiveaways);
+      }
 
-  if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-    const baseUrl = String(FIREBASE_DB_URL).replace(/\/+$/, "");
-    const paths = ["inboxNotices", "notifications", "maintenance", "serverMaintenance", "alerts", "inbox"];
-    const results = await Promise.all(
-      paths.map(p => window.fetchJsonWithTimeout(`${baseUrl}/${p}.json`, 2500))
-    );
-    results.forEach((data, pIdx) => {
-      const list = normalizeInboxPayload(data, paths[pIdx]);
-      if (list.length) combined = combined.concat(list);
-    });
-  }
+      __latestGiveawayItems = items;
+      window.__szLatestGiveaways = items;
+      markAllGiveawaysSeen();
 
-  if (!combined.length && typeof adminNotifications !== "undefined" && adminNotifications) {
-    combined = normalizeInboxPayload(adminNotifications, "adminNotifications");
-  }
+      if (!items.length) {
+        box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🎁</div><div>${typeof getText === "function" ? getText("noGiveaways") : "လက်ဆောင် မရှိသေးပါ"}</div></div>`;
+        return;
+      }
 
-  return combined;
-};
-    
-
-async function renderGiveawayArea() {
-  const box = document.getElementById("giveawayContainer");
-  if (!box) return;
-
-  if (
-    window.__szLatestGiveaways.length &&
-    typeof readSeenIds === "function" &&
-    typeof writeSeenIds === "function" &&
-    typeof getGiveawayItemId === "function" &&
-    typeof setNotiBadge === "function"
-  ) {
-    const seen = new Set(readSeenIds("giveaways"));
-    window.__szLatestGiveaways.forEach((item, idx) => seen.add(getGiveawayItemId(item, idx)));
-    writeSeenIds("giveaways", Array.from(seen));
-    setNotiBadge("giveawayNotiBadge", 0);
-  } else {
-    box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">⏳</div><div>Loading...</div></div>`;
-  }
-
-  let items = [];
-  try {
-    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-      const data = await window.fetchJsonWithTimeout(`${FIREBASE_DB_URL}/giveaways.json`, 2500);
-      if (data && typeof extractItemsList === "function") items = extractItemsList(data);
+      box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
+        const title = item.title || item.name || item.prize || item.reward || `Giveaway #${idx + 1}`;
+        const desc = item.desc || item.description || item.detail || item.rules || item.message || item.text || "";
+        return `
+          <div class="order-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>🎁 ${window.escapeHtmlSafe(title)}</strong>
+              <span class="status-tag st-done">ACTIVE</span>
+            </div>
+            ${desc ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${window.escapeHtmlSafe(desc)}</div>` : ""}
+            ${window.renderDynamicRecordFields(item)}
+          </div>
+        `;
+      }).join("") + `</div>`;
     }
-  } catch (e) {}
 
-  if (!items.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways) && typeof extractItemsList === "function") {
-    items = extractItemsList(adminGiveaways);
-  }
+    async function renderInboxArea() {
+      const box = document.getElementById("inboxContainer");
+      if (!box) return;
 
-  window.__szLatestGiveaways = items;
-  if (typeof markAllGiveawaysSeen === "function") markAllGiveawaysSeen();
+      if (!window.__szLatestInbox.length) {
+        box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">🔔</div><div>Loading...</div></div>`;
+      }
 
-  if (!items.length) {
-    box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🎁</div><div>${typeof getText === "function" ? getText("noGiveaways") : "လက်ဆောင် မရှိသေးပါ"}</div></div>`;
-    return;
-  }
+      const items = await window.loadAllInboxAndMaintenanceItems();
+      window.__szLatestInbox = items;
+      markAllInboxSeen();
 
-  box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
-    const title = item.title || item.name || item.prize || item.reward || `Giveaway #${idx + 1}`;
-    const desc = item.desc || item.description || item.detail || item.message || item.text || "";
-    return `
-      <div class="order-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>🎁 ${window.escapeHtmlSafe(title)}</strong>
-          <span class="status-tag st-done">ACTIVE</span>
-        </div>
-        ${desc ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${window.escapeHtmlSafe(desc)}</div>` : ""}
-        ${window.renderDynamicRecordFields(item)}
-      </div>
-    `;
-  }).join("") + `</div>`;
-}
+      if (!items.length) {
+        const emptyMsg =
+          (typeof getText === "function" && getText("noNotifications")) ||
+          (typeof lang !== "undefined" && lang === "EN"
+            ? "No notifications or maintenance notices yet."
+            : "အသိပေးချက် သို့မဟုတ် Server Maintenance မရှိသေးပါ");
+        box.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:38px; margin-bottom:10px;">🔔</div>
+            <div style="font-size:14px; color:var(--muted);">${window.escapeHtmlSafe(emptyMsg)}</div>
+          </div>
+        `;
+        return;
+      }
 
-async function renderInboxArea() {
-  const box = document.getElementById("inboxContainer");
-  if (!box) return;
+      box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
+        const combinedText = `${item.title || ""} ${item.body || ""} ${item.message || ""} ${item.type || ""} ${item.tag || ""}`.toLowerCase();
+        const isMaint =
+          item._sourcePath === "maintenance" ||
+          item._sourcePath === "serverMaintenance" ||
+          combinedText.includes("maint");
+        const defaultTitle = isMaint ? `Server Maintenance #${idx + 1}` : `Notice #${idx + 1}`;
+        const title = item.title || item.subject || item.header || defaultTitle;
+        const msg = item.body || item.message || item.text || item.desc || item.description || item.reason || "";
+        const tagText = item.tag || (isMaint ? "MAINTENANCE" : "NEW");
+        const tagClass = isMaint ? "st-rejected" : "st-pending";
 
-  if (
-    window.__szLatestInbox.length &&
-    typeof readSeenIds === "function" &&
-    typeof writeSeenIds === "function" &&
-    typeof getInboxItemId === "function" &&
-    typeof setNotiBadge === "function"
-  ) {
-    const seen = new Set(readSeenIds("inbox"));
-    window.__szLatestInbox.forEach((item, idx) => seen.add(getInboxItemId(item, idx)));
-    writeSeenIds("inbox", Array.from(seen));
-    setNotiBadge("inboxNotiBadge", 0);
-  } else {
-    box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">🔔</div><div>Loading...</div></div>`;
-  }
-
-  const items = await window.loadAllInboxAndMaintenanceItems();
-  window.__szLatestInbox = items;
-  if (typeof markAllInboxSeen === "function") markAllInboxSeen();
-
-    if (!items.length) {
-    const emptyMsg =
-      (typeof getText === "function" && getText("noNotifications")) ||
-      (typeof lang !== "undefined" && lang === "EN"
-        ? "No notifications or maintenance notices yet."
-        : "အသိပေးချက် သို့မဟုတ် Server Maintenance မရှိသေးပါ");
-    box.innerHTML = `
-      <div class="empty-state">
-        <div style="font-size:38px; margin-bottom:10px;">🔔</div>
-        <div style="font-size:14px; color:var(--muted);">${window.escapeHtmlSafe(emptyMsg)}</div>
-      </div>
-    `;
-    return;
+        return `
+          <div class="order-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>${isMaint ? "🛠️" : "🔔"} ${window.escapeHtmlSafe(title)}</strong>
+              <span class="status-tag ${tagClass}">${window.escapeHtmlSafe(tagText)}</span>
+            </div>
+            ${msg ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${window.escapeHtmlSafe(msg)}</div>` : ""}
+            ${window.renderDynamicRecordFields(item)}
+          </div>
+        `;
+      }).join("") + `</div>`;
     }
-    box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
-    const combinedText = `${item.title || ""} ${item.body || ""} ${item.message || ""} ${item.type || ""} ${item.tag || ""}`.toLowerCase();
-    const isMaint =
-      item._sourcePath === "maintenance" ||
-      item._sourcePath === "serverMaintenance" ||
-      combinedText.includes("maint");
-    const defaultTitle = isMaint ? `Server Maintenance #${idx + 1}` : `Notice #${idx + 1}`;
-    const title = item.title || item.subject || item.header || defaultTitle;
-    const msg = item.body || item.message || item.text || item.desc || item.description || item.reason || "";
-    const tagText = item.tag || (isMaint ? "MAINTENANCE" : "NEW");
-    const tagClass = isMaint ? "st-rejected" : "st-pending";
 
-    return `
-      <div class="order-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>${isMaint ? "🛠️" : "🔔"} ${window.escapeHtmlSafe(title)}</strong>
-          <span class="status-tag ${tagClass}">${window.escapeHtmlSafe(tagText)}</span>
-        </div>
-        ${msg ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${window.escapeHtmlSafe(msg)}</div>` : ""}
-        ${window.renderDynamicRecordFields(item)}
-      </div>
-    `;
-  }).join("") + `</div>`;
-}
-
-
-
-    
-    
-  
     function toggleLang() {
       lang = lang === "MM" ? "EN" : "MM";
       localStorage.setItem("sz_lang", lang);
@@ -3655,15 +2709,18 @@ async function renderInboxArea() {
     }
 
     function openHowToFindId() {
-      document.getElementById("howIdModal").classList.add("open");
+      const el = document.getElementById("howIdModal");
+      if (el) el.classList.add("open");
     }
 
     function openSupportModal() {
-      document.getElementById("supportModal").classList.add("open");
+      const el = document.getElementById("supportModal");
+      if (el) el.classList.add("open");
     }
 
     function sendSupportToTg() {
-      const msg = document.getElementById("supportMsgInput").value.trim() || "မင်္ဂလာပါ Admin၊ မေးစရာလေးရှိလို့ပါ။";
+      const inp = document.getElementById("supportMsgInput");
+      const msg = (inp && inp.value.trim()) || "မင်္ဂလာပါ Admin၊ မေးစရာလေးရှိလို့ပါ။";
       closeModal("supportModal");
       window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(msg)}`, "_blank");
     }
@@ -3679,16 +2736,33 @@ async function renderInboxArea() {
 
     document.addEventListener("DOMContentLoaded", function () {
       initPreventPullToRefresh();
+      attachSubViewSeenHooks();
       showView("view-home");
-            history.replaceState({ view: "view-home" }, "");
-      
+      history.replaceState({ view: "view-home" }, "");
+
       document.body.classList.toggle("light-mode", themeMode === "light");
       applyLanguageUI();
       syncCustomerUI();
       startNewsAutoSlide();
       loadSheetPrices();
+      syncMyOrderStatusesFromFirebase();
+      refreshCustomerTopBadges();
+
+      if (!__szOrderSyncTimer) {
+        __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
+      }
+      setInterval(() => {
+        attachSubViewSeenHooks();
+        refreshCustomerTopBadges();
+      }, 3000);
     });
-        window.addEventListener("popstate", function (e) {
+
+    window.addEventListener("load", function () {
+      attachSubViewSeenHooks();
+      refreshCustomerTopBadges();
+    });
+
+    window.addEventListener("popstate", function (e) {
       const openSheet = Array.from(document.querySelectorAll(".sheet-backdrop.open")).pop();
       if (openSheet) {
         openSheet.classList.remove("open");
@@ -3708,9 +2782,6 @@ async function renderInboxArea() {
         history.pushState({ view: "view-home" }, "");
       }
     });
-    
-    
-    
   </script>
 </body>
 </html>

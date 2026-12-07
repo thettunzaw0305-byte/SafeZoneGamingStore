@@ -3249,7 +3249,7 @@ async function refreshCustomerTopBadges() {
     const unreadInbCount = window.__szLatestInbox.filter((item, idx) => {
       const k1 = getInboxUniqueKey(item, idx);
       const k2 = typeof getInboxItemId === "function" ? getInboxItemId(item, idx) : k1;
-      return !seenInb.has(k1) && !seenInb.has(k2);
+      return !seenInb.has(k1) || !seenInb.has(k2);
     }).length;
     setNotiBadge("inboxNotiBadge", unreadInbCount);
   }

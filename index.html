@@ -3287,60 +3287,117 @@ setInterval(() => {
   attachSubViewSeenHooks();
   refreshCustomerTopBadges();
 }, 3000);
-    
-    
-    function escapeHtmlSafe(val) {
-  return String(val ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    window.__szLatestGiveaways = window.__szLatestGiveaways || [];
+window.__szLatestInbox = window.__szLatestInbox || [];
+
+if (typeof window.escapeHtmlSafe !== "function") {
+  window.escapeHtmlSafe = function (val) {
+    return String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  };
 }
 
-function renderDynamicRecordFields(item) {
-  if (!item || typeof item !== "object") {
-    return `<div style="font-size:13px; margin-top:4px;">${escapeHtmlSafe(item)}</div>`;
-  }
-  const skipKeys = new Set(["_k", "id", "giveawayId", "notiId", "seen", "read"]);
-  const entries = Object.entries(item).filter(([k, v]) => {
-    if (skipKeys.has(k)) return false;
-    if (v === null || v === undefined || v === "") return false;
-    return true;
-  });
+if (typeof window.renderDynamicRecordFields !== "function") {
+  window.renderDynamicRecordFields = function (item) {
+    if (!item || typeof item !== "object") {
+      return `<div style="font-size:13px; margin-top:4px;">${window.escapeHtmlSafe(item)}</div>`;
+    }
+    const skipKeys = new Set(["_k", "_sourcePath", "id", "giveawayId", "notiId", "seen", "read"]);
+    const entries = Object.entries(item).filter(([k, v]) => {
+      if (skipKeys.has(k)) return false;
+      if (v === null || v === undefined || v === "") return false;
+      return true;
+    });
 
-  if (!entries.length) {
-    return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${escapeHtmlSafe(item.id || item._k || "-")}</div>`;
-  }
+    if (!entries.length) {
+      return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${window.escapeHtmlSafe(item.id || item._k || "-")}</div>`;
+    }
 
-  return entries.map(([k, v]) => {
-    const label = escapeHtmlSafe(k);
-    const valStr = typeof v === "object" ? escapeHtmlSafe(JSON.stringify(v)) : escapeHtmlSafe(v);
-    return `<div style="font-size:12px; color:var(--muted); margin-top:4px;"><strong style="color:var(--text, #fff);">${label}:</strong> ${valStr}</div>`;
-  }).join("");
+    return entries.map(([k, v]) => {
+      const label = window.escapeHtmlSafe(k);
+      const valStr = typeof v === "object" ? window.escapeHtmlSafe(JSON.stringify(v)) : window.escapeHtmlSafe(v);
+      return `<div style="font-size:12px; color:var(--muted); margin-top:4px;"><strong style="color:var(--text, #fff);">${label}:</strong> ${valStr}</div>`;
+    }).join("");
+  };
+}
+
+if (typeof window.fetchJsonWithTimeout !== "function") {
+  window.fetchJsonWithTimeout = async function (url, ms = 2500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+}
+
+if (typeof window.loadAllInboxAndMaintenanceItems !== "function") {
+  window.loadAllInboxAndMaintenanceItems = async function () {
+    let combined = [];
+    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL && typeof extractItemsList === "function") {
+      const paths = ["notifications", "maintenance", "serverMaintenance", "alerts"];
+      const results = await Promise.all(
+        paths.map(p => window.fetchJsonWithTimeout(`${FIREBASE_DB_URL}/${p}.json`, 2500))
+      );
+      results.forEach((data, pIdx) => {
+        const list = extractItemsList(data).map((item, i) => ({
+          ...item,
+          _sourcePath: paths[pIdx],
+          id: item.id || item.notiId || `${paths[pIdx]}_${item._k || i}`
+        }));
+        combined = combined.concat(list);
+      });
+    }
+
+    if (!combined.length && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications) && typeof extractItemsList === "function") {
+      combined = extractItemsList(adminNotifications);
+    }
+    return combined;
+  };
 }
 
 async function renderGiveawayArea() {
   const box = document.getElementById("giveawayContainer");
   if (!box) return;
 
-  box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">⏳</div><div>Loading...</div></div>`;
+  if (
+    window.__szLatestGiveaways.length &&
+    typeof readSeenIds === "function" &&
+    typeof writeSeenIds === "function" &&
+    typeof getGiveawayItemId === "function" &&
+    typeof setNotiBadge === "function"
+  ) {
+    const seen = new Set(readSeenIds("giveaways"));
+    window.__szLatestGiveaways.forEach((item, idx) => seen.add(getGiveawayItemId(item, idx)));
+    writeSeenIds("giveaways", Array.from(seen));
+    setNotiBadge("giveawayNotiBadge", 0);
+  } else {
+    box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">⏳</div><div>Loading...</div></div>`;
+  }
 
   let items = [];
   try {
     if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-      const res = await fetch(`${FIREBASE_DB_URL}/giveaways.json`);
-      if (res.ok) {
-        items = extractItemsList(await res.json());
-      }
+      const data = await window.fetchJsonWithTimeout(`${FIREBASE_DB_URL}/giveaways.json`, 2500);
+      if (data && typeof extractItemsList === "function") items = extractItemsList(data);
     }
   } catch (e) {}
 
-  if (!items.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways)) {
+  if (!items.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways) && typeof extractItemsList === "function") {
     items = extractItemsList(adminGiveaways);
   }
 
-  __latestGiveawayItems = items;
-  markAllGiveawaysSeen();
+  window.__szLatestGiveaways = items;
+  if (typeof markAllGiveawaysSeen === "function") markAllGiveawaysSeen();
 
   if (!items.length) {
     box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🎁</div><div>${typeof getText === "function" ? getText("noGiveaways") : "လက်ဆောင် မရှိသေးပါ"}</div></div>`;
@@ -3353,11 +3410,11 @@ async function renderGiveawayArea() {
     return `
       <div class="order-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>🎁 ${escapeHtmlSafe(title)}</strong>
+          <strong>🎁 ${window.escapeHtmlSafe(title)}</strong>
           <span class="status-tag st-done">ACTIVE</span>
         </div>
-        ${desc ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${escapeHtmlSafe(desc)}</div>` : ""}
-        ${renderDynamicRecordFields(item)}
+        ${desc ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${window.escapeHtmlSafe(desc)}</div>` : ""}
+        ${window.renderDynamicRecordFields(item)}
       </div>
     `;
   }).join("") + `</div>`;
@@ -3367,24 +3424,24 @@ async function renderInboxArea() {
   const box = document.getElementById("inboxContainer");
   if (!box) return;
 
-  box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">⏳</div><div>Loading...</div></div>`;
-
-  let items = [];
-  try {
-    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-      const res = await fetch(`${FIREBASE_DB_URL}/notifications.json`);
-      if (res.ok) {
-        items = extractItemsList(await res.json());
-      }
-    }
-  } catch (e) {}
-
-  if (!items.length && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications)) {
-    items = extractItemsList(adminNotifications);
+  if (
+    window.__szLatestInbox.length &&
+    typeof readSeenIds === "function" &&
+    typeof writeSeenIds === "function" &&
+    typeof getInboxItemId === "function" &&
+    typeof setNotiBadge === "function"
+  ) {
+    const seen = new Set(readSeenIds("inbox"));
+    window.__szLatestInbox.forEach((item, idx) => seen.add(getInboxItemId(item, idx)));
+    writeSeenIds("inbox", Array.from(seen));
+    setNotiBadge("inboxNotiBadge", 0);
+  } else {
+    box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">🔔</div><div>Loading...</div></div>`;
   }
 
-  __latestInboxItems = items;
-  markAllInboxSeen();
+  const items = await window.loadAllInboxAndMaintenanceItems();
+  window.__szLatestInbox = items;
+  if (typeof markAllInboxSeen === "function") markAllInboxSeen();
 
   if (!items.length) {
     box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🔔</div><div>${typeof getText === "function" ? getText("noNotifications") : "အသိပေးချက် မရှိသေးပါ"}</div></div>`;
@@ -3392,22 +3449,32 @@ async function renderInboxArea() {
   }
 
   box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
-    const title = item.title || item.subject || item.header || `Notice #${idx + 1}`;
-    const msg = item.message || item.body || item.text || item.desc || item.description || "";
+    const isMaint =
+      item._sourcePath === "maintenance" ||
+      item._sourcePath === "serverMaintenance" ||
+      String(item.type || item.category || "").toLowerCase().includes("maint");
+    const defaultTitle = isMaint ? `Server Maintenance #${idx + 1}` : `Notice #${idx + 1}`;
+    const title = item.title || item.subject || item.header || defaultTitle;
+    const msg = item.message || item.body || item.text || item.desc || item.description || item.reason || "";
+    const tagText = isMaint ? "MAINTENANCE" : "NEW";
+    const tagClass = isMaint ? "st-rejected" : "st-pending";
+
     return `
       <div class="order-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>🔔 ${escapeHtmlSafe(title)}</strong>
-          <span class="status-tag st-pending">NEW</span>
+          <strong>${isMaint ? "🛠️" : "🔔"} ${window.escapeHtmlSafe(title)}</strong>
+          <span class="status-tag ${tagClass}">${tagText}</span>
         </div>
-        ${msg ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${escapeHtmlSafe(msg)}</div>` : ""}
-        ${renderDynamicRecordFields(item)}
+        ${msg ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${window.escapeHtmlSafe(msg)}</div>` : ""}
+        ${window.renderDynamicRecordFields(item)}
       </div>
     `;
   }).join("") + `</div>`;
 }
-    
 
+    
+    
+  
     function toggleLang() {
       lang = lang === "MM" ? "EN" : "MM";
       localStorage.setItem("sz_lang", lang);

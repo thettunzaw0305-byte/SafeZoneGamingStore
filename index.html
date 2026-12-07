@@ -3443,10 +3443,21 @@ async function renderInboxArea() {
   window.__szLatestInbox = items;
   if (typeof markAllInboxSeen === "function") markAllInboxSeen();
 
-  if (!items.length) {
-    box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🔔</div><div>${typeof getText === "function" ? getText("noNotifications") : "အသိပေးချက် မရှိသေးပါ"}</div></div>`;
+    if (!items.length) {
+    const emptyMsg =
+      (typeof getText === "function" && getText("noNotifications")) ||
+      (typeof lang !== "undefined" && lang === "EN"
+        ? "No notifications or maintenance notices yet."
+        : "အသိပေးချက် သို့မဟုတ် Server Maintenance မရှိသေးပါ");
+    box.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:38px; margin-bottom:10px;">🔔</div>
+        <div style="font-size:14px; color:var(--muted);">${window.escapeHtmlSafe(emptyMsg)}</div>
+      </div>
+    `;
     return;
-  }
+    }
+  
 
   box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
     const isMaint =

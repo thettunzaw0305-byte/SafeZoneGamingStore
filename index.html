@@ -4,58 +4,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SafeZone Gaming Store</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#120b1e" />
+
   <style>
     :root {
-      --bg: #0b0713;
-      --card: #161024;
-      --card-2: #1f1633;
-      --text: #f8fafc;
-      --muted: #a79ec2;
-      --line: rgba(168, 85, 247, 0.22);
+      --bg: #120b1e;
+      --bg-grad-1: #160c26;
+      --bg-grad-2: #0e0818;
+      --card: #221638;
+      --card-2: #2b1c47;
+      --topbar-bg: rgba(20, 11, 35, 0.92);
+      --bottom-bar-bg: #24153d;
+      --input-bg: #140b24;
+      --line: rgba(192, 132, 252, 0.22);
       --purple: #9333ea;
-      --purple-bright: #c084fc;
-      --purple-soft: rgba(147, 51, 234, 0.16);
+      --purple-bright: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.18);
       --gold: #facc15;
+      --teal: #2dd4bf;
       --green: #22c55e;
       --red: #f43f5e;
-      --teal: #2dd4bf;
-      --input-bg: #110b1d;
-      --header-bg: rgba(15, 10, 26, 0.92);
-      --bottom-bar-bg: rgba(18, 12, 31, 0.96);
+      --text: #f8fafc;
+      --muted: #b7a9cc;
+      --ticker-text: #ede9fe;
     }
 
     body.light-mode {
-      --bg: #f6f4fb;
+      --bg: #f4f1fa;
+      --bg-grad-1: #f7f4fc;
+      --bg-grad-2: #ece6f7;
       --card: #ffffff;
-      --card-2: #efeaf9;
-      --text: #18122b;
-      --muted: #5d5478;
-      --line: rgba(126, 34, 206, 0.16);
+      --card-2: #f3eefc;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --bottom-bar-bg: #ffffff;
+      --input-bg: #f5f2fb;
+      --line: rgba(126, 34, 206, 0.18);
       --purple: #7e22ce;
-      --purple-bright: #7e22ce;
-      --purple-soft: rgba(126, 34, 206, 0.1);
+      --purple-bright: #9333ea;
+      --purple-soft: rgba(147, 51, 234, 0.12);
       --gold: #b45309;
+      --teal: #0f766e;
       --green: #15803d;
       --red: #be123c;
-      --teal: #0f766e;
-      --input-bg: #f3effa;
-      --header-bg: rgba(255, 255, 255, 0.94);
-      --bottom-bar-bg: rgba(255, 255, 255, 0.96);
+      --text: #181028;
+      --muted: #5b4d78;
+      --ticker-text: #24153d;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    html, body {
-      overscroll-behavior-y: none;
+    body.game-theme-mlbb {
+      --bg: #091329;
+      --bg-grad-1: #0c1d3d;
+      --bg-grad-2: #070d1d;
+      --card: #12264f;
+      --card-2: #193366;
+      --line: rgba(56, 189, 248, 0.3);
+      --purple: #2563eb;
+      --purple-bright: #38bdf8;
+      --purple-soft: rgba(56, 189, 248, 0.16);
     }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      padding-bottom: 84px;
-      transition: background 0.2s ease, color 0.2s ease;
+    body.game-theme-pubg {
+      --bg: #1d1208;
+      --bg-grad-1: #2b1909;
+      --bg-grad-2: #120b05;
+      --card: #331e0c;
+      --card-2: #422710;
+      --line: rgba(251, 191, 36, 0.32);
+      --purple: #d97706;
+      --purple-bright: #fbbf24;
+      --purple-soft: rgba(251, 191, 36, 0.16);
     }
 
     .game-bg-watermark {
@@ -63,69 +81,88 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0;
-      background-position: center center;
-      background-repeat: no-repeat;
       background-size: cover;
-      transition: opacity 0.28s ease, background-image 0.28s ease;
-      filter: saturate(1.1) contrast(1.04);
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
 
-    body.game-theme-mlbb .game-bg-watermark {
-      opacity: 0.22;
-      background-image: url("./MLBB.jpg");
-    }
-
+    body.game-theme-mlbb .game-bg-watermark,
     body.game-theme-pubg .game-bg-watermark {
-      opacity: 0.22;
-      background-image: url("./PUBG.jpg");
+      opacity: 0.28;
     }
 
-    body.light-mode.game-theme-mlbb .game-bg-watermark,
-    body.light-mode.game-theme-pubg .game-bg-watermark {
-      opacity: 0.15;
+    body.game-theme-mlbb,
+    body.game-theme-pubg {
+      background: transparent !important;
     }
 
-    body.game-theme-mlbb .app-shell,
-    body.game-theme-pubg .app-shell {
+    body.game-theme-mlbb::before,
+    body.game-theme-pubg::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body.game-theme-mlbb::before {
+      background: linear-gradient(180deg, rgba(12, 29, 61, 0.78), rgba(7, 13, 29, 0.88));
+    }
+
+    body.game-theme-pubg::before {
+      background: linear-gradient(180deg, rgba(43, 25, 9, 0.78), rgba(18, 11, 5, 0.88));
+    }
+
+    body.game-theme-mlbb .page,
+    body.game-theme-pubg .page {
+      background: transparent !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      overscroll-behavior-y: none;
+      overscroll-behavior: none;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
       position: relative;
       z-index: 1;
     }
 
-    body.game-theme-mlbb .info-box,
-    body.game-theme-mlbb .pkg-item,
-    body.game-theme-mlbb .detail-box,
-    body.game-theme-mlbb .order-card,
-    body.game-theme-pubg .info-box,
-    body.game-theme-pubg .pkg-item,
-    body.game-theme-pubg .detail-box,
-    body.game-theme-pubg .order-card {
-      backdrop-filter: blur(6px);
-    }
-
-    .app-shell { max-width: 540px; margin: 0 auto; min-height: 100vh; position: relative; z-index: 1; }
-
-    .no-copy-zone,
-    .no-copy-zone * {
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-
     .top-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      padding: 10px 14px;
+      padding: 14px 16px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
     .user-greet {
@@ -137,208 +174,202 @@
     }
 
     .avatar-circle {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--purple), #ec4899);
+      background: linear-gradient(135deg, #f97316, #ea580c);
       color: #fff;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
+      border: 2px solid rgba(192, 132, 252, 0.45);
       flex-shrink: 0;
     }
 
-    .greet-sub { font-size: 10.5px; color: var(--muted); line-height: 1.1; }
+    .greet-sub { font-size: 11px; color: var(--muted); line-height: 1.1; }
     .greet-name {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--text);
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 112px;
+      max-width: 92px;
     }
 
     .quick-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .q-btn {
-      position: relative;
       background: var(--card);
       border: 1px solid var(--line);
-      color: var(--text);
       border-radius: 12px;
-      padding: 6px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 6px 6px;
+      min-width: 45px;
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
-      min-width: 48px;
+      cursor: pointer;
+      position: relative;
     }
 
-    .q-btn .ico { font-size: 14px; line-height: 1; }
-    .q-btn .lbl { font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+    .q-btn.has-noti {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
+    }
+
+    .q-btn span.ico { font-size: 15px; line-height: 1; }
+    .q-btn span.lbl { font-size: 9.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
 
     .noti-badge {
       position: absolute;
       top: -5px;
-      right: -4px;
+      right: -3px;
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
       border-radius: 999px;
-      background: #ef4444;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 800;
-      line-height: 16px;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-      pointer-events: none;
+      background: var(--red);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
     }
 
     .menu-noti-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
+      gap: 5px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: #ef4444;
-      color: #ffffff;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      line-height: 1;
-      flex-shrink: 0;
+      background: rgba(244, 63, 94, 0.16);
+      color: var(--red);
+      border: 1px solid rgba(244, 63, 94, 0.35);
     }
 
     .sub-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 14px;
       display: flex;
       align-items: center;
       gap: 10px;
+      padding: 12px 16px;
+      background: var(--topbar-bg);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 35;
     }
 
     .back-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--card);
+      background: none;
+      border: none;
       color: var(--text);
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 20px;
       cursor: pointer;
+      padding: 4px 8px 4px 0;
     }
 
-    .sub-title { font-size: 16px; font-weight: 800; }
-
     .game-logo-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      overflow: hidden;
+      padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
     }
 
     .game-logo-badge img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: inherit;
       display: block;
     }
 
-    .game-logo-mlbb {
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+    .game-logo-mlbb { background: linear-gradient(135deg, #2563eb, #0284c7); }
+    .game-logo-pubg { background: linear-gradient(135deg, #d97706, #b45309); }
+
+    .sub-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
+
+    .no-copy-zone {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    .game-logo-pubg {
-      background: linear-gradient(135deg, #d97706, #991b1b);
-      color: #fef08a;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.28);
-    }
-
-    .ticker-wrap { padding: 10px 16px 8px; }
+    .ticker-wrap { padding: 4px 16px 8px; }
 
     .ticker-box {
-      background: var(--card);
+      background: var(--card-2);
       border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 14px;
+      border-radius: 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
       overflow: hidden;
+      font-size: 12px;
+      color: var(--ticker-text);
     }
 
-    .ticker-viewport {
-      position: relative;
-      flex: 1;
-      overflow: hidden;
-      white-space: nowrap;
-    }
+    .ticker-viewport { flex: 1; overflow: hidden; position: relative; white-space: nowrap; }
 
     .ticker-marquee {
       display: inline-block;
+      white-space: nowrap;
       padding-left: 100%;
-      color: var(--text);
-      font-weight: 600;
+      animation: tickerScroll 18s linear infinite;
       will-change: transform;
-      animation: szTickerScroll 16s linear infinite;
     }
 
-    .ticker-box:hover .ticker-marquee {
-      animation-play-state: paused;
-    }
-
-    @keyframes szTickerScroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-100%, 0, 0); }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
     }
 
     .update-news-wrap { padding: 0 16px 12px; }
 
     .update-news-card {
-      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--card);
       touch-action: pan-y;
     }
 
     .update-news-visual {
-      padding: 13px 14px;
-      color: #fff;
-      min-height: 92px;
+      min-height: 132px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+      color: #fff;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      transition: background 0.35s ease;
     }
 
-    .news-vis-1 { background: linear-gradient(125deg, #2e1065 0%, #6d28d9 55%, #be185d 100%); }
-    .news-vis-2 { background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 55%, #0891b2 100%); }
-    .news-vis-3 { background: linear-gradient(125deg, #451a03 0%, #b45309 55%, #be123c 100%); }
+    .news-vis-1 { background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 60%, #1e1b4b 100%); }
+    .news-vis-2 { background: linear-gradient(135deg, #b45309 0%, #9a3412 60%, #1c1917 100%); }
+    .news-vis-3 { background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 65%, #120b1e 100%); }
 
     .news-top-row {
       display: flex;
@@ -348,59 +379,53 @@
     }
 
     .news-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #facc15;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    .slide-nav-btns { display: inline-flex; align-items: center; gap: 5px; }
+    .slide-nav-btns { display: flex; align-items: center; gap: 5px; }
 
     .slide-arrow-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
       font-size: 12px;
-      font-weight: 800;
-      line-height: 1;
+      font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
-    .news-art-row { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .news-art-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+
+    .news-img-thumb {
+      width: 72px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.45);
+    }
 
     .news-art-icon {
-      width: 42px;
-      height: 42px;
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.38);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
-    .news-img-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 11px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(15, 23, 42, 0.45);
+      font-size: 28px;
       flex-shrink: 0;
     }
 
@@ -628,6 +653,7 @@
       color: #ffffff;
     }
 
+    .pubg-tile .server-tile-foot,
     .pubg-tile .server-tile-text {
       padding: 10px 8px;
       text-align: center;
@@ -1119,53 +1145,12 @@
 
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    .sz-inapp-banner {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-160px);
-      width: calc(100% - 28px);
-      max-width: 512px;
-      background: var(--card);
-      color: var(--text);
-      border: 1.5px solid var(--purple-bright);
-      border-radius: 16px;
-      padding: 11px 14px;
-      z-index: 130;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-      transition: transform 0.28s ease, opacity 0.28s ease;
-      opacity: 0;
-      cursor: pointer;
-    }
-
-    .sz-inapp-banner.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    .sz-inapp-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--purple-bright);
-      margin-bottom: 2px;
-    }
-
-    .sz-inapp-body {
-      font-size: 12px;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="game-bg-watermark" id="gameBgWatermark"></div>
   <div id="toast" class="toast">Copied!</div>
-  <div id="szInAppBanner" class="sz-inapp-banner" onclick="onInAppBannerClick()">
-    <div class="sz-inapp-title" id="szInAppBannerTitle">SafeZone Notification</div>
-    <div class="sz-inapp-body" id="szInAppBannerBody"></div>
-  </div>
 
   <div class="app-shell">
     <!-- ==================== VIEW 1: HOME ==================== -->
@@ -1276,7 +1261,6 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 2A: MLBB SERVER SELECT ==================== -->
     <div id="view-mlbb-servers" class="hidden">
       <div class="sub-topbar">
         <button type="button" class="back-btn" onclick="goHome()">←</button>
@@ -1999,81 +1983,6 @@
     let newsAutoTimer = null;
     let ptrStartY = 0;
 
-    // ==================== MULTI-CHANNEL NOTIFICATIONS (IN-APP + PHONE/BROWSER) ====================
-    let __szBannerTargetView = "";
-    let __szBannerTimer = null;
-    let __szNotifiedOrderSigs = new Set(JSON.parse(localStorage.getItem("sz_notified_order_sigs_v1") || "[]"));
-    let __szNotifiedGwIds = new Set(JSON.parse(localStorage.getItem("sz_notified_gw_ids_v1") || "[]"));
-    let __szNotifiedInbIds = new Set(JSON.parse(localStorage.getItem("sz_notified_inb_ids_v1") || "[]"));
-    let __szBaselineLoaded = false;
-
-    function requestPhoneNotificationPermission() {
-      try {
-        if ("Notification" in window && Notification.permission === "default") {
-          Notification.requestPermission().catch(() => {});
-        }
-      } catch (e) {}
-    }
-
-    function sendPhoneBrowserNotification(title, body, tagKey) {
-      try {
-        if (!("Notification" in window)) return;
-        if (Notification.permission === "granted") {
-          const n = new Notification(title || "SafeZone Gaming Store", {
-            body: body || "",
-            icon: "./SZGSLogo.png",
-            badge: "./SZGSLogo.png",
-            tag: tagKey || "safezone-noti"
-          });
-          n.onclick = function () {
-            window.focus();
-            if (__szBannerTargetView) openSubView(__szBannerTargetView);
-            n.close();
-          };
-        }
-      } catch (e) {}
-    }
-
-    function szShowInAppNoti(title, message, targetView, phoneTag) {
-      requestPhoneNotificationPermission();
-
-      const banner = document.getElementById("szInAppBanner");
-      const titleEl = document.getElementById("szInAppBannerTitle");
-      const bodyEl = document.getElementById("szInAppBannerBody");
-
-      if (banner && titleEl && bodyEl) {
-        titleEl.textContent = title || "SafeZone Gaming Store";
-        bodyEl.textContent = message || "";
-        __szBannerTargetView = targetView || "";
-        banner.classList.add("show");
-        if (__szBannerTimer) clearTimeout(__szBannerTimer);
-        __szBannerTimer = setTimeout(() => {
-          banner.classList.remove("show");
-        }, 4200);
-      } else {
-        showToast(message || title || "Notification");
-      }
-
-      sendPhoneBrowserNotification(title, message, phoneTag);
-    }
-
-    function onInAppBannerClick() {
-      const banner = document.getElementById("szInAppBanner");
-      if (banner) banner.classList.remove("show");
-      if (__szBannerTargetView) {
-        openSubView(__szBannerTargetView);
-        __szBannerTargetView = "";
-      }
-    }
-
-    function persistNotifiedSets() {
-      try {
-        localStorage.setItem("sz_notified_order_sigs_v1", JSON.stringify(Array.from(__szNotifiedOrderSigs)));
-        localStorage.setItem("sz_notified_gw_ids_v1", JSON.stringify(Array.from(__szNotifiedGwIds)));
-        localStorage.setItem("sz_notified_inb_ids_v1", JSON.stringify(Array.from(__szNotifiedInbIds)));
-      } catch (e) {}
-    }
-
     function initPreventPullToRefresh() {
       document.addEventListener("touchstart", function (e) {
         if (e.touches && e.touches.length === 1) {
@@ -2194,7 +2103,6 @@
     }
 
     function registerAccount() {
-      requestPhoneNotificationPermission();
       const name = document.getElementById("regNameInput").value.trim();
       const phone = normalizePhone(document.getElementById("regPhoneInput").value.trim());
       const pass = document.getElementById("regPassInput").value;
@@ -2241,12 +2149,10 @@
       if (document.getElementById("sheetSyncLabel")) {
         document.getElementById("sheetSyncLabel").textContent = getText("syncingMmk");
       }
-      const msg = lang === "EN" ? "Account created and signed in!" : "အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!";
-      szShowInAppNoti("SafeZone Gaming Store", msg, "profile", "sz-auth");
+      showToast(lang === "EN" ? "Account created and signed in!" : "အကောင့်ဖွင့်ပြီး ဝင်ရောက်ပြီးပါပြီ!");
     }
 
     function loginWithPassword() {
-      requestPhoneNotificationPermission();
       const phone = normalizePhone(document.getElementById("loginPhoneInput").value.trim());
       const pass = document.getElementById("loginPassInput").value;
 
@@ -2270,8 +2176,7 @@
       localStorage.setItem("sz_active_session_phone", phone);
       document.getElementById("loginPassInput").value = "";
       syncCustomerUI();
-      const msg = lang === "EN" ? "Signed in successfully!" : "Sign In အောင်မြင်ပါသည်!";
-      szShowInAppNoti("SafeZone Gaming Store", msg, "profile", "sz-auth");
+      showToast(lang === "EN" ? "Signed in successfully!" : "Sign In အောင်မြင်ပါသည်!");
     }
 
     function openForgotModal() {
@@ -2977,7 +2882,6 @@
     }
 
     async function submitOrderDirectToAdmin() {
-      requestPhoneNotificationPermission();
       if (!screenshotDataUrl) {
         showToast(lang === "EN" ? "Please upload your payment screenshot first" : "ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
         return;
@@ -3048,8 +2952,7 @@
       const fileInp = document.getElementById("ssFileInput");
       if (fileInp) fileInp.value = "";
 
-      const doneMsg = lang === "MM" ? "Order တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။" : "Order submitted to Admin!";
-      szShowInAppNoti(`Order #${orderObj.id}`, doneMsg, "history", `order-${orderObj.id}-pending`);
+      showToast(lang === "MM" ? "Order တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။" : "Order submitted to Admin!");
       openSubView("history");
     }
 
@@ -3126,7 +3029,6 @@
         if (!fbOrders || typeof fbOrders !== "object") return;
 
         let changed = false;
-        const newlyUpdated = [];
         const currentList = typeof getMyOrders === "function" ? getMyOrders(phone) : [];
         if (!Array.isArray(currentList) || !currentList.length) return;
 
@@ -3138,7 +3040,6 @@
           const nextReason = remote.rejectReason || remote.reason || "";
           if (item.status !== nextStatus || (item.rejectReason || "") !== nextReason) {
             changed = true;
-            newlyUpdated.push({ id: item.id, status: nextStatus, reason: nextReason, pkg: item.pkg });
             return {
               ...item,
               status: nextStatus,
@@ -3160,19 +3061,6 @@
             renderOrderHistory();
           }
           refreshCustomerTopBadges();
-
-          newlyUpdated.forEach(u => {
-            const sig = `${u.id}|${u.status}|${u.reason}`;
-            if (!__szNotifiedOrderSigs.has(sig)) {
-              __szNotifiedOrderSigs.add(sig);
-              persistNotifiedSets();
-              const title = `Order #${u.id} · ${u.status}`;
-              const body = u.reason
-                ? `${u.pkg || ""} (${u.status}) - ${u.reason}`
-                : (lang === "EN" ? `${u.pkg || "Order"} status is now ${u.status}.` : `${u.pkg || "Order"} အခြေအနေမှာ ${u.status} ဖြစ်ပါသည်။`);
-              szShowInAppNoti(title, body, "history", `order-${u.id}-${u.status}`);
-            }
-          });
         }
       } catch (err) {}
     }
@@ -3456,35 +3344,6 @@
       setNotiBadge("inboxNotiBadge", unreadInbCount);
 
       syncMenuNotiPills(unreadOrderCount, unreadGwCount, unreadInbCount);
-
-      if (!__szBaselineLoaded) {
-        gwItems.forEach((item, idx) => __szNotifiedGwIds.add(getGiveawayItemId(item, idx)));
-        inbItems.forEach((item, idx) => __szNotifiedInbIds.add(getInboxItemId(item, idx)));
-        persistNotifiedSets();
-        __szBaselineLoaded = true;
-        return;
-      }
-
-      gwItems.forEach((item, idx) => {
-        const gid = getGiveawayItemId(item, idx);
-        if (!__szNotifiedGwIds.has(gid) && !seenGw.has(gid)) {
-          __szNotifiedGwIds.add(gid);
-          persistNotifiedSets();
-          const gTitle = item.title || item.name || item.prize || "New Giveaway";
-          szShowInAppNoti("🎁 Giveaway Alert", String(gTitle), "giveaway", `gw-${gid}`);
-        }
-      });
-
-      inbItems.forEach((item, idx) => {
-        const iid = getInboxItemId(item, idx);
-        if (!__szNotifiedInbIds.has(iid) && !seenInb.has(iid)) {
-          __szNotifiedInbIds.add(iid);
-          persistNotifiedSets();
-          const iTitle = item.title || item.subject || item.header || "New Notification";
-          const iBody = item.message || item.body || item.text || item.desc || "";
-          szShowInAppNoti(`🔔 ${iTitle}`, String(iBody || iTitle), "notifications", `inb-${iid}`);
-        }
-      });
     }
 
     function attachSubViewSeenHooks() {

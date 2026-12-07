@@ -1438,7 +1438,7 @@
           <img id="ssPreviewImg" class="ss-preview" alt="Receipt Preview" />
         </div>
 
-        <button type="button" id="confirmOrderBtnEl" class="confirm-btn" onclick="submitOrderDirectToAdmin()" data-i18n="confirmOrderBtn">Confirm Order</button>
+        <button type="button" class="confirm-btn" onclick="submitOrderDirectToAdmin()" data-i18n="confirmOrderBtn">Confirm Order</button>
       </div>
     </div>
 
@@ -1998,9 +1998,8 @@
     let newsReadingPause = false;
     let newsAutoTimer = null;
     let ptrStartY = 0;
-    let isSubmittingOrder = false;
 
-    // ==================== WORKING NOTIFICATIONS (PERMISSION + IN-APP + PHONE/BROWSER) ====================
+    // ==================== MULTI-CHANNEL NOTIFICATIONS (IN-APP + PHONE/BROWSER) ====================
     let __szBannerTargetView = "";
     let __szBannerTimer = null;
     let __szNotifiedOrderSigs = new Set(JSON.parse(localStorage.getItem("sz_notified_order_sigs_v1") || "[]"));
@@ -2008,18 +2007,15 @@
     let __szNotifiedInbIds = new Set(JSON.parse(localStorage.getItem("sz_notified_inb_ids_v1") || "[]"));
     let __szBaselineLoaded = false;
 
-    async function szRequestNotificationPermission() {
+    function requestPhoneNotificationPermission() {
       try {
-        if (!("Notification" in window)) return "unsupported";
-        if (Notification.permission === "granted") return "granted";
-        if (Notification.permission === "denied") return "denied";
-        return await Notification.requestPermission();
-      } catch (e) {
-        return "default";
-      }
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {});
+        }
+      } catch (e) {}
     }
 
-    function szTriggerPhoneNotification(title, body, tagKey) {
+    function sendPhoneBrowserNotification(title, body, tagKey) {
       try {
         if (!("Notification" in window)) return;
         if (Notification.permission === "granted") {
@@ -2027,21 +2023,19 @@
             body: body || "",
             icon: "./SZGSLogo.png",
             badge: "./SZGSLogo.png",
-            tag: tagKey || "sz-noti-" + Date.now()
+            tag: tagKey || "safezone-noti"
           });
           n.onclick = function () {
             window.focus();
-            if (__szBannerTargetView) {
-              navigateToHistoryOrView(__szBannerTargetView);
-            }
+            if (__szBannerTargetView) openSubView(__szBannerTargetView);
             n.close();
           };
         }
       } catch (e) {}
     }
 
-    function szShowInAppNoti(title, message, targetView, tagKey) {
-      szRequestNotificationPermission();
+    function szShowInAppNoti(title, message, targetView, phoneTag) {
+      requestPhoneNotificationPermission();
 
       const banner = document.getElementById("szInAppBanner");
       const titleEl = document.getElementById("szInAppBannerTitle");
@@ -2055,21 +2049,20 @@
         if (__szBannerTimer) clearTimeout(__szBannerTimer);
         __szBannerTimer = setTimeout(() => {
           banner.classList.remove("show");
-        }, 4500);
+        }, 4200);
       } else {
         showToast(message || title || "Notification");
       }
 
-      szTriggerPhoneNotification(title, message, tagKey);
+      sendPhoneBrowserNotification(title, message, phoneTag);
     }
 
     function onInAppBannerClick() {
       const banner = document.getElementById("szInAppBanner");
       if (banner) banner.classList.remove("show");
       if (__szBannerTargetView) {
-        const dest = __szBannerTargetView;
+        openSubView(__szBannerTargetView);
         __szBannerTargetView = "";
-        navigateToHistoryOrView(dest);
       }
     }
 
@@ -2201,7 +2194,7 @@
     }
 
     function registerAccount() {
-      szRequestNotificationPermission();
+      requestPhoneNotificationPermission();
       const name = document.getElementById("regNameInput").value.trim();
       const phone = normalizePhone(document.getElementById("regPhoneInput").value.trim());
       const pass = document.getElementById("regPassInput").value;
@@ -2253,7 +2246,7 @@
     }
 
     function loginWithPassword() {
-      szRequestNotificationPermission();
+      requestPhoneNotificationPermission();
       const phone = normalizePhone(document.getElementById("loginPhoneInput").value.trim());
       const pass = document.getElementById("loginPassInput").value;
 
@@ -2387,31 +2380,15 @@
     function goHome() {
       showView("view-home");
       applyGameTheme("");
-      window.scrollTo(0, 0);
-    }
-
-    function navigateToHistoryOrView(name) {
-      if (!name) return;
-      if (name === "history") {
-        applyGameTheme("");
-        showView("view-history");
-        markAllCurrentOrderStatusesSeen();
-        renderOrderHistory();
-        window.scrollTo(0, 0);
-        try {
-          history.pushState({ view: "view-history" }, "");
-        } catch (e) {}
-        return;
-      }
-      openSubView(name);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function openSubView(name) {
-      if (name === "history") {
-        navigateToHistoryOrView("history");
-        return;
-      }
       showView("view-" + name);
+      if (name === "history") {
+        markAllCurrentOrderStatusesSeen();
+        renderOrderHistory();
+      }
       if (name === "giveaway") {
         markAllGiveawaysSeen();
         renderGiveawayArea();
@@ -2421,10 +2398,8 @@
         renderInboxArea();
       }
       if (name === "profile") syncCustomerUI();
-      try {
-        history.pushState({ view: getCurrentViewName() }, "");
-      } catch (e) {}
-      window.scrollTo(0, 0);
+      history.pushState({ view: getCurrentViewName() }, "");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function openPubgServersView() {
@@ -2434,9 +2409,7 @@
       updateBuyButtonState();
       showView("view-pubg-servers");
       applyGameTheme("PUBG");
-      try {
-        history.pushState({ view: getCurrentViewName() }, "");
-      } catch (e) {}
+      history.pushState({ view: getCurrentViewName() }, "");
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -2459,9 +2432,7 @@
       } else {
         openPubgServersView();
       }
-      try {
-        history.pushState({ view: getCurrentViewName() }, "");
-      } catch (e) {}
+      history.pushState({ view: getCurrentViewName() }, "");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2496,9 +2467,7 @@
 
       renderCategoryPills();
       renderMmkPackages();
-      try {
-        history.pushState({ view: getCurrentViewName() }, "");
-      } catch (e) {}
+      history.pushState({ view: getCurrentViewName() }, "");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2930,9 +2899,7 @@
       `;
 
       selectPayMethod(paymentMethod);
-      try {
-        history.pushState({ view: getCurrentViewName() }, "");
-      } catch (e) {}
+      history.pushState({ view: getCurrentViewName() }, "");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3010,101 +2977,80 @@
     }
 
     async function submitOrderDirectToAdmin() {
-      if (isSubmittingOrder) return;
-      szRequestNotificationPermission();
-
+      requestPhoneNotificationPermission();
       if (!screenshotDataUrl) {
         showToast(lang === "EN" ? "Please upload your payment screenshot first" : "ငွေလွှဲပြေစာ Screenshot အရင်ထည့်ပါ");
         return;
       }
 
-      isSubmittingOrder = true;
-      const btn = document.getElementById("confirmOrderBtnEl");
-      if (btn) btn.disabled = true;
+      const user = getLoggedInUser();
+      const total = (selectedPkg?.mmk || 0) * (orderQty || 1);
+      const ign = document.getElementById("inpIgn")?.value.trim() || "-";
+      const idText = currentGame === "MLBB"
+        ? `${document.getElementById("inpUserId")?.value.trim() || ""} (${document.getElementById("inpZoneId")?.value.trim() || ""})`
+        : (document.getElementById("inpPubgId")?.value.trim() || "");
 
-      let orderObj = null;
-      let fbSentOk = false;
+      const nowTs = Date.now();
+      const orderObj = {
+        id: "SZ" + nowTs.toString().slice(-6),
+        ownerPhone: user ? user.phone : "",
+        buyer: user ? `${user.name} (${user.phone})` : "Guest",
+        game: currentGame,
+        server: currentServer,
+        acct: idText,
+        ign,
+        pkg: selectedPkg?.package || "",
+        qty: orderQty || 1,
+        total,
+        pay: paymentMethod,
+        screenshot: screenshotDataUrl,
+        receiptImage: screenshotDataUrl,
+        status: "Pending",
+        createdAt: nowTs,
+        updatedAt: nowTs,
+        time: new Date().toLocaleString()
+      };
 
-      try {
-        const user = getLoggedInUser();
-        const total = (selectedPkg?.mmk || 0) * (orderQty || 1);
-        const ign = document.getElementById("inpIgn")?.value.trim() || "-";
-        const idText = currentGame === "MLBB"
-          ? `${document.getElementById("inpUserId")?.value.trim() || ""} (${document.getElementById("inpZoneId")?.value.trim() || ""})`
-          : (document.getElementById("inpPubgId")?.value.trim() || "");
+      if (orderObj.ownerPhone) {
+        const list = getMyOrders(orderObj.ownerPhone);
+        list.unshift(orderObj);
+        saveMyOrders(list, orderObj.ownerPhone);
+      }
 
-        const nowTs = Date.now();
-        const orderId = "SZ" + nowTs.toString().slice(-6);
-        const fbReceiptImg = await compressReceiptImage(screenshotDataUrl, 640, 0.58);
-
-        orderObj = {
-          id: orderId,
-          ownerPhone: user ? user.phone : "",
-          buyer: user ? `${user.name} (${user.phone})` : "Guest",
-          game: currentGame,
-          server: currentServer,
-          acct: idText,
-          ign,
-          pkg: selectedPkg?.package || "",
-          qty: orderQty || 1,
-          total,
-          pay: paymentMethod,
-          screenshot: fbReceiptImg,
-          receiptImage: fbReceiptImg,
-          status: "Pending",
-          createdAt: nowTs,
-          updatedAt: nowTs,
-          time: new Date().toLocaleString()
-        };
-
-        if (orderObj.ownerPhone) {
-          const list = getMyOrders(orderObj.ownerPhone);
-          list.unshift(orderObj);
-          saveMyOrders(list, orderObj.ownerPhone);
-        }
-
-        if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 8000);
-          try {
-            const res = await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(orderObj.id)}.json`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(orderObj),
-              signal: controller.signal
-            });
-            if (res.ok) {
-              fbSentOk = true;
-            }
-          } catch (e) {
-          } finally {
-            clearTimeout(timer);
+      if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/orders/${orderObj.id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(orderObj),
+            signal: controller.signal
+          });
+          if (!res.ok) {
+            const errText = await res.text();
+            console.error("Firebase order PUT failed:", res.status, errText);
+            showToast(lang === "EN" ? `Firebase error (${res.status})` : `Firebase မတက်ပါ (${res.status})`);
           }
+        } catch (e) {
+          console.error("Firebase order network error:", e);
+          showToast(lang === "EN" ? "Saved locally (Firebase timeout/error)" : "Local မှာ သိမ်းပြီးပါပြီ (Firebase မချိတ်မိပါ)");
+        } finally {
+          clearTimeout(timer);
         }
-      } finally {
-        screenshotDataUrl = "";
-        const img = document.getElementById("ssPreviewImg");
-        if (img) img.style.display = "none";
-        const fn = document.getElementById("ssFileName");
-        if (fn) fn.textContent = "";
-        const fileInp = document.getElementById("ssFileInput");
-        if (fileInp) fileInp.value = "";
-
-        isSubmittingOrder = false;
-        if (btn) btn.disabled = false;
       }
 
-      if (orderObj) {
-        const doneMsg = fbSentOk
-          ? (lang === "MM" ? `Order #${orderObj.id} တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။` : `Order #${orderObj.id} submitted to Admin!`)
-          : (lang === "MM" ? `Order #${orderObj.id} ကို မှတ်တမ်းတွင် သိမ်းပြီးပါပြီ။` : `Order #${orderObj.id} saved to history.`);
+      screenshotDataUrl = "";
+      const img = document.getElementById("ssPreviewImg");
+      if (img) img.style.display = "none";
+      const fn = document.getElementById("ssFileName");
+      if (fn) fn.textContent = "";
+      const fileInp = document.getElementById("ssFileInput");
+      if (fileInp) fileInp.value = "";
 
-        navigateToHistoryOrView("history");
-        refreshCustomerTopBadges();
-        szShowInAppNoti("SafeZone Gaming Store", doneMsg, "history", `order-${orderObj.id}-pending`);
-      } else {
-        navigateToHistoryOrView("history");
-      }
+      const doneMsg = lang === "MM" ? "Order တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။" : "Order submitted to Admin!";
+      szShowInAppNoti(`Order #${orderObj.id}`, doneMsg, "history", `order-${orderObj.id}-pending`);
+      openSubView("history");
     }
 
     function renderOrderHistory() {
@@ -3174,7 +3120,7 @@
       if (!phone || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
 
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/orders.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
         if (!res.ok) return;
         const fbOrders = await res.json();
         if (!fbOrders || typeof fbOrders !== "object") return;
@@ -3425,8 +3371,7 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), ms);
         try {
-          const sep = url.includes("?") ? "&" : "?";
-          const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: "no-store", signal: controller.signal });
+          const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) return null;
           return await res.json();
         } catch (e) {
@@ -3855,16 +3800,13 @@
     document.addEventListener("DOMContentLoaded", function () {
       initPreventPullToRefresh();
       showView("view-home");
-      try {
-        history.replaceState({ view: "view-home" }, "");
-      } catch (e) {}
+      history.replaceState({ view: "view-home" }, "");
 
       document.body.classList.toggle("light-mode", themeMode === "light");
       applyLanguageUI();
       syncCustomerUI();
       startNewsAutoSlide();
       loadSheetPrices();
-      szRequestNotificationPermission();
     });
 
     window.addEventListener("popstate", function (e) {
@@ -3878,17 +3820,13 @@
       const viewId = (e.state && e.state.view) || "view-home";
 
       if (currentView === "view-home" && viewId === "view-home") {
-        try {
-          history.pushState({ view: "view-home" }, "");
-        } catch (err) {}
+        history.pushState({ view: "view-home" }, "");
         return;
       }
 
       showView(viewId);
       if (viewId === "view-home") {
-        try {
-          history.pushState({ view: "view-home" }, "");
-        } catch (err) {}
+        history.pushState({ view: "view-home" }, "");
       }
     });
   </script>

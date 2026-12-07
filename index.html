@@ -3180,15 +3180,30 @@ function markAllGiveawaysSeen() {
   setNotiBadge("giveawayNotiBadge", 0);
 }
 
-// အသိပေး (Notifications / Inbox) ဝင်ကြည့်ပြီးချိန် ခေါ်ရန်
+function getInboxUniqueKey(item, idx = 0) {
+  const baseId = String(
+    (item && (item.id || item.notiId || item._k)) ||
+    `${(item && item._sourcePath) || "inbox"}_${idx}`
+  );
+  const stamp = String(
+    (item && (item.updatedAt || item.createdAt || item.title || item.body || item.message)) || ""
+  );
+  return `${baseId}::${stamp}`;
+}
+
+// အသိပေး (Notifications / Inbox) ဝင်ကြည့်ပြီးချိန် ဖျက်ရန်
 function markAllInboxSeen() {
+  if (typeof readSeenIds !== "function" || typeof writeSeenIds !== "function") return;
+  const list = Array.isArray(window.__szLatestInbox) ? window.__szLatestInbox : [];
   const seen = new Set(readSeenIds("inbox"));
-  __latestInboxItems.forEach((item, idx) => {
-    seen.add(getInboxItemId(item, idx));
+  list.forEach((item, idx) => {
+    seen.add(getInboxUniqueKey(item, idx));
+    if (typeof getInboxItemId === "function") seen.add(getInboxItemId(item, idx));
   });
   writeSeenIds("inbox", Array.from(seen));
-  setNotiBadge("inboxNotiBadge", 0);
+  if (typeof setNotiBadge === "function") setNotiBadge("inboxNotiBadge", 0);
 }
+    
 
 async function refreshCustomerTopBadges() {
   const phone = getNotiUserKey();
@@ -3226,24 +3241,19 @@ async function refreshCustomerTopBadges() {
   const seenGw = new Set(readSeenIds("giveaways"));
   const unreadGwCount = gwItems.filter((item, idx) => !seenGw.has(getGiveawayItemId(item, idx))).length;
   setNotiBadge("giveawayNotiBadge", unreadGwCount);
-
-  // 3) အသိပေး: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ notification အသစ်များသာ
-  let inbItems = [];
-  try {
-    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-      const res = await fetch(`${FIREBASE_DB_URL}/notifications.json`);
-      if (res.ok) inbItems = extractItemsList(await res.json());
-    }
-  } catch (e) {}
-  if (!inbItems.length && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications)) {
-    inbItems = extractItemsList(adminNotifications);
+  // 3) အသိပေး: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ notification / maintenance အသစ်များသာ
+  if (typeof window.loadAllInboxAndMaintenanceItems === "function") {
+    const inbItems = await window.loadAllInboxAndMaintenanceItems();
+    window.__szLatestInbox = Array.isArray(inbItems) ? inbItems : [];
+    const seenInb = new Set(readSeenIds("inbox"));
+    const unreadInbCount = window.__szLatestInbox.filter((item, idx) => {
+      const k1 = getInboxUniqueKey(item, idx);
+      const k2 = typeof getInboxItemId === "function" ? getInboxItemId(item, idx) : k1;
+      return !seenInb.has(k1) && !seenInb.has(k2);
+    }).length;
+    setNotiBadge("inboxNotiBadge", unreadInbCount);
   }
-  __latestInboxItems = inbItems;
-  const seenInb = new Set(readSeenIds("inbox"));
-  const unreadInbCount = inbItems.filter((item, idx) => !seenInb.has(getInboxItemId(item, idx))).length;
-  setNotiBadge("inboxNotiBadge", unreadInbCount);
-}
-
+  
 // ဝင်ကြည့်ပြီးတာနဲ့ badge ပျောက်သွားအောင် openSubView ကို အလိုအလျောက် ချိတ်ပေးခြင်း
 function attachSubViewSeenHooks() {
   if (typeof openSubView === "function" && !openSubView.__szNotiHooked) {

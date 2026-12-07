@@ -2013,8 +2013,7 @@
         if (!("Notification" in window)) return "unsupported";
         if (Notification.permission === "granted") return "granted";
         if (Notification.permission === "denied") return "denied";
-        const perm = await Notification.requestPermission();
-        return perm;
+        return await Notification.requestPermission();
       } catch (e) {
         return "default";
       }
@@ -2033,7 +2032,7 @@
           n.onclick = function () {
             window.focus();
             if (__szBannerTargetView) {
-              openSubView(__szBannerTargetView);
+              navigateToHistoryOrView(__szBannerTargetView);
             }
             n.close();
           };
@@ -2056,7 +2055,7 @@
         if (__szBannerTimer) clearTimeout(__szBannerTimer);
         __szBannerTimer = setTimeout(() => {
           banner.classList.remove("show");
-        }, 4200);
+        }, 4500);
       } else {
         showToast(message || title || "Notification");
       }
@@ -2068,8 +2067,9 @@
       const banner = document.getElementById("szInAppBanner");
       if (banner) banner.classList.remove("show");
       if (__szBannerTargetView) {
-        openSubView(__szBannerTargetView);
+        const dest = __szBannerTargetView;
         __szBannerTargetView = "";
+        navigateToHistoryOrView(dest);
       }
     }
 
@@ -2387,15 +2387,31 @@
     function goHome() {
       showView("view-home");
       applyGameTheme("");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo(0, 0);
+    }
+
+    function navigateToHistoryOrView(name) {
+      if (!name) return;
+      if (name === "history") {
+        applyGameTheme("");
+        showView("view-history");
+        markAllCurrentOrderStatusesSeen();
+        renderOrderHistory();
+        window.scrollTo(0, 0);
+        try {
+          history.pushState({ view: "view-history" }, "");
+        } catch (e) {}
+        return;
+      }
+      openSubView(name);
     }
 
     function openSubView(name) {
-      showView("view-" + name);
       if (name === "history") {
-        markAllCurrentOrderStatusesSeen();
-        renderOrderHistory();
+        navigateToHistoryOrView("history");
+        return;
       }
+      showView("view-" + name);
       if (name === "giveaway") {
         markAllGiveawaysSeen();
         renderGiveawayArea();
@@ -2408,7 +2424,7 @@
       try {
         history.pushState({ view: getCurrentViewName() }, "");
       } catch (e) {}
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo(0, 0);
     }
 
     function openPubgServersView() {
@@ -3006,86 +3022,89 @@
       const btn = document.getElementById("confirmOrderBtnEl");
       if (btn) btn.disabled = true;
 
-      const user = getLoggedInUser();
-      const total = (selectedPkg?.mmk || 0) * (orderQty || 1);
-      const ign = document.getElementById("inpIgn")?.value.trim() || "-";
-      const idText = currentGame === "MLBB"
-        ? `${document.getElementById("inpUserId")?.value.trim() || ""} (${document.getElementById("inpZoneId")?.value.trim() || ""})`
-        : (document.getElementById("inpPubgId")?.value.trim() || "");
-
-      const nowTs = Date.now();
-      const orderId = "SZ" + nowTs.toString().slice(-6);
-      const fbReceiptImg = await compressReceiptImage(screenshotDataUrl, 640, 0.58);
-
-      const orderObj = {
-        id: orderId,
-        ownerPhone: user ? user.phone : "",
-        buyer: user ? `${user.name} (${user.phone})` : "Guest",
-        game: currentGame,
-        server: currentServer,
-        acct: idText,
-        ign,
-        pkg: selectedPkg?.package || "",
-        qty: orderQty || 1,
-        total,
-        pay: paymentMethod,
-        screenshot: fbReceiptImg,
-        receiptImage: fbReceiptImg,
-        status: "Pending",
-        createdAt: nowTs,
-        updatedAt: nowTs,
-        time: new Date().toLocaleString()
-      };
-
-      if (orderObj.ownerPhone) {
-        const list = getMyOrders(orderObj.ownerPhone);
-        list.unshift(orderObj);
-        saveMyOrders(list, orderObj.ownerPhone);
-      }
-
+      let orderObj = null;
       let fbSentOk = false;
-      if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8000);
-        try {
-          const res = await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(orderObj.id)}.json`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(orderObj),
-            signal: controller.signal
-          });
-          if (res.ok) {
-            fbSentOk = true;
-          } else {
-            const errText = await res.text();
-            console.error("Firebase order PUT failed:", res.status, errText);
-            showToast(lang === "EN" ? `Firebase error (${res.status})` : `Firebase မတက်ပါ (${res.status})`);
-          }
-        } catch (e) {
-          console.error("Firebase order network error:", e);
-          showToast(lang === "EN" ? "Saved locally (Firebase timeout/error)" : "Local မှာ သိမ်းပြီးပါပြီ (Firebase မချိတ်မိပါ)");
-        } finally {
-          clearTimeout(timer);
+
+      try {
+        const user = getLoggedInUser();
+        const total = (selectedPkg?.mmk || 0) * (orderQty || 1);
+        const ign = document.getElementById("inpIgn")?.value.trim() || "-";
+        const idText = currentGame === "MLBB"
+          ? `${document.getElementById("inpUserId")?.value.trim() || ""} (${document.getElementById("inpZoneId")?.value.trim() || ""})`
+          : (document.getElementById("inpPubgId")?.value.trim() || "");
+
+        const nowTs = Date.now();
+        const orderId = "SZ" + nowTs.toString().slice(-6);
+        const fbReceiptImg = await compressReceiptImage(screenshotDataUrl, 640, 0.58);
+
+        orderObj = {
+          id: orderId,
+          ownerPhone: user ? user.phone : "",
+          buyer: user ? `${user.name} (${user.phone})` : "Guest",
+          game: currentGame,
+          server: currentServer,
+          acct: idText,
+          ign,
+          pkg: selectedPkg?.package || "",
+          qty: orderQty || 1,
+          total,
+          pay: paymentMethod,
+          screenshot: fbReceiptImg,
+          receiptImage: fbReceiptImg,
+          status: "Pending",
+          createdAt: nowTs,
+          updatedAt: nowTs,
+          time: new Date().toLocaleString()
+        };
+
+        if (orderObj.ownerPhone) {
+          const list = getMyOrders(orderObj.ownerPhone);
+          list.unshift(orderObj);
+          saveMyOrders(list, orderObj.ownerPhone);
         }
+
+        if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          try {
+            const res = await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(orderObj.id)}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(orderObj),
+              signal: controller.signal
+            });
+            if (res.ok) {
+              fbSentOk = true;
+            }
+          } catch (e) {
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+      } finally {
+        screenshotDataUrl = "";
+        const img = document.getElementById("ssPreviewImg");
+        if (img) img.style.display = "none";
+        const fn = document.getElementById("ssFileName");
+        if (fn) fn.textContent = "";
+        const fileInp = document.getElementById("ssFileInput");
+        if (fileInp) fileInp.value = "";
+
+        isSubmittingOrder = false;
+        if (btn) btn.disabled = false;
       }
 
-      screenshotDataUrl = "";
-      const img = document.getElementById("ssPreviewImg");
-      if (img) img.style.display = "none";
-      const fn = document.getElementById("ssFileName");
-      if (fn) fn.textContent = "";
-      const fileInp = document.getElementById("ssFileInput");
-      if (fileInp) fileInp.value = "";
+      if (orderObj) {
+        const doneMsg = fbSentOk
+          ? (lang === "MM" ? `Order #${orderObj.id} တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။` : `Order #${orderObj.id} submitted to Admin!`)
+          : (lang === "MM" ? `Order #${orderObj.id} ကို မှတ်တမ်းတွင် သိမ်းပြီးပါပြီ။` : `Order #${orderObj.id} saved to history.`);
 
-      isSubmittingOrder = false;
-      if (btn) btn.disabled = false;
-
-      const doneMsg = fbSentOk
-        ? (lang === "MM" ? `Order #${orderObj.id} တင်ပြီးပါပြီ! Admin ထံ ရောက်ရှိပါပြီ။` : `Order #${orderObj.id} submitted to Admin!`)
-        : (lang === "MM" ? `Order #${orderObj.id} ကို မှတ်တမ်းတွင် သိမ်းပြီးပါပြီ။` : `Order #${orderObj.id} saved to history.`);
-
-      szShowInAppNoti("SafeZone Gaming Store", doneMsg, "history", `order-${orderObj.id}-pending`);
-      openSubView("history");
+        navigateToHistoryOrView("history");
+        refreshCustomerTopBadges();
+        szShowInAppNoti("SafeZone Gaming Store", doneMsg, "history", `order-${orderObj.id}-pending`);
+      } else {
+        navigateToHistoryOrView("history");
+      }
     }
 
     function renderOrderHistory() {
@@ -3155,7 +3174,7 @@
       if (!phone || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
 
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
+        const res = await fetch(`${FIREBASE_DB_URL}/orders.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
         const fbOrders = await res.json();
         if (!fbOrders || typeof fbOrders !== "object") return;
@@ -3406,7 +3425,8 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), ms);
         try {
-          const res = await fetch(url, { signal: controller.signal });
+          const sep = url.includes("?") ? "&" : "?";
+          const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: "no-store", signal: controller.signal });
           if (!res.ok) return null;
           return await res.json();
         } catch (e) {

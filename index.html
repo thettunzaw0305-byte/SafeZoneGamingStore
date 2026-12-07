@@ -1751,11 +1751,7 @@
   </div>
 
   <script>
-window.addEventListener("error", function (e) {
-  alert("JS Error: " + e.message + " | Line: " + e.lineno);
-});
-    
-    
+
     const FIREBASE_DB_URL = "https://safezone-store-default-rtdb.asia-southeast1.firebasedatabase.app";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
     const TG_USERNAME = window.TG_USERNAME || "safezonegamingofficial";
@@ -3721,9 +3717,17 @@ async function renderInboxArea() {
         history.pushState({ view: "view-home" }, "");
       }
     });
-    
+   
+    window.addEventListener("error", function (e) {
+  alert("Error: " + e.message + " | Line: " + e.lineno);
+});
+window.addEventListener("unhandledrejection", function (e) {
+  alert("Promise Error: " + (e.reason && e.reason.message ? e.reason.message : e.reason));
+});
     
     
   </script>
+  
+  
 </body>
 </html>

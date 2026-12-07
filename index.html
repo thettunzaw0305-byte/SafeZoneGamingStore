@@ -3340,30 +3340,66 @@ if (typeof window.fetchJsonWithTimeout !== "function") {
   };
 }
 
-if (typeof window.loadAllInboxAndMaintenanceItems !== "function") {
-  window.loadAllInboxAndMaintenanceItems = async function () {
-    let combined = [];
-    if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL && typeof extractItemsList === "function") {
-      const paths = ["notifications", "maintenance", "serverMaintenance", "alerts"];
-      const results = await Promise.all(
-        paths.map(p => window.fetchJsonWithTimeout(`${FIREBASE_DB_URL}/${p}.json`, 2500))
-      );
-      results.forEach((data, pIdx) => {
-        const list = extractItemsList(data).map((item, i) => ({
-          ...item,
-          _sourcePath: paths[pIdx],
-          id: item.id || item.notiId || `${paths[pIdx]}_${item._k || i}`
-        }));
-        combined = combined.concat(list);
-      });
+function normalizeInboxPayload(raw, sourcePath) {
+  if (!raw) return [];
+  if (typeof extractItemsList === "function") {
+    const parsed = extractItemsList(raw);
+    if (Array.isArray(parsed) && parsed.length) {
+      return parsed.map((item, idx) => ({
+        ...item,
+        _sourcePath: item._sourcePath || sourcePath,
+        id: item.id || item.notiId || `${sourcePath}_${item._k || idx}`
+      }));
     }
-
-    if (!combined.length && typeof adminNotifications !== "undefined" && Array.isArray(adminNotifications) && typeof extractItemsList === "function") {
-      combined = extractItemsList(adminNotifications);
-    }
-    return combined;
-  };
+  }
+  if (Array.isArray(raw)) {
+    return raw
+      .map((item, idx) => {
+        if (!item) return null;
+        if (typeof item === "string") {
+          return { _sourcePath: sourcePath, id: `${sourcePath}_${idx}`, title: item, message: item };
+        }
+        return { ...item, _sourcePath: item._sourcePath || sourcePath, id: item.id || item.notiId || `${sourcePath}_${idx}` };
+      })
+      .filter(Boolean);
+  }
+  if (typeof raw === "object") {
+    if (Array.isArray(raw.items)) return normalizeInboxPayload(raw.items, sourcePath);
+    return Object.entries(raw)
+      .map(([k, v], idx) => {
+        if (!v) return null;
+        if (typeof v === "string") {
+          return { _sourcePath: sourcePath, _k: k, id: `${sourcePath}_${k || idx}`, title: v, message: v };
+        }
+        return { ...v, _sourcePath: v._sourcePath || sourcePath, _k: k, id: v.id || v.notiId || `${sourcePath}_${k || idx}` };
+      })
+      .filter(Boolean);
+  }
+  return [];
 }
+
+window.loadAllInboxAndMaintenanceItems = async function () {
+  let combined = [];
+
+  if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+    const baseUrl = String(FIREBASE_DB_URL).replace(/\/+$/, "");
+    const paths = ["inboxNotices", "notifications", "maintenance", "serverMaintenance", "alerts", "inbox"];
+    const results = await Promise.all(
+      paths.map(p => window.fetchJsonWithTimeout(`${baseUrl}/${p}.json`, 2500))
+    );
+    results.forEach((data, pIdx) => {
+      const list = normalizeInboxPayload(data, paths[pIdx]);
+      if (list.length) combined = combined.concat(list);
+    });
+  }
+
+  if (!combined.length && typeof adminNotifications !== "undefined" && adminNotifications) {
+    combined = normalizeInboxPayload(adminNotifications, "adminNotifications");
+  }
+
+  return combined;
+};
+    
 
 async function renderGiveawayArea() {
   const box = document.getElementById("giveawayContainer");
@@ -3457,24 +3493,23 @@ async function renderInboxArea() {
     `;
     return;
     }
-  
-
-  box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
+    box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
+    const combinedText = `${item.title || ""} ${item.body || ""} ${item.message || ""} ${item.type || ""} ${item.tag || ""}`.toLowerCase();
     const isMaint =
       item._sourcePath === "maintenance" ||
       item._sourcePath === "serverMaintenance" ||
-      String(item.type || item.category || "").toLowerCase().includes("maint");
+      combinedText.includes("maint");
     const defaultTitle = isMaint ? `Server Maintenance #${idx + 1}` : `Notice #${idx + 1}`;
     const title = item.title || item.subject || item.header || defaultTitle;
-    const msg = item.message || item.body || item.text || item.desc || item.description || item.reason || "";
-    const tagText = isMaint ? "MAINTENANCE" : "NEW";
+    const msg = item.body || item.message || item.text || item.desc || item.description || item.reason || "";
+    const tagText = item.tag || (isMaint ? "MAINTENANCE" : "NEW");
     const tagClass = isMaint ? "st-rejected" : "st-pending";
 
     return `
       <div class="order-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <strong>${isMaint ? "🛠️" : "🔔"} ${window.escapeHtmlSafe(title)}</strong>
-          <span class="status-tag ${tagClass}">${tagText}</span>
+          <span class="status-tag ${tagClass}">${window.escapeHtmlSafe(tagText)}</span>
         </div>
         ${msg ? `<div style="font-size:13px; margin-top:6px; white-space:pre-line;">${window.escapeHtmlSafe(msg)}</div>` : ""}
         ${window.renderDynamicRecordFields(item)}
@@ -3482,6 +3517,8 @@ async function renderInboxArea() {
     `;
   }).join("") + `</div>`;
 }
+
+
 
     
     

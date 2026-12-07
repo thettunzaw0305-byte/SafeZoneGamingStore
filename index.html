@@ -2700,9 +2700,6 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
     items = srvItems;
           }
       
-      
-      
-
       const uniqueMap = new Map();
       items.forEach(it => {
         const k = `${it.package.trim().toLowerCase()}::${it.mmk}`;
@@ -3373,13 +3370,9 @@ async function renderGiveawayArea() {
   }).join("") + `</div>`;
 }
   
-async function fetchJsonWithTimeout(url, ms = 2500) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), ms);
-  try {
-
-    window.__szLatestGiveaways = window.__szLatestGiveaways || [];
+window.__szLatestGiveaways = window.__szLatestGiveaways || [];
 window.__szLatestInbox = window.__szLatestInbox || [];
+  
 
 function escapeHtmlSafe(val) {
   return String(val ?? "")
@@ -3718,13 +3711,7 @@ async function renderInboxArea() {
       }
     });
    
-    window.addEventListener("error", function (e) {
-  alert("Error: " + e.message + " | Line: " + e.lineno);
-});
-window.addEventListener("unhandledrejection", function (e) {
-  alert("Promise Error: " + (e.reason && e.reason.message ? e.reason.message : e.reason));
-});
-    
+
     
   </script>
   

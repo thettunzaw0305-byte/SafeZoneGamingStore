@@ -2973,81 +2973,115 @@ if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming S
   openSubView("history");
     }
     
+function renderOrderHistory() {
+  const box = document.getElementById("orderHistoryContainer");
+  const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
 
-    function renderOrderHistory() {
-      const box = document.getElementById("orderHistoryContainer");
-      const user = getLoggedInUser();
+  if (!user) {
+    document.getElementById("historyPageTitle").textContent = lang === "EN"
+      ? "Order History · Sign In Required"
+      : "Order History · Sign In လိုအပ်ပါသည်";
+    box.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:38px; margin-bottom:10px;">🔒</div>
+        <div style="margin-bottom:14px;">${getText("signInRequiredMsg")}</div>
+        <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">${getText("goAuthBtn")}</button>
+      </div>
+    `;
+    return;
+  }
 
-      if (!user) {
-        document.getElementById("historyPageTitle").textContent = lang === "EN"
-          ? "Order History · Sign In Required"
-          : "Order History · Sign In လိုအပ်ပါသည်";
-        box.innerHTML = `
-          <div class="empty-state">
-            <div style="font-size:38px; margin-bottom:10px;">🔒</div>
-            <div style="margin-bottom:14px;">${getText("signInRequiredMsg")}</div>
-            <button type="button" class="confirm-btn" style="max-width:220px;" onclick="openSubView('profile')">${getText("goAuthBtn")}</button>
-          </div>
-        `;
-        return;
+  const myOrders = typeof getMyOrders === "function" ? getMyOrders(user.phone) : [];
+  document.getElementById("historyPageTitle").textContent = `${getText("historyTitle")} · ${user.phone}`;
+
+  if (!myOrders.length) {
+    box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🧾</div><div>${getText("noOrders")}</div></div>`;
+    return;
+  }
+
+  box.innerHTML = `<div class="customer-locked-list">` + myOrders.map(o => {
+    const rawStatus = String(o.status || "Pending");
+    const lowerStatus = rawStatus.toLowerCase();
+    const stClass = lowerStatus === "confirmed"
+      ? "st-done"
+      : (lowerStatus === "rejected" ? "st-rejected" : "st-pending");
+    const reasonText = o.rejectReason || o.reason || "";
+
+    return `
+      <div class="order-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>#${o.id} · ${o.game}</strong>
+          <span class="status-tag ${stClass}">${rawStatus}</span>
+        </div>
+        <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
+        ${reasonText ? `<div style="font-size:12px; color:#ff6b8b; margin-top:4px;">Reason: ${reasonText}</div>` : ""}
+      </div>
+    `;
+  }).join("") + `</div>`;
+}
+
+    let __szOrderSyncTimer = null;
+
+async function syncMyOrderStatusesFromFirebase() {
+  const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
+  const phone = user?.phone || (typeof activeSessionPhone !== "undefined" ? activeSessionPhone : "");
+  if (!phone || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
+
+  try {
+    const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
+    if (!res.ok) return;
+    const fbOrders = await res.json();
+    if (!fbOrders || typeof fbOrders !== "object") return;
+
+    let changed = false;
+    const currentList = typeof getMyOrders === "function" ? getMyOrders(phone) : [];
+    if (!Array.isArray(currentList) || !currentList.length) return;
+
+    const updatedList = currentList.map(item => {
+      const remote = fbOrders[item.id];
+      if (!remote) return item;
+
+      const nextStatus = remote.status || item.status || "Pending";
+      const nextReason = remote.rejectReason || remote.reason || "";
+      if (item.status !== nextStatus || (item.rejectReason || "") !== nextReason) {
+        changed = true;
+        return {
+          ...item,
+          status: nextStatus,
+          rejectReason: nextReason,
+          updatedAt: remote.updatedAt || Date.now()
+        };
       }
-            let __szOrderSyncTimer = null;
+      return item;
+    });
 
-    async function syncMyOrderStatusesFromFirebase() {
-      const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
-      const phone = user?.phone || (typeof activeSessionPhone !== "undefined" ? activeSessionPhone : "");
-      if (!phone || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
-
-      try {
-        const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
-        if (!res.ok) return;
-        const fbOrders = await res.json();
-        if (!fbOrders || typeof fbOrders !== "object") return;
-
-        let changed = false;
-        const currentList = typeof getMyOrders === "function" ? getMyOrders(phone) : [];
-        if (!Array.isArray(currentList) || !currentList.length) return;
-
-        const updatedList = currentList.map(item => {
-          const remote = fbOrders[item.id];
-          if (!remote) return item;
-
-          const nextStatus = remote.status || item.status || "Pending";
-          const nextReason = remote.rejectReason || "";
-          if (item.status !== nextStatus || (item.rejectReason || "") !== nextReason) {
-            changed = true;
-            return {
-              ...item,
-              status: nextStatus,
-              rejectReason: nextReason,
-              updatedAt: remote.updatedAt || Date.now()
-            };
-          }
-          return item;
-        });
-
-        if (changed) {
-          if (typeof allOrdersStore !== "undefined" && allOrdersStore && typeof allOrdersStore === "object") {
-            allOrdersStore[phone] = updatedList;
-          }
-          if (typeof saveMyOrders === "function") {
-            saveMyOrders(updatedList, phone);
-          }
-          if (typeof renderOrderHistory === "function") {
-            renderOrderHistory();
-          }
-        }
-      } catch (err) {
-        // network error ignore
+    if (changed) {
+      if (typeof allOrdersStore !== "undefined" && allOrdersStore && typeof allOrdersStore === "object") {
+        allOrdersStore[phone] = updatedList;
+      }
+      if (typeof saveMyOrders === "function") {
+        saveMyOrders(updatedList, phone);
+      }
+      if (typeof renderOrderHistory === "function") {
+        renderOrderHistory();
       }
     }
+  } catch (err) {
+    // network error ignore
+  }
+}
 
-    document.addEventListener("DOMContentLoaded", () => {
-      syncMyOrderStatusesFromFirebase();
-      if (!__szOrderSyncTimer) {
-        __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
-   }
-    });
+document.addEventListener("DOMContentLoaded", () => {
+  syncMyOrderStatusesFromFirebase();
+  if (!__szOrderSyncTimer) {
+    __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
+  }
+});
+        
+    
+  
       
       
       const myOrders = getMyOrders();

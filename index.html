@@ -375,7 +375,7 @@
       border-radius: 999px;
     }
 
-    .server-label, .server-tile-foot {
+    .server-label, .server-tile-foot, .server-tile-text {
       padding: 9px 10px;
       font-size: 12px;
       font-weight: 800;
@@ -766,13 +766,13 @@
       <div class="section-card">
         <div class="server-grid">
           <div class="server-tile" onclick="selectPubgServer('Global Server')">
-            <div class="server-tile-foot">🌐 Global UC</div>
+            <div class="server-tile-text">🌐 Global UC</div>
           </div>
           <div class="server-tile" onclick="selectPubgServer('PUBG WOW Coin')">
-            <div class="server-tile-foot">🪙 WOW Coin</div>
+            <div class="server-tile-text">🪙 WOW Coin</div>
           </div>
           <div class="server-tile" onclick="selectPubgServer('PUBG Pass')">
-            <div class="server-tile-foot">🎟️ Royale Pass</div>
+            <div class="server-tile-text">🎟️ Royale Pass</div>
           </div>
         </div>
       </div>
@@ -1413,21 +1413,12 @@
 
     function openSubView(name) {
       showView("view-" + name);
-      if (name === "history") {
-        renderOrderHistory();
-        markAllCurrentOrderStatusesSeen();
-      }
-      if (name === "giveaway") {
-        renderGiveawayArea();
-        markAllGiveawaysSeen();
-      }
-      if (name === "notifications" || name === "inbox") {
-        renderInboxArea();
-        markAllInboxSeen();
-      }
+      if (name === "history") renderOrderHistory();
+      if (name === "giveaway") renderGiveawayArea();
+      if (name === "notifications") renderInboxArea();
       if (name === "profile") syncCustomerUI();
-      history.pushState({ view: getCurrentViewName() }, "");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      history.pushState({ view: getCurrentViewName() }, "");
     }
 
     function openPubgServersView() {
@@ -1460,6 +1451,7 @@
         openPubgServersView();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
+      history.pushState({ view: getCurrentViewName() }, "");
     }
 
     function backFromPackages() {
@@ -1487,11 +1479,12 @@
       document.getElementById("pkgBannerSub").textContent = `${game} (${server}) · MMK`;
 
       const badge = document.getElementById("pkgGameLogoBadge");
-      if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" style="width:100%;height:100%;object-fit:cover;" />'; }
+      if (badge) { badge.innerHTML = '<img src="./SZGSLogo.png" alt="SafeZone Gaming Store" />'; }
 
       renderCategoryPills();
       renderMmkPackages();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      history.pushState({ view: getCurrentViewName() }, "");
     }
 
     function applyGameTheme(game) {
@@ -1646,6 +1639,7 @@
     async function loadSheetPrices() {
       const syncEl = document.getElementById("sheetSyncLabel");
 
+      // 1. Load cached MMK prices immediately so UI doesn't wait
       try {
         const cachedRaw = localStorage.getItem(MMK_CACHE_KEY);
         if (cachedRaw) {
@@ -1660,6 +1654,7 @@
         }
       } catch (e) {}
 
+      // 2. Fetch live sheet with a 4-second timeout
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 4000);
 
@@ -1764,7 +1759,7 @@
         items = items.filter(i => String(i.server || "").toLowerCase().includes(target));
       } else {
         const srvNorm = String(currentServer || "").trim().toLowerCase();
-        items = items.filter(i => {
+        const srvItems = items.filter(i => {
           const iSrv = String(i.server || "").trim().toLowerCase();
           if (!srvNorm) return true;
           if (srvNorm.includes("wow")) return iSrv.includes("wow");
@@ -1772,6 +1767,7 @@
           if (srvNorm.includes("global")) return iSrv.includes("global");
           return iSrv.includes(srvNorm);
         });
+        items = srvItems;
       }
 
       const uniqueMap = new Map();
@@ -1854,29 +1850,28 @@
     }
 
     function liveCheckAccount() {
-      const ignEl = document.getElementById("inpIgn");
+      const ign = document.getElementById("inpIgn").value.trim();
       const box = document.getElementById("accountCheckBox");
       const card = document.getElementById("playerInfoCard");
-      if (!ignEl || !box || !card) return;
-      const ign = ignEl.value.trim();
+      if (!box || !card) return;
 
       if (currentGame === "MLBB") {
         const uid = document.getElementById("inpUserId").value.trim();
         const zid = document.getElementById("inpZoneId").value.trim();
         if (/^\d{5,12}$/.test(uid) && /^\d{3,6}$/.test(zid) && ign) {
-          card.style.borderColor = "var(--green)";
+          card.classList.add("verified");
           box.innerHTML = `✓ <strong>${ign}</strong> (${currentServer}) · ID: ${uid} (${zid})`;
         } else {
-          card.style.borderColor = "var(--line)";
+          card.classList.remove("verified");
           box.textContent = uid || zid || ign ? getText("mlbbCheckHint") : getText("checkPrompt");
         }
       } else {
         const pid = document.getElementById("inpPubgId").value.trim();
         if (/^\d{7,15}$/.test(pid)) {
-          card.style.borderColor = "var(--green)";
+          card.classList.add("verified");
           box.innerHTML = `✓ <strong>${ign || "PUBG Player"}</strong> (${currentServer}) · Player ID: ${pid}`;
         } else {
-          card.style.borderColor = "var(--line)";
+          card.classList.remove("verified");
           box.textContent = pid || ign ? getText("pubgCheckHint") : getText("checkPrompt");
         }
       }
@@ -1931,21 +1926,18 @@
 
     function selectPayMethod(method) {
       paymentMethod = method;
-      const kbz = document.getElementById("payTileKBZ");
-      const wave = document.getElementById("payTileWave");
+      document.getElementById("payTileKBZ").classList.toggle("active", method === "KBZPay");
+      document.getElementById("payTileWave").classList.toggle("active", method === "WavePay");
+      const qrBox = document.getElementById("qrBoxCard");
+      qrBox.classList.toggle("wave-qr", method === "WavePay");
       const qrImg = document.getElementById("qrImg");
-      const qrHeading = document.getElementById("qrHeading");
-      if (kbz) kbz.classList.toggle("active", method === "KBZPay");
-      if (wave) wave.classList.toggle("active", method === "WavePay");
       if (qrImg) {
         qrImg.src = method === "WavePay" ? "./wavepay.qr.jpg" : "./kpay.qr.jpg";
         qrImg.alt = `${method} QR`;
       }
-      if (qrHeading) {
-        qrHeading.textContent = lang === "EN"
-          ? `Scan QR to Pay (${method})`
-          : `QR Scan ဖတ်၍ ငွေလွှဲပါ (${method})`;
-      }
+      document.getElementById("qrHeading").textContent = lang === "EN"
+        ? `Scan QR to Pay (${method})`
+        : `QR Scan ဖတ်၍ ငွေလွှဲပါ (${method})`;
     }
 
     function handleScreenshotUpload(e) {
@@ -2114,7 +2106,7 @@
       if (!phone || typeof FIREBASE_DB_URL === "undefined" || !FIREBASE_DB_URL) return;
 
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/orders.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
         if (!res.ok) return;
         const fbOrders = await res.json();
         if (!fbOrders || typeof fbOrders !== "object") return;
@@ -2157,27 +2149,26 @@
       }
     }
 
-    function setNotiBadge(elId, count) {
-      const n = Number(count) || 0;
-      const textVal = n > 99 ? "99+" : String(n);
-      const targets = [elId];
-      if (elId === "inboxNotiBadge") targets.push("menuInboxNoti");
-      if (elId === "historyNotiBadge") targets.push("menuHistoryNoti");
-      if (elId === "giveawayNotiBadge") targets.push("menuGiveawayNoti");
+    document.addEventListener("DOMContentLoaded", () => {
+      syncMyOrderStatusesFromFirebase();
+      if (!__szOrderSyncTimer) {
+        __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
+      }
+    });
 
-      targets.forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (n > 0) {
-          el.textContent = textVal;
-          el.classList.remove("hidden");
-          el.style.setProperty("display", "inline-flex", "important");
-        } else {
-          el.textContent = "0";
-          el.classList.add("hidden");
-          el.style.setProperty("display", "none", "important");
-        }
-      });
+    function setNotiBadge(elId, count) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const n = Number(count) || 0;
+      if (n > 0) {
+        el.textContent = n > 99 ? "99+" : String(n);
+        el.classList.remove("hidden");
+        el.style.setProperty("display", "inline-flex", "important");
+      } else {
+        el.textContent = "0";
+        el.classList.add("hidden");
+        el.style.setProperty("display", "none", "important");
+      }
     }
 
     function getNotiUserKey() {
@@ -2202,8 +2193,7 @@
     }
 
     let __latestGiveawayItems = [];
-    window.__szLatestGiveaways = window.__szLatestGiveaways || [];
-    window.__szLatestInbox = window.__szLatestInbox || [];
+    let __latestInboxItems = [];
 
     function extractItemsList(data) {
       if (!data) return [];
@@ -2226,17 +2216,7 @@
       return String(item?.id || item?.notiId || item?._k || `inb_${i}`);
     }
 
-    function getInboxUniqueKey(item, idx = 0) {
-      const baseId = String(
-        (item && (item.id || item.notiId || item._k)) ||
-        `${(item && item._sourcePath) || "inbox"}_${idx}`
-      );
-      const stamp = String(
-        (item && (item.updatedAt || item.createdAt || item.title || item.body || item.message)) || ""
-      );
-      return `${baseId}::${stamp}`;
-    }
-
+    // မှတ်တမ်း (Order History) ဝင်ကြည့်ပြီးချိန် ခေါ်ရန်
     function markAllCurrentOrderStatusesSeen() {
       const phone = getNotiUserKey();
       if (!phone || phone === "guest" || typeof getMyOrders !== "function") {
@@ -2256,28 +2236,137 @@
       setNotiBadge("historyNotiBadge", 0);
     }
 
+    // လက်ဆောင် (Giveaway) ဝင်ကြည့်ပြီးချိန် ခေါ်ရန်
     function markAllGiveawaysSeen() {
       const seen = new Set(readSeenIds("giveaways"));
-      const list = Array.isArray(window.__szLatestGiveaways) && window.__szLatestGiveaways.length
-        ? window.__szLatestGiveaways
-        : __latestGiveawayItems;
-      list.forEach((item, idx) => {
+      __latestGiveawayItems.forEach((item, idx) => {
         seen.add(getGiveawayItemId(item, idx));
       });
       writeSeenIds("giveaways", Array.from(seen));
       setNotiBadge("giveawayNotiBadge", 0);
     }
 
+    function getInboxUniqueKey(item, idx = 0) {
+      const baseId = String(
+        (item && (item.id || item.notiId || item._k)) ||
+        `${(item && item._sourcePath) || "inbox"}_${idx}`
+      );
+      const stamp = String(
+        (item && (item.updatedAt || item.createdAt || item.title || item.body || item.message)) || ""
+      );
+      return `${baseId}::${stamp}`;
+    }
+
+    // အသိပေး (Notifications / Inbox) ဝင်ကြည့်ပြီးချိန် ဖျက်ရန်
     function markAllInboxSeen() {
+      if (typeof readSeenIds !== "function" || typeof writeSeenIds !== "function") return;
       const list = Array.isArray(window.__szLatestInbox) ? window.__szLatestInbox : [];
       const seen = new Set(readSeenIds("inbox"));
       list.forEach((item, idx) => {
         seen.add(getInboxUniqueKey(item, idx));
-        seen.add(getInboxItemId(item, idx));
+        if (typeof getInboxItemId === "function") seen.add(getInboxItemId(item, idx));
       });
       writeSeenIds("inbox", Array.from(seen));
-      setNotiBadge("inboxNotiBadge", 0);
+      if (typeof setNotiBadge === "function") setNotiBadge("inboxNotiBadge", 0);
     }
+
+    async function refreshCustomerTopBadges() {
+      const phone = getNotiUserKey();
+
+      // 1) မှတ်တမ်း: မကြည့်ရသေးတဲ့ Confirmed / Rejected status အသစ်များသာ
+      if (phone && phone !== "guest" && typeof getMyOrders === "function") {
+        const myList = getMyOrders(phone) || [];
+        const seenOrders = new Set(readSeenIds("orders"));
+        let unreadOrderCount = 0;
+        myList.forEach(o => {
+          const st = String(o.status || "Pending");
+          const low = st.toLowerCase();
+          if (low === "confirmed" || low === "rejected") {
+            const sig = `${o.id}|${st}|${o.rejectReason || o.reason || ""}`;
+            if (!seenOrders.has(sig)) unreadOrderCount++;
+          }
+        });
+        setNotiBadge("historyNotiBadge", unreadOrderCount);
+      } else {
+        setNotiBadge("historyNotiBadge", 0);
+      }
+
+      // 2) လက်ဆောင်: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ giveaway အသစ်များသာ
+      let gwItems = [];
+      try {
+        if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
+          const res = await fetch(`${FIREBASE_DB_URL}/giveaways.json`);
+          if (res.ok) gwItems = extractItemsList(await res.json());
+        }
+      } catch (e) {}
+      if (!gwItems.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways)) {
+        gwItems = extractItemsList(adminGiveaways);
+      }
+      __latestGiveawayItems = gwItems;
+      const seenGw = new Set(readSeenIds("giveaways"));
+      const unreadGwCount = gwItems.filter((item, idx) => !seenGw.has(getGiveawayItemId(item, idx))).length;
+      setNotiBadge("giveawayNotiBadge", unreadGwCount);
+
+      // 3) အသိပေး: Admin ထပ်တင်ထားတဲ့ မကြည့်ရသေးတဲ့ notification / maintenance အသစ်များသာ
+      if (typeof window.loadAllInboxAndMaintenanceItems === "function") {
+        const inbItems = await window.loadAllInboxAndMaintenanceItems();
+        window.__szLatestInbox = Array.isArray(inbItems) ? inbItems : [];
+        const seenInb = new Set(readSeenIds("inbox"));
+        const unreadInbCount = window.__szLatestInbox.filter((item, idx) => {
+          const k1 = getInboxUniqueKey(item, idx);
+          const k2 = typeof getInboxItemId === "function" ? getInboxItemId(item, idx) : k1;
+          return !seenInb.has(k1) && !seenInb.has(k2);
+        }).length;
+        setNotiBadge("inboxNotiBadge", unreadInbCount);
+      }
+    }
+
+    // ဝင်ကြည့်ပြီးတာနဲ့ badge ပျောက်သွားအောင် openSubView ကို အလိုအလျောက် ချိတ်ပေးခြင်း
+    function attachSubViewSeenHooks() {
+      if (typeof openSubView === "function" && !openSubView.__szNotiHooked) {
+        const origOpenSubView = openSubView;
+        openSubView = function(viewName, ...args) {
+          const res = origOpenSubView.apply(this, [viewName, ...args]);
+          if (viewName === "history") markAllCurrentOrderStatusesSeen();
+          if (viewName === "giveaway") markAllGiveawaysSeen();
+          if (viewName === "notifications" || viewName === "inbox") markAllInboxSeen();
+          return res;
+        };
+        openSubView.__szNotiHooked = true;
+      }
+    }
+
+    // Button onclick တွေမှာ openSubView ခေါ်နေရင်လည်း ဝင်ကြည့်ပြီးတာနဲ့ badge ပျောက်စေရန်
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("[onclick]");
+      if (!target) return;
+      const oc = target.getAttribute("onclick") || "";
+      if (oc.includes("'history'") || oc.includes('"history"')) {
+        setTimeout(markAllCurrentOrderStatusesSeen, 100);
+      } else if (oc.includes("'giveaway'") || oc.includes('"giveaway"')) {
+        setTimeout(markAllGiveawaysSeen, 100);
+      } else if (oc.includes("'notifications'") || oc.includes('"notifications"') || oc.includes("'inbox'") || oc.includes('"inbox"')) {
+        setTimeout(markAllInboxSeen, 100);
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      attachSubViewSeenHooks();
+      refreshCustomerTopBadges();
+    });
+
+    window.addEventListener("load", () => {
+      attachSubViewSeenHooks();
+      refreshCustomerTopBadges();
+    });
+
+    setInterval(() => {
+      attachSubViewSeenHooks();
+      refreshCustomerTopBadges();
+    }, 3000);
+
+    window.__szLatestGiveaways = window.__szLatestGiveaways || [];
+    window.__szLatestInbox = window.__szLatestInbox || [];
 
     if (typeof window.escapeHtmlSafe !== "function") {
       window.escapeHtmlSafe = function (val) {
@@ -2294,14 +2383,16 @@
         if (!item || typeof item !== "object") {
           return `<div style="font-size:13px; margin-top:4px;">${window.escapeHtmlSafe(item)}</div>`;
         }
-        const skipKeys = new Set(["_k", "_sourcePath", "id", "giveawayId", "notiId", "seen", "read", "title", "subject", "header", "body", "message", "text", "desc", "description", "tag"]);
+        const skipKeys = new Set(["_k", "_sourcePath", "id", "giveawayId", "notiId", "seen", "read"]);
         const entries = Object.entries(item).filter(([k, v]) => {
           if (skipKeys.has(k)) return false;
           if (v === null || v === undefined || v === "") return false;
           return true;
         });
 
-        if (!entries.length) return "";
+        if (!entries.length) {
+          return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${window.escapeHtmlSafe(item.id || item._k || "-")}</div>`;
+        }
 
         return entries.map(([k, v]) => {
           const label = window.escapeHtmlSafe(k);
@@ -2316,10 +2407,7 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), ms);
         try {
-          const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`, {
-            cache: "no-store",
-            signal: controller.signal
-          });
+          const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) return null;
           return await res.json();
         } catch (e) {
@@ -2381,24 +2469,6 @@
           const list = normalizeInboxPayload(data, paths[pIdx]);
           if (list.length) combined = combined.concat(list);
         });
-
-        const annData = await window.fetchJsonWithTimeout(`${baseUrl}/announcements.json`, 2500);
-        if (annData && typeof annData === "object") {
-          if (annData.ticker) {
-            const tickerEl = document.getElementById("tickerText");
-            if (tickerEl) tickerEl.textContent = annData.ticker;
-          }
-          if (annData.noticeTitle || annData.noticeBody) {
-            combined.unshift({
-              id: "announcement_service_notice",
-              _sourcePath: "announcements",
-              title: annData.noticeTitle || "⚡ Service Notice",
-              body: annData.noticeBody || "",
-              tag: "NOTICE",
-              updatedAt: annData.updatedAt || 0
-            });
-          }
-        }
       }
 
       if (!combined.length && typeof adminNotifications !== "undefined" && adminNotifications) {
@@ -2408,93 +2478,22 @@
       return combined;
     };
 
-    async function refreshCustomerTopBadges() {
-      const phone = getNotiUserKey();
-
-      if (phone && phone !== "guest" && typeof getMyOrders === "function") {
-        const myList = getMyOrders(phone) || [];
-        const seenOrders = new Set(readSeenIds("orders"));
-        let unreadOrderCount = 0;
-        myList.forEach(o => {
-          const st = String(o.status || "Pending");
-          const low = st.toLowerCase();
-          if (low === "confirmed" || low === "rejected") {
-            const sig = `${o.id}|${st}|${o.rejectReason || o.reason || ""}`;
-            if (!seenOrders.has(sig)) unreadOrderCount++;
-          }
-        });
-        setNotiBadge("historyNotiBadge", unreadOrderCount);
-      } else {
-        setNotiBadge("historyNotiBadge", 0);
-      }
-
-      let gwItems = [];
-      try {
-        if (typeof FIREBASE_DB_URL !== "undefined" && FIREBASE_DB_URL) {
-          const data = await window.fetchJsonWithTimeout(`${FIREBASE_DB_URL}/giveaways.json`, 2500);
-          if (data && typeof extractItemsList === "function") gwItems = extractItemsList(data);
-        }
-      } catch (e) {}
-      if (!gwItems.length && typeof adminGiveaways !== "undefined" && Array.isArray(adminGiveaways)) {
-        gwItems = extractItemsList(adminGiveaways);
-      }
-      __latestGiveawayItems = gwItems;
-      window.__szLatestGiveaways = gwItems;
-      const seenGw = new Set(readSeenIds("giveaways"));
-      const unreadGwCount = gwItems.filter((item, idx) => !seenGw.has(getGiveawayItemId(item, idx))).length;
-      setNotiBadge("giveawayNotiBadge", unreadGwCount);
-
-      if (typeof window.loadAllInboxAndMaintenanceItems === "function") {
-        const inbItems = await window.loadAllInboxAndMaintenanceItems();
-        window.__szLatestInbox = Array.isArray(inbItems) ? inbItems : [];
-        const inboxViewEl = document.getElementById("view-notifications") || document.getElementById("view-inbox");
-        const isViewingInbox = inboxViewEl && !inboxViewEl.classList.contains("hidden");
-        if (isViewingInbox) {
-          markAllInboxSeen();
-        } else {
-          const seenInb = new Set(readSeenIds("inbox"));
-          const unreadInbCount = window.__szLatestInbox.filter((item, idx) => {
-            const k1 = getInboxUniqueKey(item, idx);
-            const k2 = getInboxItemId(item, idx);
-            return !seenInb.has(k1) && !seenInb.has(k2);
-          }).length;
-          setNotiBadge("inboxNotiBadge", unreadInbCount);
-        }
-      }
-    }
-
-    function attachSubViewSeenHooks() {
-      if (typeof openSubView === "function" && !openSubView.__szNotiHooked) {
-        const origOpenSubView = openSubView;
-        openSubView = function (viewName, ...args) {
-          const res = origOpenSubView.apply(this, [viewName, ...args]);
-          if (viewName === "history") markAllCurrentOrderStatusesSeen();
-          if (viewName === "giveaway") markAllGiveawaysSeen();
-          if (viewName === "notifications" || viewName === "inbox") markAllInboxSeen();
-          return res;
-        };
-        openSubView.__szNotiHooked = true;
-      }
-    }
-
-    document.addEventListener("click", (e) => {
-      const target = e.target.closest("[onclick]");
-      if (!target) return;
-      const oc = target.getAttribute("onclick") || "";
-      if (oc.includes("'history'") || oc.includes('"history"')) {
-        setTimeout(markAllCurrentOrderStatusesSeen, 100);
-      } else if (oc.includes("'giveaway'") || oc.includes('"giveaway"')) {
-        setTimeout(markAllGiveawaysSeen, 100);
-      } else if (oc.includes("'notifications'") || oc.includes('"notifications"') || oc.includes("'inbox'") || oc.includes('"inbox"')) {
-        setTimeout(markAllInboxSeen, 100);
-      }
-    });
-
     async function renderGiveawayArea() {
       const box = document.getElementById("giveawayContainer");
       if (!box) return;
 
-      if (!window.__szLatestGiveaways.length) {
+      if (
+        window.__szLatestGiveaways.length &&
+        typeof readSeenIds === "function" &&
+        typeof writeSeenIds === "function" &&
+        typeof getGiveawayItemId === "function" &&
+        typeof setNotiBadge === "function"
+      ) {
+        const seen = new Set(readSeenIds("giveaways"));
+        window.__szLatestGiveaways.forEach((item, idx) => seen.add(getGiveawayItemId(item, idx)));
+        writeSeenIds("giveaways", Array.from(seen));
+        setNotiBadge("giveawayNotiBadge", 0);
+      } else {
         box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">⏳</div><div>Loading...</div></div>`;
       }
 
@@ -2510,9 +2509,8 @@
         items = extractItemsList(adminGiveaways);
       }
 
-      __latestGiveawayItems = items;
       window.__szLatestGiveaways = items;
-      markAllGiveawaysSeen();
+      if (typeof markAllGiveawaysSeen === "function") markAllGiveawaysSeen();
 
       if (!items.length) {
         box.innerHTML = `<div class="empty-state"><div style="font-size:38px; margin-bottom:10px;">🎁</div><div>${typeof getText === "function" ? getText("noGiveaways") : "လက်ဆောင် မရှိသေးပါ"}</div></div>`;
@@ -2521,7 +2519,7 @@
 
       box.innerHTML = `<div class="customer-locked-list">` + items.map((item, idx) => {
         const title = item.title || item.name || item.prize || item.reward || `Giveaway #${idx + 1}`;
-        const desc = item.desc || item.description || item.detail || item.rules || item.message || item.text || "";
+        const desc = item.desc || item.description || item.detail || item.message || item.text || "";
         return `
           <div class="order-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -2539,13 +2537,24 @@
       const box = document.getElementById("inboxContainer");
       if (!box) return;
 
-      if (!window.__szLatestInbox.length) {
+      if (
+        window.__szLatestInbox.length &&
+        typeof readSeenIds === "function" &&
+        typeof writeSeenIds === "function" &&
+        typeof getInboxItemId === "function" &&
+        typeof setNotiBadge === "function"
+      ) {
+        const seen = new Set(readSeenIds("inbox"));
+        window.__szLatestInbox.forEach((item, idx) => seen.add(getInboxItemId(item, idx)));
+        writeSeenIds("inbox", Array.from(seen));
+        setNotiBadge("inboxNotiBadge", 0);
+      } else {
         box.innerHTML = `<div class="empty-state"><div style="font-size:28px; margin-bottom:8px;">🔔</div><div>Loading...</div></div>`;
       }
 
       const items = await window.loadAllInboxAndMaintenanceItems();
       window.__szLatestInbox = items;
-      markAllInboxSeen();
+      if (typeof markAllInboxSeen === "function") markAllInboxSeen();
 
       if (!items.length) {
         const emptyMsg =
@@ -2709,18 +2718,15 @@
     }
 
     function openHowToFindId() {
-      const el = document.getElementById("howIdModal");
-      if (el) el.classList.add("open");
+      document.getElementById("howIdModal").classList.add("open");
     }
 
     function openSupportModal() {
-      const el = document.getElementById("supportModal");
-      if (el) el.classList.add("open");
+      document.getElementById("supportModal").classList.add("open");
     }
 
     function sendSupportToTg() {
-      const inp = document.getElementById("supportMsgInput");
-      const msg = (inp && inp.value.trim()) || "မင်္ဂလာပါ Admin၊ မေးစရာလေးရှိလို့ပါ။";
+      const msg = document.getElementById("supportMsgInput").value.trim() || "မင်္ဂလာပါ Admin၊ မေးစရာလေးရှိလို့ပါ။";
       closeModal("supportModal");
       window.open(`https://t.me/${TG_USERNAME}?text=${encodeURIComponent(msg)}`, "_blank");
     }
@@ -2736,7 +2742,6 @@
 
     document.addEventListener("DOMContentLoaded", function () {
       initPreventPullToRefresh();
-      attachSubViewSeenHooks();
       showView("view-home");
       history.replaceState({ view: "view-home" }, "");
 
@@ -2745,21 +2750,6 @@
       syncCustomerUI();
       startNewsAutoSlide();
       loadSheetPrices();
-      syncMyOrderStatusesFromFirebase();
-      refreshCustomerTopBadges();
-
-      if (!__szOrderSyncTimer) {
-        __szOrderSyncTimer = setInterval(syncMyOrderStatusesFromFirebase, 3000);
-      }
-      setInterval(() => {
-        attachSubViewSeenHooks();
-        refreshCustomerTopBadges();
-      }, 3000);
-    });
-
-    window.addEventListener("load", function () {
-      attachSubViewSeenHooks();
-      refreshCustomerTopBadges();
     });
 
     window.addEventListener("popstate", function (e) {

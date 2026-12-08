@@ -808,6 +808,36 @@
       justify-content: space-between;
     }
 
+    .player-card.verified {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25);
+    }
+
+    .how-find-link {
+      background: transparent;
+      border: none;
+      color: var(--purple-bright);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .id-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .verify-preview {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px dashed var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     .qty-box { display: flex; align-items: center; gap: 10px; }
 
     .qty-btn {
@@ -822,70 +852,152 @@
       cursor: pointer;
     }
 
-    .how-find-link {
-      background: none;
-      border: none;
-      color: var(--purple-bright);
-      font-size: 12px;
+    .checkout-wrap, .list-page {
+      padding: 14px 16px 24px;
+    }
+
+    .detail-box, .upload-box, .order-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .pay-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pay-tile {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pay-tile.active {
+      border-color: var(--purple-bright);
+      background: var(--purple-soft);
+    }
+
+    .qr-box {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .qr-box.wave-qr {
+      background: linear-gradient(135deg, #d97706, #b45309);
+    }
+
+    .qr-frame {
+      background: #fff;
+      border-radius: 12px;
+      margin: 10px auto;
+      max-width: 220px;
+    }
+
+    .copy-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mini-copy {
+      background: var(--purple-soft);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .id-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
-
-    .app-input {
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--line);
+      padding: 11px;
       border-radius: 12px;
-      padding: 10px 12px;
+      border: 1.5px dashed var(--purple-bright);
+      background: var(--purple-soft);
       color: var(--text);
       font-size: 13px;
-      margin-top: 8px;
-      outline: none;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .verify-preview {
-      padding: 8px 10px;
-      font-size: 12px;
-      color: var(--green);
-      margin-top: 6px;
+    .ss-preview {
+      display: none;
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid var(--line);
     }
 
     .confirm-btn {
       width: 100%;
       padding: 13px;
-      border-radius: 999px;
+      border-radius: 14px;
       border: none;
       background: linear-gradient(135deg, var(--purple), #7e22ce);
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .confirm-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .secondary-btn {
       width: 100%;
       padding: 11px;
-      border-radius: 999px;
+      border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--card-2);
       color: var(--text);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .auth-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
 
     .auth-tab {
       padding: 9px;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid var(--line);
-      background: var(--card-2);
+      background: var(--input-bg);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -896,164 +1008,68 @@
       color: var(--text);
     }
 
+    .app-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      margin-top: 8px;
+      outline: none;
+    }
+
+    .app-input:focus {
+      border-color: var(--purple-bright);
+    }
+
     .link-btn {
       background: none;
       border: none;
       color: var(--purple-bright);
       font-size: 12px;
       font-weight: 700;
+      margin: 8px 0 10px;
       cursor: pointer;
-      text-decoration: underline;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-
-    .checkout-wrap { padding: 14px 16px 110px; }
-
-    .pay-methods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0 14px; }
-
-    .pay-tile {
-      background: var(--card);
-      border: 2px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .pay-tile.active {
-      border-color: var(--purple-bright);
-      background: var(--purple-soft);
-    }
-
-    .qr-box {
-      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      color: #fff;
-      margin-bottom: 12px;
-    }
-
-    .qr-box.wave-qr { background: linear-gradient(180deg, #ca8a04 0%, #854d0e 100%); }
-
-    .qr-frame {
-      width: 140px;
-      height: 140px;
-      background: #fff;
-      color: #0f172a;
-      margin: 10px auto;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 8px;
-    }
-
-    .detail-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .copy-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--line);
-    }
-
-    .mini-copy {
-      background: var(--purple-soft);
-      border: 1px solid var(--purple-bright);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .upload-box {
-      background: var(--card);
-      border: 1.5px dashed var(--purple-bright);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .upload-btn {
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-block;
-    }
-
-    .ss-preview {
-      max-width: 100%;
-      max-height: 180px;
-      border-radius: 12px;
-      margin-top: 10px;
-      display: none;
-    }
-
-    .list-page { padding: 14px 16px 40px; }
-
-    .customer-locked-list {
-      user-select: none;
-      -webkit-user-select: none;
-      pointer-events: none;
-    }
-
-    .order-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      text-align: left;
     }
 
     .status-tag {
-      font-size: 11px;
-      font-weight: 800;
+      display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
     }
 
-    .st-pending { background: rgba(250, 204, 21, 0.16); color: var(--gold); }
-    .st-done { background: rgba(34, 197, 94, 0.18); color: var(--green); }
-    .st-rejected { background: rgba(244, 63, 94, 0.18); color: var(--red); }
+    .st-pending { background: rgba(250, 204, 21, 0.16); color: #facc15; }
+    .st-done { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .st-rejected { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
 
     .giveaway-img {
       width: 100%;
-      max-height: 165px;
+      max-height: 190px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 10px;
-      display: block;
     }
 
-    .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
-
     .menu-row {
-      padding: 11px 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      padding: 11px 2px;
       cursor: pointer;
     }
 
@@ -1410,7 +1426,7 @@
 
         <div class="detail-box">
           <div style="font-size: 11px; color: var(--muted);" data-i18n="accountNameLbl">Account Name</div>
-          <div style="font-size: 15px; font-weight: 700; color: #38bdf8; margin-top: 2px;">Thet Tun Zaw </div>
+          <div style="font-size: 15px; font-weight: 700; color: #38bdf8; margin-top: 2px;">Thet Tun Zaw</div>
 
           <div class="copy-line">
             <div>
@@ -1712,7 +1728,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-title" data-i18n="supportTitle">Admin Contact</div>
       <textarea id="supportMsgInput" class="app-input" rows="3" placeholder="မေးမြန်းလိုသည်များ ရေးပါ..." data-i18n-placeholder="phSupportMsg"></textarea>
-      <button type="button" class="confirm-btn" style="margin-top:10px;" onclick="sendSupportToTg()" data-i18n="sendViaTg">Send via Telegram</button>
+      <button type="button" class="confirm-btn" style="margin-top:12px;" onclick="sendSupportToTg()" data-i18n="sendViaTg">Send via Telegram</button>
     </div>
   </div>
 
@@ -1804,7 +1820,7 @@
         copyBtn: "📋 Copy",
         copiedMsg: "နံပါတ် Copy ကူးပြီးပါပြီ",
         payInstructionsTitle: "ငွေလွှဲလမ်းညွှန် (Instructions)",
-        payInstructionsBody: "• <strong>09779877940 (SafeZone Official)</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>• Notes တွင် <strong>Payment</strong> ဟုသာ ထည့်ပေးပါ။<br/>• ငွေလွှဲပြေစာ Screenshot ကို အောက်တွင် တင်ပြီး Order တင်ပေးပါ။",
+        payInstructionsBody: "• <strong>09779877940 ( Thet Tun Zaw )</strong> သို့ ကျသင့်ငွေ MMK အတိအကျ လွှဲပေးပါ။<br/>• Notes တွင် <strong>Payment</strong> ဟုသာ ထည့်ပေးပါ။<br/>• ငွေလွှဲပြေစာ Screenshot ကို အောက်တွင် တင်ပြီး Order တင်ပေးပါ။",
         uploadSsTitle: "Upload Screenshot(s)",
         addSsBtn: "📷 Add Screenshot",
         confirmOrderBtn: "Confirm Order",
@@ -1908,7 +1924,7 @@
         copyBtn: "📋 Copy",
         copiedMsg: "Number copied to clipboard",
         payInstructionsTitle: "Payment Instructions",
-        payInstructionsBody: "• Transfer the exact MMK total to <strong>09779877940 (SafeZone Official)</strong>.<br/>• Put only <strong>Payment</strong> in Notes.<br/>• Upload your transfer screenshot below and confirm your order.",
+        payInstructionsBody: "• Transfer the exact MMK total to <strong>09779877940 ( Thet Tun Zaw )</strong>.<br/>• Put only <strong>Payment</strong> in Notes.<br/>• Upload your transfer screenshot below and confirm your order.",
         uploadSsTitle: "Upload Screenshot(s)",
         addSsBtn: "📷 Add Screenshot",
         confirmOrderBtn: "Confirm Order",
@@ -2002,11 +2018,199 @@
 
     let __szBannerTargetView = "";
     let __szBannerTimer = null;
+    let __szOrderSyncTimer = null;
+    let __latestGiveawayItems = [];
+    let __latestInboxItems = [];
     let __szNotifiedOrderSigs = new Set(JSON.parse(localStorage.getItem("sz_notified_order_sigs_v1") || "[]"));
     let __szNotifiedGwIds = new Set(JSON.parse(localStorage.getItem("sz_notified_gw_ids_v1") || "[]"));
     let __szNotifiedInbIds = new Set(JSON.parse(localStorage.getItem("sz_notified_inb_ids_v1") || "[]"));
+    let __szSeenOrderSigs = new Set(JSON.parse(localStorage.getItem("sz_seen_order_sigs_v1") || "[]"));
+    let __szSeenGwIds = new Set(JSON.parse(localStorage.getItem("sz_seen_gw_ids_v1") || "[]"));
+    let __szSeenInbIds = new Set(JSON.parse(localStorage.getItem("sz_seen_inb_ids_v1") || "[]"));
     let __szBaselineLoaded = false;
     let __szBackendSnapshot = { orders: {}, notifications: [], giveaways: [], fetchedAt: 0 };
+
+    window.escapeHtmlSafe = function (str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    };
+
+    function extractItemsList(raw) {
+      if (Array.isArray(raw)) return raw;
+      if (raw && typeof raw === "object") {
+        return Object.entries(raw).map(([id, val]) => ({ id, ...(val || {}) }));
+      }
+      return [];
+    }
+
+    window.renderDynamicRecordFields = function (item) {
+      if (!item || typeof item !== "object") return "";
+      const parts = [];
+      if (item.imageUrl) {
+        parts.push(`<img src="${window.escapeHtmlSafe(item.imageUrl)}" class="giveaway-img" style="margin-top:8px;" alt="Attachment" />`);
+      }
+      if (item.schedule || item.startDate || item.endDate) {
+        const sch = item.schedule || [item.startDate, item.endDate].filter(Boolean).join(" → ");
+        parts.push(`<div style="font-size:11.5px; color:var(--teal); margin-top:6px;">Schedule: ${window.escapeHtmlSafe(sch)}</div>`);
+      }
+      if (item.rules) {
+        parts.push(`<div style="font-size:12px; color:var(--muted); margin-top:5px; white-space:pre-line;">Rules: ${window.escapeHtmlSafe(item.rules)}</div>`);
+      }
+      if (item.time) {
+        parts.push(`<div style="font-size:11px; color:var(--muted); margin-top:6px;">${window.escapeHtmlSafe(item.time)}</div>`);
+      }
+      return parts.join("");
+    };
+
+    function persistSeenSets() {
+      try {
+        localStorage.setItem("sz_seen_order_sigs_v1", JSON.stringify(Array.from(__szSeenOrderSigs)));
+        localStorage.setItem("sz_seen_gw_ids_v1", JSON.stringify(Array.from(__szSeenGwIds)));
+        localStorage.setItem("sz_seen_inb_ids_v1", JSON.stringify(Array.from(__szSeenInbIds)));
+      } catch (e) {}
+    }
+
+    function setBadgeCount(elIds, count) {
+      const n = Math.max(0, Number(count) || 0);
+      elIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = n > 99 ? "99+" : String(n);
+        el.classList.toggle("hidden", n <= 0);
+      });
+    }
+
+    function markAllCurrentOrderStatusesSeen() {
+      const user = getLoggedInUser();
+      if (!user) return;
+      getMyOrders(user.phone).forEach(o => {
+        __szSeenOrderSigs.add(`${o.id}:${String(o.status || "Pending")}`);
+      });
+      persistSeenSets();
+      setBadgeCount(["historyNotiBadge", "menuHistoryNoti"], 0);
+    }
+
+    function markAllGiveawaysSeen() {
+      (__latestGiveawayItems || []).forEach((g, idx) => {
+        const id = String(g.id || g.title || idx);
+        __szSeenGwIds.add(id);
+      });
+      persistSeenSets();
+      setBadgeCount(["giveawayNotiBadge", "menuGiveawayNoti"], 0);
+    }
+
+    function markAllInboxSeen() {
+      (__latestInboxItems || []).forEach((n, idx) => {
+        const id = String(n.id || n.title || idx);
+        __szSeenInbIds.add(id);
+      });
+      persistSeenSets();
+      setBadgeCount(["inboxNotiBadge", "menuInboxNoti"], 0);
+    }
+
+    async function syncMyOrderStatusesFromBackend(force = false) {
+      const snap = await fetchBackendSnapshot(force);
+      if (!snap) return;
+
+      const remoteOrders = snap.orders || {};
+      const user = getLoggedInUser();
+      if (user) {
+        const localList = getMyOrders(user.phone);
+        const byId = new Map(localList.map(o => [String(o.id), o]));
+        let changed = false;
+
+        Object.entries(remoteOrders).forEach(([id, ro]) => {
+          if (!ro || typeof ro !== "object") return;
+          const rPhone = normalizePhone(ro.ownerPhone || ro.phone || "");
+          if (rPhone !== user.phone) return;
+          const existing = byId.get(String(id));
+          if (existing) {
+            const oldStatus = String(existing.status || "Pending");
+            const newStatus = String(ro.status || oldStatus);
+            const newReason = ro.rejectReason || ro.reason || existing.rejectReason || "";
+            if (oldStatus !== newStatus || existing.rejectReason !== newReason) {
+              existing.status = newStatus;
+              existing.rejectReason = newReason;
+              existing.updatedAt = Date.now();
+              changed = true;
+
+              const sig = `${id}:${newStatus}`;
+              if (__szBaselineLoaded && !__szNotifiedOrderSigs.has(sig) && newStatus.toLowerCase() !== "pending") {
+                __szNotifiedOrderSigs.add(sig);
+                persistNotifiedSets();
+                const msg = newStatus.toLowerCase() === "confirmed"
+                  ? (lang === "MM" ? `Order #${id} အတည်ပြုပြီးပါပြီ ✓` : `Order #${id} Confirmed ✓`)
+                  : (lang === "MM" ? `Order #${id} ပယ်ဖျက်ခံရပါသည်${newReason ? ": " + newReason : ""}` : `Order #${id} Rejected`);
+                szShowInAppNoti("Order Update", msg, "history", `ord-${sig}`);
+              }
+            }
+          } else {
+            byId.set(String(id), { id, ...ro });
+            changed = true;
+          }
+        });
+
+        if (changed) {
+          const merged = Array.from(byId.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          saveMyOrders(merged, user.phone);
+          if (getCurrentViewName() === "view-history") {
+            renderOrderHistory();
+          }
+        }
+      }
+
+      adminGiveaways = extractItemsList(snap.giveaways);
+      adminNotifications = extractItemsList(snap.notifications);
+      __latestGiveawayItems = adminGiveaways;
+      __latestInboxItems = adminNotifications;
+
+      if (__szBaselineLoaded) {
+        adminGiveaways.forEach((g, idx) => {
+          const gid = String(g.id || g.title || idx);
+          if (!__szNotifiedGwIds.has(gid)) {
+            __szNotifiedGwIds.add(gid);
+            persistNotifiedSets();
+            szShowInAppNoti("🎁 Giveaway Alert", g.title || "New Giveaway!", "giveaway", `gw-${gid}`);
+          }
+        });
+        adminNotifications.forEach((n, idx) => {
+          const nid = String(n.id || n.title || idx);
+          if (!__szNotifiedInbIds.has(nid)) {
+            __szNotifiedInbIds.add(nid);
+            persistNotifiedSets();
+            szShowInAppNoti("🔔 " + (n.title || "Notice"), n.message || n.body || "", "notifications", `inb-${nid}`);
+          }
+        });
+      } else {
+        adminGiveaways.forEach((g, idx) => __szNotifiedGwIds.add(String(g.id || g.title || idx)));
+        adminNotifications.forEach((n, idx) => __szNotifiedInbIds.add(String(n.id || n.title || idx)));
+        if (user) {
+          getMyOrders(user.phone).forEach(o => __szNotifiedOrderSigs.add(`${o.id}:${String(o.status || "Pending")}`));
+        }
+        persistNotifiedSets();
+        __szBaselineLoaded = true;
+      }
+    }
+
+    async function refreshCustomerTopBadges(force = false) {
+      if (force) {
+        await syncMyOrderStatusesFromBackend(true);
+      }
+      const user = getLoggedInUser();
+      const unseenOrders = user
+        ? getMyOrders(user.phone).filter(o => !__szSeenOrderSigs.has(`${o.id}:${String(o.status || "Pending")}`)).length
+        : 0;
+      const unseenGws = (__latestGiveawayItems || []).filter((g, idx) => !__szSeenGwIds.has(String(g.id || g.title || idx))).length;
+      const unseenInbs = (__latestInboxItems || []).filter((n, idx) => !__szSeenInbIds.has(String(n.id || n.title || idx))).length;
+
+      setBadgeCount(["historyNotiBadge", "menuHistoryNoti"], unseenOrders);
+      setBadgeCount(["giveawayNotiBadge", "menuGiveawayNoti"], unseenGws);
+      setBadgeCount(["inboxNotiBadge", "menuInboxNoti"], unseenInbs);
+    }
 
     function getScriptBaseUrl() {
       return String(APPS_SCRIPT_URL || "").trim();
@@ -2306,6 +2510,8 @@
       document.getElementById("regPassInput").value = "";
       document.getElementById("regPassConfirmInput").value = "";
       syncCustomerUI();
+      syncMyOrderStatusesFromBackend(true);
+      refreshCustomerTopBadges(true);
       if (document.getElementById("sheetSyncLabel")) {
         document.getElementById("sheetSyncLabel").textContent = getText("syncingMmk");
       }
@@ -2338,6 +2544,8 @@
       localStorage.setItem("sz_active_session_phone", phone);
       document.getElementById("loginPassInput").value = "";
       syncCustomerUI();
+      syncMyOrderStatusesFromBackend(true);
+      refreshCustomerTopBadges(true);
       const msg = lang === "EN" ? "Signed in successfully!" : "Sign In အောင်မြင်ပါသည်!";
       szShowInAppNoti("SafeZone Gaming Store", msg, "profile", "sz-auth");
     }
@@ -3045,7 +3253,7 @@
       document.getElementById("ssFileName").textContent = "✓ " + file.name;
       const reader = new FileReader();
       reader.onload = async ev => {
-        const compressed = await compressReceiptImage(ev.target.result, 800, 0.72);
+        const compressed = await compressReceiptImage(ev.target.result, 720, 0.65);
         screenshotDataUrl = compressed;
         const img = document.getElementById("ssPreviewImg");
         img.src = screenshotDataUrl;
@@ -3085,6 +3293,7 @@
 
       let orderObj = null;
       let scriptSentOk = false;
+      const currentReceipt = screenshotDataUrl;
 
       try {
         const user = getLoggedInUser();
@@ -3109,6 +3318,7 @@
           qty: orderQty || 1,
           total,
           pay: paymentMethod,
+          receipt: currentReceipt,
           status: "Pending",
           rejectReason: "",
           createdAt: nowTs,
@@ -3118,7 +3328,7 @@
 
         if (orderObj.ownerPhone) {
           const list = getMyOrders(orderObj.ownerPhone);
-          list.unshift(orderObj);
+          list.unshift({ ...orderObj, receipt: "" });
           saveMyOrders(list, orderObj.ownerPhone);
         }
 
@@ -3200,334 +3410,16 @@
         return `
           <div class="order-card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>#${o.id} · ${o.game}</strong>
-              <span class="status-tag ${stClass}">${rawStatus}</span>
+              <strong>#${window.escapeHtmlSafe(o.id)} · ${window.escapeHtmlSafe(o.game)}</strong>
+              <span class="status-tag ${stClass}">${window.escapeHtmlSafe(rawStatus)}</span>
             </div>
-            <div style="font-size:13px; margin-top:6px;">x${o.qty} ${o.pkg} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
-            <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${o.acct} · IGN: ${o.ign} · ${o.pay}</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${o.time}</div>
-            ${reasonText ? `<div style="font-size:12px; color:#ff6b8b; margin-top:4px;">Reason: ${reasonText}</div>` : ""}
+            <div style="font-size:13px; margin-top:6px;">x${o.qty} ${window.escapeHtmlSafe(o.pkg)} · <strong style="color:var(--gold);">${formatMmk(o.total)}</strong></div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${window.escapeHtmlSafe(o.acct)} · IGN: ${window.escapeHtmlSafe(o.ign)} · ${window.escapeHtmlSafe(o.pay)}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">${window.escapeHtmlSafe(o.time)}</div>
+            ${reasonText ? `<div style="font-size:12px; color:#ff6b8b; margin-top:4px;">Reason: ${window.escapeHtmlSafe(reasonText)}</div>` : ""}
           </div>
         `;
       }).join("") + `</div>`;
-    }
-
-    let __szOrderSyncTimer = null;
-
-    async function syncMyOrderStatusesFromBackend(force = false) {
-      const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
-      const phone = user?.phone || (typeof activeSessionPhone !== "undefined" ? activeSessionPhone : "");
-      if (!phone || !getScriptBaseUrl()) return;
-
-      try {
-        const snap = await fetchBackendSnapshot(force);
-        const remoteOrders = snap && snap.orders ? snap.orders : null;
-        if (!remoteOrders || typeof remoteOrders !== "object") return;
-
-        let changed = false;
-        const newlyUpdated = [];
-        const currentList = typeof getMyOrders === "function" ? getMyOrders(phone) : [];
-        if (!Array.isArray(currentList) || !currentList.length) return;
-
-        const updatedList = currentList.map(item => {
-          const remote = remoteOrders[item.id];
-          if (!remote) return item;
-
-          const nextStatus = remote.status || item.status || "Pending";
-          const nextReason = remote.rejectReason || remote.reason || "";
-          if (item.status !== nextStatus || (item.rejectReason || "") !== nextReason) {
-            changed = true;
-            newlyUpdated.push({ id: item.id, status: nextStatus, reason: nextReason, pkg: item.pkg });
-            return {
-              ...item,
-              status: nextStatus,
-              rejectReason: nextReason,
-              updatedAt: Date.now()
-            };
-          }
-          return item;
-        });
-
-        if (changed) {
-          if (typeof allOrdersStore !== "undefined" && allOrdersStore && typeof allOrdersStore === "object") {
-            allOrdersStore[phone] = updatedList;
-          }
-          if (typeof saveMyOrders === "function") {
-            saveMyOrders(updatedList, phone);
-          }
-          if (typeof renderOrderHistory === "function") {
-            renderOrderHistory();
-          }
-          refreshCustomerTopBadges(false);
-
-          newlyUpdated.forEach(u => {
-            const sig = `${u.id}|${u.status}|${u.reason}`;
-            if (!__szNotifiedOrderSigs.has(sig)) {
-              __szNotifiedOrderSigs.add(sig);
-              persistNotifiedSets();
-              const title = `Order #${u.id} · ${u.status}`;
-              const body = u.reason
-                ? `${u.pkg || ""} (${u.status}) - ${u.reason}`
-                : (lang === "EN" ? `${u.pkg || "Order"} status is now ${u.status}.` : `${u.pkg || "Order"} အခြေအနေမှာ ${u.status} ဖြစ်ပါသည်။`);
-              szShowInAppNoti(title, body, "history", `order-${u.id}-${u.status}`);
-            }
-          });
-        }
-      } catch (err) {}
-    }
-
-    function setNotiBadge(elId, count) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      const n = Number(count) || 0;
-      if (n > 0) {
-        el.textContent = n > 99 ? "99+" : String(n);
-        el.classList.remove("hidden");
-        el.style.setProperty("display", "inline-flex", "important");
-      } else {
-        el.textContent = "0";
-        el.classList.add("hidden");
-        el.style.setProperty("display", "none", "important");
-      }
-    }
-
-    function syncMenuNotiPills(histCount, gwCount, inbCount) {
-      const pairs = [
-        ["menuHistoryNoti", "menuHistoryArrow", histCount],
-        ["menuGiveawayNoti", "menuGiveawayArrow", gwCount],
-        ["menuInboxNoti", "menuInboxArrow", inbCount]
-      ];
-      pairs.forEach(([pillId, arrowId, cnt]) => {
-        const pill = document.getElementById(pillId);
-        const arrow = document.getElementById(arrowId);
-        const n = Number(cnt) || 0;
-        if (pill) {
-          if (n > 0) {
-            pill.textContent = n > 99 ? "99+" : String(n);
-            pill.classList.remove("hidden");
-          } else {
-            pill.textContent = "0";
-            pill.classList.add("hidden");
-          }
-        }
-        if (arrow) {
-          arrow.classList.toggle("hidden", n > 0);
-        }
-      });
-    }
-
-    function getNotiUserKey() {
-      const user = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
-      return user?.phone || (typeof activeSessionPhone !== "undefined" && activeSessionPhone) || "guest";
-    }
-
-    function readSeenIds(bucket) {
-      try {
-        const raw = JSON.parse(localStorage.getItem(`sz_seen_${bucket}_${getNotiUserKey()}`) || "[]");
-        return Array.isArray(raw) ? raw : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function writeSeenIds(bucket, ids) {
-      try {
-        const unique = Array.from(new Set((ids || []).map(String)));
-        localStorage.setItem(`sz_seen_${bucket}_${getNotiUserKey()}`, JSON.stringify(unique));
-      } catch (e) {}
-    }
-
-    let __latestGiveawayItems = [];
-    let __latestInboxItems = [];
-
-    function extractItemsList(data) {
-      if (!data) return [];
-      if (Array.isArray(data)) {
-        return data.map((val, idx) => (val && typeof val === "object" ? { _k: String(idx), ...val } : null)).filter(Boolean);
-      }
-      if (typeof data === "object") {
-        return Object.entries(data)
-          .map(([k, val]) => (val && typeof val === "object" ? { _k: String(k), ...val } : null))
-          .filter(Boolean);
-      }
-      return [];
-    }
-
-    function getGiveawayItemId(item, i) {
-      return String(item?.id || item?.giveawayId || item?._k || `gw_${i}`);
-    }
-
-    function getInboxItemId(item, i) {
-      return String(item?.id || item?.notiId || item?._k || `inb_${i}`);
-    }
-
-    function markAllCurrentOrderStatusesSeen() {
-      const phone = getNotiUserKey();
-      if (!phone || phone === "guest" || typeof getMyOrders !== "function") {
-        setNotiBadge("historyNotiBadge", 0);
-        return;
-      }
-      const list = getMyOrders(phone) || [];
-      const seen = new Set(readSeenIds("orders"));
-      list.forEach(o => {
-        const st = String(o.status || "Pending");
-        const low = st.toLowerCase();
-        if (low === "confirmed" || low === "rejected") {
-          seen.add(`${o.id}|${st}|${o.rejectReason || o.reason || ""}`);
-        }
-      });
-      writeSeenIds("orders", Array.from(seen));
-      setNotiBadge("historyNotiBadge", 0);
-      const gwPill = document.getElementById("menuGiveawayNoti");
-      const inbPill = document.getElementById("menuInboxNoti");
-      syncMenuNotiPills(
-        0,
-        gwPill && !gwPill.classList.contains("hidden") ? Number(gwPill.textContent) || 0 : 0,
-        inbPill && !inbPill.classList.contains("hidden") ? Number(inbPill.textContent) || 0 : 0
-      );
-    }
-
-    function markAllGiveawaysSeen() {
-      const seen = new Set(readSeenIds("giveaways"));
-      const pool = __latestGiveawayItems.length ? __latestGiveawayItems : (window.__szLatestGiveaways || []);
-      pool.forEach((item, idx) => {
-        seen.add(getGiveawayItemId(item, idx));
-      });
-      writeSeenIds("giveaways", Array.from(seen));
-      setNotiBadge("giveawayNotiBadge", 0);
-      const histPill = document.getElementById("menuHistoryNoti");
-      const inbPill = document.getElementById("menuInboxNoti");
-      syncMenuNotiPills(
-        histPill && !histPill.classList.contains("hidden") ? Number(histPill.textContent) || 0 : 0,
-        0,
-        inbPill && !inbPill.classList.contains("hidden") ? Number(inbPill.textContent) || 0 : 0
-      );
-    }
-
-    function markAllInboxSeen() {
-      const seen = new Set(readSeenIds("inbox"));
-      const pool = __latestInboxItems.length ? __latestInboxItems : (window.__szLatestInbox || []);
-      pool.forEach((item, idx) => {
-        seen.add(getInboxItemId(item, idx));
-      });
-      writeSeenIds("inbox", Array.from(seen));
-      setNotiBadge("inboxNotiBadge", 0);
-      const histPill = document.getElementById("menuHistoryNoti");
-      const gwPill = document.getElementById("menuGiveawayNoti");
-      syncMenuNotiPills(
-        histPill && !histPill.classList.contains("hidden") ? Number(histPill.textContent) || 0 : 0,
-        gwPill && !gwPill.classList.contains("hidden") ? Number(gwPill.textContent) || 0 : 0,
-        0
-      );
-    }
-
-    window.__szLatestGiveaways = window.__szLatestGiveaways || [];
-    window.__szLatestInbox = window.__szLatestInbox || [];
-
-    if (typeof window.escapeHtmlSafe !== "function") {
-      window.escapeHtmlSafe = function (val) {
-        return String(val ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      };
-    }
-
-    if (typeof window.renderDynamicRecordFields !== "function") {
-      window.renderDynamicRecordFields = function (item) {
-        if (!item || typeof item !== "object") {
-          return `<div style="font-size:13px; margin-top:4px;">${window.escapeHtmlSafe(item)}</div>`;
-        }
-        const skipKeys = new Set(["_k", "id", "giveawayId", "notiId", "seen", "read"]);
-        const entries = Object.entries(item).filter(([k, v]) => {
-          if (skipKeys.has(k)) return false;
-          if (v === null || v === undefined || v === "") return false;
-          return true;
-        });
-
-        if (!entries.length) {
-          return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">ID: ${window.escapeHtmlSafe(item.id || item._k || "-")}</div>`;
-        }
-
-        return entries.map(([k, v]) => {
-          const label = window.escapeHtmlSafe(k);
-          const valStr = typeof v === "object" ? window.escapeHtmlSafe(JSON.stringify(v)) : window.escapeHtmlSafe(v);
-          return `<div style="font-size:12px; color:var(--muted); margin-top:4px;"><strong style="color:var(--text, #fff);">${label}:</strong> ${valStr}</div>`;
-        }).join("");
-      };
-    }
-
-    async function refreshCustomerTopBadges(forceFetch = false) {
-      const phone = getNotiUserKey();
-      const snap = await fetchBackendSnapshot(forceFetch);
-
-      if (snap && snap.giveaways) {
-        adminGiveaways = extractItemsList(snap.giveaways);
-      }
-      if (snap && snap.notifications) {
-        adminNotifications = extractItemsList(snap.notifications);
-      }
-
-      let unreadOrderCount = 0;
-      if (phone && phone !== "guest" && typeof getMyOrders === "function") {
-        const myList = getMyOrders(phone) || [];
-        const seenOrders = new Set(readSeenIds("orders"));
-        myList.forEach(o => {
-          const st = String(o.status || "Pending");
-          const low = st.toLowerCase();
-          if (low === "confirmed" || low === "rejected") {
-            const sig = `${o.id}|${st}|${o.rejectReason || o.reason || ""}`;
-            if (!seenOrders.has(sig)) unreadOrderCount++;
-          }
-        });
-      }
-      setNotiBadge("historyNotiBadge", unreadOrderCount);
-
-      const gwItems = adminGiveaways;
-      __latestGiveawayItems = gwItems;
-      window.__szLatestGiveaways = gwItems;
-      const seenGw = new Set(readSeenIds("giveaways"));
-      const unreadGwCount = gwItems.filter((item, idx) => !seenGw.has(getGiveawayItemId(item, idx))).length;
-      setNotiBadge("giveawayNotiBadge", unreadGwCount);
-
-      const inbItems = adminNotifications;
-      __latestInboxItems = inbItems;
-      window.__szLatestInbox = inbItems;
-      const seenInb = new Set(readSeenIds("inbox"));
-      const unreadInbCount = inbItems.filter((item, idx) => !seenInb.has(getInboxItemId(item, idx))).length;
-      setNotiBadge("inboxNotiBadge", unreadInbCount);
-
-      syncMenuNotiPills(unreadOrderCount, unreadGwCount, unreadInbCount);
-
-      if (!__szBaselineLoaded) {
-        gwItems.forEach((item, idx) => __szNotifiedGwIds.add(getGiveawayItemId(item, idx)));
-        inbItems.forEach((item, idx) => __szNotifiedInbIds.add(getInboxItemId(item, idx)));
-        persistNotifiedSets();
-        __szBaselineLoaded = true;
-        return;
-      }
-
-      gwItems.forEach((item, idx) => {
-        const gid = getGiveawayItemId(item, idx);
-        if (!__szNotifiedGwIds.has(gid) && !seenGw.has(gid)) {
-          __szNotifiedGwIds.add(gid);
-          persistNotifiedSets();
-          const gTitle = item.title || item.name || item.prize || "New Giveaway";
-          szShowInAppNoti("🎁 Giveaway Alert", String(gTitle), "giveaway", `gw-${gid}`);
-        }
-      });
-
-      inbItems.forEach((item, idx) => {
-        const iid = getInboxItemId(item, idx);
-        if (!__szNotifiedInbIds.has(iid) && !seenInb.has(iid)) {
-          __szNotifiedInbIds.add(iid);
-          persistNotifiedSets();
-          const iTitle = item.title || item.subject || item.header || "New Notification";
-          const iBody = item.message || item.body || item.text || item.desc || "";
-          szShowInAppNoti(`🔔 ${iTitle}`, String(iBody || iTitle), "notifications", `inb-${iid}`);
-        }
-      });
     }
 
     async function renderGiveawayArea() {
@@ -3771,7 +3663,7 @@
         __szOrderSyncTimer = setInterval(() => {
           syncMyOrderStatusesFromBackend(false);
           refreshCustomerTopBadges(false);
-        }, 8000);
+        }, 5000);
       }
     });
 
